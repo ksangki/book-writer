@@ -41,7 +41,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 2. 장르를 정한다. `장르: {값}`이 있으면 그대로 쓴다. 없으면 `profiles/_registry.md`의 감지 규칙으로 추정하고, 신호가 분명하면 알리고 진행하며, 애매하면 `AskUserQuestion`으로 추정값을 첫 옵션으로 제시해 확인받는다.
 3. 위임 모드를 정한다. `모드: 학습`이나 "이 주제를 공부하려고" 같은 명확한 학습 신호가 있으면 `learning`, 없으면 묻지 않고 `production`. 어차피 질문할 일이 있으면 거기에 함께 묻는다 (`docs/learning-loop.md`).
 4. 같은 `genre`의 교훈이 `book-lessons.md`(없으면 `.omc/book-lessons.md`)에 있으면 최근 몇 건을 읽어 planner·writer 브리프에 참고 메모로 넣는다. 파일이 없으면 건너뛴다.
-5. **자율 모드.** 사용자가 "내 검토 없이 끝까지", "N시간 뒤 돌아온다"처럼 자리를 비우겠다고 하면 질문 없이 진행한다. `{slug}/00_brief.md`에 사용자가 직접 말한 사실(1인칭으로 쓸 수 있는 것은 문장 그대로), 쓰지 않을 이름·용어, 표기 규칙, 외부 전송·push 금지를 적고 모든 에이전트 브리프의 첫 줄에 이 파일을 둔다. 물을 수 없는 판단은 `{slug}/decisions.md`에 근거와 함께 적는다. Phase 3 승인은 `plan-reviewer` 2라운드로 대신한다(Critical은 반영하거나 유보 사유를 `03_review_log.md`에). 파 사이의 문체·사실 지침은 `style_guide_active.md`에 누적한다. Phase 6까지 만들고 멈추며, 공개(Phase 8)는 하지 않는다. 자율 모드에서도 품질 게이트는 그대로다. 수락 게이트가 한 번 고친 뒤에도 BLOCK이면 빌드하지 않고, 중간 산출물과 보류 사유를 `decisions.md`에 남긴 채 멈춰 완료 보고에 올린다. 오프닝 영상의 음악·소리처럼 저자 취향이 걸린 것은 기본안으로 만들고 완료 보고의 "정해 주실 것"에 올린다. 오래 걸리면 `caffeinate -i -t {초}`를 백그라운드로 띄워 둔다.
+5. **자율 모드.** 사용자가 "내 검토 없이 끝까지", "N시간 뒤 돌아온다"처럼 자리를 비우겠다고 하면 질문 없이 진행한다. `{slug}/00_brief.md`에 사용자가 직접 말한 사실(1인칭으로 쓸 수 있는 것은 문장 그대로), 쓰지 않을 이름·용어, 표기 규칙, 외부 전송·push 금지를 적고 모든 에이전트 브리프의 첫 줄에 이 파일을 둔다. 쓰지 않을 용어에는 `docs/author-terms.tsv`(저자가 앞 책들에서 바꾸게 한 말)를 전부 옮긴다. 물을 수 없는 판단은 `{slug}/decisions.md`에 근거와 함께 적는다. Phase 3 승인은 `plan-reviewer` 2라운드로 대신한다(Critical은 반영하거나 유보 사유를 `03_review_log.md`에). 파 사이의 문체·사실 지침은 `style_guide_active.md`에 누적한다. Phase 6까지 만들고 멈추며, 공개(Phase 8)는 하지 않는다. 자율 모드에서도 품질 게이트는 그대로다. 수락 게이트가 한 번 고친 뒤에도 BLOCK이면 빌드하지 않고, 중간 산출물과 보류 사유를 `decisions.md`에 남긴 채 멈춰 완료 보고에 올린다. 오프닝 영상의 음악·소리처럼 저자 취향이 걸린 것은 기본안으로 만들고 완료 보고의 "정해 주실 것"에 올린다. 오래 걸리면 `caffeinate -i -t {초}`를 백그라운드로 띄워 둔다.
 6. 제목 후보와 슬러그를 만든다 (예: `AI 시대의 개발자 철학` → `ai-developer-philosophy`). `{slug}/`가 없으면 새 실행, 있고 부분 수정 요청이면 재실행 매트릭스를 따르고, 있는데 완전히 새 입력이면 기존 폴더를 `{slug}_prev-{timestamp}/`로 옮긴 뒤 새로 시작한다. 재실행에서는 `book_manifest.json`의 `genre`·`delegation_mode`를 그대로 쓴다.
 
 ## Phase 1: 리서치
@@ -172,6 +172,7 @@ EPUB과 책 소개가 나오면 매번, 같은 방식으로 동반 산출물을 
    - 삽화: `illustrations/plan.json` 항목 수와 원고의 `![삽화.` 수가 같은가(narrative 외 장르는 장마다 1점)
    - `site/index.html`, `site/presentation/index.html`, `site/media/opening.mp4`·`opening.jpg`, `site/media/talk.mp4`·`talk.jpg`·`talk.vtt`, `brag-output/brag.mp4`가 있는가
    - EPUB·책 소개 md가 판권 판본과 같은 판인가
+   - `manuscript-qa/scripts/term_check.py {slug}`가 0건인가(원고·덱·발표 원고·영상 글자·그림의 저자 용어 목록 위반)
 1. 자율 모드였으면 맨 앞에 "대신 내린 결정"(`decisions.md` 요약)과 "정해 주실 것"(공개 여부, 판권 문구, 그림, 분량, 정오 후보)을 따로 묶는다. 그다음 EPUB 경로, 책 소개 md 경로, 웹 버전·발표자료(`{slug}/site/`)·오프닝 영상(`site/media/opening.mp4`)·홍보 영상(`{slug}/brag-output/brag.mp4`) 경로, 짧은 요약, `02_plan.md` 설계 근거 요약. 교정 패스와 빌드 CI 결과(고친 건수, 건너뛴 도구)도 한 줄로.
 2. 설명 가능성 자문 한 줄: "이 책의 핵심 논지를 남에게 한 문단으로 설명할 수 있는가? 막히는 지점이 직접 읽을 지점이다."
 3. 직접 검수 표적 제안 — `production`은 1개, `learning`은 3개, 각 15~30분 크기. 로그에서 고른다: `factcheck_log.md`에서 약화·삭제가 몰린 장, `continuity_log.md`의 미해소, `05_acceptance.md`에서 아슬하게 통과한 기준. 수행을 강요하거나 추적하지 않는다.
