@@ -107,7 +107,15 @@ def voice(T, d):
         mp3, meta = vo / f"{L['id']}.mp3", vo / f"{L['id']}.json"
         if meta.exists() and json.load(open(meta)).get('key') == key and mp3.exists():
             continue
-        bounds = asyncio.run(edge_one(L['tts'], d['voice'], mp3, rate)) if eng == 'edge' else eleven_one(L, d, mp3)
+        if eng == 'edge':
+            for attempt in range(4):   # 무료 엔드포인트는 가끔 소리 없이 끝난다(NoAudioReceived) → 잠깐 쉬고 다시
+                try:
+                    bounds = asyncio.run(edge_one(L['tts'], d['voice'], mp3, rate)); break
+                except Exception as e:
+                    if attempt == 3: raise
+                    print(f"  … {L['id']} 다시 시도({type(e).__name__})"); import time; time.sleep(3 * (attempt + 1))
+        else:
+            bounds = eleven_one(L, d, mp3)
         tx = sentences(L['text'])
         if len(tx) == len(bounds):
             cues = [(a, b, t) for (a, b, _), t in zip(bounds, tx)]
