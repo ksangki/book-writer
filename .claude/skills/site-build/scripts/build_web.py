@@ -6,7 +6,8 @@
   - 색은 매니페스트의 theme.light_accent / theme.dark_accent(없으면 기본값)로 정한다.
   - site 폴더에는 cover.png·BOOK.md·epub/·presentation/이 함께 놓인다고 가정하고 링크한다.
   - site 폴더에 media/opening.mp4(와 media/opening.jpg)가 있으면 표지 아래에 영상을 싣는다(매니페스트 web_videos로 바꿀 수 있다).
-목차("목차"/"차례") 항목은 같은 제목의 장으로 링크한다(toc_links.py).
+목차("목차"/"차례") 항목은 같은 제목의 장으로 링크하고, 부(部) 항목은 접는다(web_toc_fold: false로 끔).
+매니페스트 선택 항목: hero_note(표지 옆 안내), web_paths(독자별 읽는 길), edition_history(변경 이력), share_description·site_url(공유 미리보기).
 그림 캡션은 "그림 N-k." / "그림 N." 둘 다, 표 캡션은 "표 N-k." 문단, 굵은 글씨 문단, 번호만 굵은 문단("**표 N-k.** 제목")을 모두 인식한다.
 """
 import sys, subprocess, pathlib, re, json, html, zipfile
@@ -55,6 +56,14 @@ hr{border:0;border-top:1px solid var(--line);margin:2.4rem 0}
 .cover-hero{text-align:center;margin:8px 0 32px} .cover-hero img{max-width:320px;width:70%;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
 .dl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0 8px;font-size:.95rem}
 .dl a{border:1px solid var(--accent);padding:.35rem .9rem;border-radius:999px;text-decoration:none}
+.hero-info{text-align:center} .hero-title{font-size:1.7rem;font-weight:800;line-height:1.3;margin:18px 0 4px} .hero-sub{color:var(--muted);margin:0 0 6px;font-size:1.02rem}
+.hero-meta{color:var(--muted);font-size:.88rem;margin:0 0 10px} .hero-note{font-size:.9rem;margin:0 0 6px}
+@media (min-width:760px){.cover-hero{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center;text-align:left}.cover-hero img{width:100%}.hero-info{text-align:left}.hero-info .dl{justify-content:flex-start}.hero-title{margin-top:0}}
+.paths{margin:14px 0 4px} .paths-h{font-size:.85rem;color:var(--muted);margin:0 0 6px;font-weight:700}
+.path-tabs{display:flex;flex-wrap:wrap;gap:8px} details.path{flex:1 1 100%} details.path>summary{cursor:pointer;display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.3rem .8rem;font-size:.92rem;list-style:none}
+details.path[open]>summary{border-color:var(--accent);color:var(--accent)} details.path ol{text-align:left;margin:.5rem 0 .2rem;padding-left:1.4rem;font-size:.92rem;line-height:1.6}
+details.changelog{margin-top:10px;font-size:.88rem;color:var(--muted)} details.changelog summary{cursor:pointer} details.changelog ul{margin:.4rem 0;padding-left:1.2rem;line-height:1.6}
+details.toc-part>summary{cursor:pointer} details.toc-part>ul{margin-top:.2rem}
 .web-video{margin:0 0 32px} .web-video video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#000}
 </style>"""
 CSS = CSS.replace('--accent:#9a6b1c', '--accent:' + theme.get('light_accent', '#9a6b1c')).replace('--accent:#e3b35a', '--accent:' + theme.get('dark_accent', '#e3b35a'))
@@ -77,7 +86,15 @@ for l in m.get('web_links', []):   # 표지 아래 버튼 줄에 더할 링크(�
 if m.get('repo_url'):
     links.append(f'<a href="{html.escape(m["repo_url"], quote=True)}">GitHub</a>')
 alt = html.escape(m.get('cover_alt') or f'「{title}」 표지', quote=True)
-hero = f'<div class="cover-hero"><img src="cover.png" alt="{alt}" /><div class="dl">{"".join(links)}</div></div>'
+_note = f'<p class="hero-note">{m["hero_note"]}</p>' if m.get('hero_note') else ''   # 매니페스트 hero_note: 표지 옆 한 줄 안내(HTML 허용)
+_meta = ' · '.join(x for x in (m.get('author', ''), ('v' + m['version']) if m.get('version') else '', m.get('pub_date', '')) if x)
+_hist = m.get('edition_history') or []
+_log = ('<details class="changelog" id="changelog"><summary>변경 이력</summary><ul>' + ''.join(
+    f'<li><b>v{html.escape(e.get("version", ""))}</b> ({html.escape(e.get("date", ""))}) {html.escape(e.get("note", ""))}</li>' for e in reversed(_hist)) + '</ul></details>') if _hist else ''
+hero = (f'<div class="cover-hero"><img src="cover.png" alt="{alt}" /><div class="hero-info">'
+        f'<p class="hero-title">{html.escape(m.get("title", ""))}</p>' + (f'<p class="hero-sub">{html.escape(m["subtitle"])}</p>' if m.get('subtitle') else '')
+        + (f'<p class="hero-meta">{html.escape(_meta)}</p>' if _meta else '') + _note
+        + f'<div class="dl">{"".join(links)}</div><!--PATHS-->{_log}</div></div>')
 # 영상 블록: site 폴더에 영상 파일이 있으면 표지 바로 아래에 싣는다. 매니페스트 web_videos로 목록·순서·캡션을 정할 수 있다.
 videos = m.get('web_videos') or [{'src': 'media/opening.mp4', 'poster': 'media/opening.jpg', 'caption': '발표 오프닝 영상 (60초)'}]
 for v in videos:
@@ -101,6 +118,33 @@ h = re.sub(r'<figcaption([^>]*)>(?:<p>)?(그림 [\d-]+\.)', r'<figcaption\1><b>\
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from toc_links import link as _toc_link   # 목차 항목 → 해당 장 링크
 h, n_toc = _toc_link(h)
+# 자리별(독자별) 읽는 길: 매니페스트 web_paths = [{"label": "실무자 코스", "chapters": [3, 4]}] → 표지 옆에 접는 목록
+_chap = {}
+for mt in re.finditer(r'<a href="(#[^"]+)">(\d+)장\. ([^<]+)</a>', h):
+    _chap.setdefault(int(mt.group(2)), (mt.group(1), re.sub(r'\s+', ' ', mt.group(3)).strip()))
+_paths = ''
+for pth in m.get('web_paths', []):
+    items = ''.join(f'<li><a href="{_chap[c][0]}">{c}장. {html.escape(_chap[c][1])}</a></li>' for c in pth.get('chapters', []) if c in _chap)
+    if items:
+        _paths += (f'<details class="path"><summary>{html.escape(pth["label"])} · {len(pth["chapters"])}장</summary>'
+                   + (f'<p class="hero-meta">{html.escape(pth["note"])}</p>' if pth.get('note') else '') + f'<ol>{items}</ol></details>')
+h = h.replace('<!--PATHS-->', f'<div class="paths"><p class="paths-h">자리별로 읽기</p><div class="path-tabs">{_paths}</div></div>' if _paths else '', 1)
+# 차례의 부(部) 항목은 접어 둔다(펼치면 장 목록). 매니페스트 web_toc_fold: false 로 끌 수 있다
+if m.get('web_toc_fold', True):
+    def _fold(sec):
+        return re.sub(r'<li>(<a href="[^"]+">[^<]*\d부\.[^<]*</a>)<ul>(.*?)</ul></li>',
+                      r'<li><details class="toc-part"><summary>\1</summary><ul>\2</ul></details></li>', sec.group(0), flags=re.S)
+    h = re.sub(r'<section id="[^"]*(?:차례|목차)"[^>]*>.*?</section>', _fold, h, count=1, flags=re.S)
+# 공유 미리보기(Open Graph·트위터 카드). 주소는 site_url, 없으면 repo_url(github.com/OWNER/REPO)에서 만든다
+_site = m.get('site_url')
+if not _site and m.get('repo_url'):
+    mr_ = re.match(r'https?://github\.com/([^/]+)/([^/#?]+)', m['repo_url'])
+    _site = f'https://{mr_.group(1)}.github.io/{mr_.group(2)}/' if mr_ else None
+_og = [('og:type', 'book'), ('og:title', title), ('og:description', m.get('share_description') or m.get('subtitle', '')), ('og:locale', 'ko_KR')]
+if _site:
+    _og += [('og:url', _site), ('og:image', _site + 'cover.png')]
+h = h.replace('</head>', ''.join(f'<meta property="{k}" content="{html.escape(v, quote=True)}" />\n' for k, v in _og if v)
+              + '<meta name="twitter:card" content="summary_large_image" />\n</head>', 1)
 # 본문에 맨 주소로 적힌 http(s) URL을 링크로 바꾸고, 바깥 링크는 모두 새 창으로 연다.
 _URL = re.compile(r"https?://[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+")
 _SKIP = ('a', 'code', 'pre', 'script', 'style', 'svg', 'title', 'head')
