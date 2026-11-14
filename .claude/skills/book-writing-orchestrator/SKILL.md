@@ -198,6 +198,7 @@ EPUB과 책 소개가 나오면 매번, 같은 방식으로 동반 산출물을 
 | 발표자료·웹만 다시 | Phase 6 `site-builder` (덱 내용만이면 `deck/slides.py` 수정 후 재빌드) |
 | 홍보 영상만 다시 | Phase 6 brag 호출만 |
 | 오프닝 영상만 다시(속도·문구·소리) | Phase 6 showreel → `site/media/opening.*` 교체 → 웹 재빌드 |
+| 용어·부 제목 일괄 변경 | 원고 → 그림(`figures.py` 재생성) → 덱 `slides.py` → 발표 원고 `talk/script.json`(바뀐 줄만 재녹음) → 오프닝 영상의 화면 글자·내레이션과 **영상이 쓰는 그림 PNG**(SVG에서 다시 뜬다) → EPUB·웹·덱 재빌드 → 두 영상 재렌더. 2026-11 '장부→기록표' 때 소개 영상 속 그림이 옛 PNG로 남았다. ElevenLabs로 녹음한 줄에 바뀐 용어가 있으면 크레딧을 먼저 확인한다 |
 | 발표 영상만 다시(원고·음성·전환) | Phase 6 `talk-video` (`script.json` 수정 → 바뀐 줄만 재녹음 → plan·mix·render·finish) → `site/media/talk.*` 교체 → 웹 재빌드 |
 | 외부 검토 반영 (GPT 폴더·Codex) | Phase 7 (웹·덱 재빌드까지). 다시 올리는 것은 이번 판의 공개 요청이 있을 때 Phase 8 |
 | 첫 공개 | Phase 8 (`book-launch` 1 → 2 → 4) |
