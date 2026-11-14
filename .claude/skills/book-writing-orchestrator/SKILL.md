@@ -20,8 +20,8 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 | 4.3. 통합 | `editor` | `04_manuscript.md`, `book_manifest.json`, `length_report.md` |
 | 4.4. 교정 패스 | `editor` + `manuscript-qa` (원고 CI · writing-deslop) | `ci_report.md`, `proofread_log.md`, 교정된 `04_manuscript.md` |
 | 4.5. 수락 게이트 | `manuscript-reviewer` (신선 컨텍스트) | `05_acceptance.md` |
-| 5. 표지 + EPUB | `cover-designer`(백그라운드) + `epub-builder` → 빌드 CI | `{책-제목}-v{version}.epub`·`.md` |
-| 6. 웹 · 발표자료 · 영상 | `site-builder` → showreel 스킬(오프닝) → brag 스킬(홍보) | `{slug}/site/`(웹·발표자료·`media/opening.mp4`), `{slug}/brag-output/brag.mp4` |
+| 5. 표지 · 삽화 + EPUB | `cover-designer`·`book-illustrations`(둘 다 Codex 이미지, 백그라운드) + `epub-builder` → 빌드 CI | `cover.png`, `illustrations/ch*.jpg`, `{책-제목}-v{version}.epub`·`.md` |
+| 6. 웹 · 발표자료 · 영상 | `site-builder` → showreel 스킬(오프닝) → `talk-video`(발표 영상) → brag 스킬(홍보) | `{slug}/site/`(웹·발표자료·`media/opening.mp4`·`media/talk.mp4`), `{slug}/brag-output/brag.mp4` |
 | 7. 교차 검토 (요청 시) | `cross-review` (GPT 결과 수용 · 로컬 Codex 직접 검토 · 재대조) | `_v{이전}/`, `07_cross_review.md`, `illustrations/`, 새 판 EPUB |
 | 8. 공개 · 홍보 (요청 시) | `book-launch` | `ksangki/{repo}` 공개 저장소·Pages, `{slug}/linkedin/`(글·캐러셀) |
 
@@ -112,7 +112,9 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 - **BLOCK** → 판정문의 조치를 담당자(해당 장 `chapter-writer`·`fact-checker`·`editor`)에게 한 번 보낸 뒤, 영향받은 기준만 다시 판정받는다. 그래도 BLOCK이면 빌드하지 않고 사용자에게 판단을 구한다.
 - 미해소 마커(`(사실 확인 필요)`·`[리서치 공백]`·`[미완성]`)나 미해소 사실 오류가 남은 원고는 사용자가 명시적으로 승인하지 않는 한 빌드하지 않는다. 틀린 사실이 담긴 책이 조용히 나가는 것이 이 하네스에서 가장 비싼 실패다.
 
-## Phase 5: 표지 + EPUB
+## Phase 5: 표지 · 삽화 + EPUB
+
+**삽화:** `book-illustrations` 스킬을 따른다. 에이전트 하나가 수락된 원고로 `{slug}/illustrations/plan.json`(장마다 1점: anchor·캡션·alt·장면)을 쓰고, `illustrations.py draw`를 표지와 함께 백그라운드로 돌린다. 접촉 시트를 직접 보고 글자·로고·실존 인물 닮음이 있는 장은 다시 그린 뒤, EPUB 빌드 전에 `illustrations.py insert`로 원고에 넣는다. 판권에 생성 이미지 고지를 단다. codex CLI가 없으면 건너뛰고 완료 보고에 적는다.
 
 `cover-designer`를 백그라운드로 먼저 띄우고(`{slug}/cover.png`), 동시에 `epub-builder`를 호출한다. epub-builder는 매니페스트·콜로폰 정합성 확인과 책 소개 초안처럼 표지와 무관한 일을 먼저 하고, `cover.png`가 생긴 뒤 빌드한다. 산출물은 프로젝트 루트의 `{책-제목}-v{version}.epub`과 같은 stem의 책 소개 `{책-제목}-v{version}.md`.
 
@@ -132,14 +134,18 @@ EPUB과 책 소개가 나오면 매번, 같은 방식으로 동반 산출물을 
    - 화면 글자는 한 화면에 한 문장 안팎, 그 문장을 소리 내어 두 번 읽을 시간(한국어 약 4~5자/초, 최소 3초)을 준다. 글씨를 다 읽기 전에 넘어가면 실패다.
    - 숫자 표기·용어는 원고 규칙(아라비아 숫자, 부 이름 등)을 그대로 쓴다. 원고에 없는 주장·수치를 넣지 않는다. 음악·소리는 저자 확인을 받는다(자율 모드에서는 기본안으로 두고 완료 보고에서 확인받는다).
    - showreel 스킬이 없으면 건너뛰고 완료 보고에 적는다.
-3. **홍보 영상:** 오프닝 영상이 끝나면 오케스트레이터가 brag 스킬을 부른다(`/brag` — 모델별 분기는 brag가 처리한다).
+3. **발표 영상 (talk-video):** 발표자료를 내레이션과 함께 넘기는 약 11분 요약 발표다. `talk-video` 스킬을 따른다.
+   - 에이전트 하나가 수락된 원고와 `deck/slides.py`로 `{slug}/talk/script.json`·`발표원고.md`를 쓴다(슬라이드마다 한 줄, 장 표시 `ch`, "쉽게 말하면" 비유는 읽지 않음, tts 공백 제외 3,600~3,900자).
+   - `talk_video.py`로 녹음(기본 edge-tts Hyunsu, 무료) → 계획 → 캡처 → 믹스 → 렌더(백그라운드) → 마감. 완성본 `talk.mp4`·`talk.jpg`·`talk.vtt`를 `site/media/`에 두고 `web_videos`에 오프닝 다음으로 적은 뒤 웹을 다시 빌드한다.
+   - 내레이션 엔진을 쓸 수 없으면 원고까지만 만들고 완료 보고에 적는다.
+4. **홍보 영상:** 오프닝 영상이 끝나면 오케스트레이터가 brag 스킬을 부른다(`/brag` — 모델별 분기는 brag가 처리한다).
    - 소스는 `{slug}/site/`이고, 출력 위치는 `{slug}/brag-output/`이다. 호출 지시에 두 경로를 모두 적는다. 영상 작업물(node_modules·프레임·세션 상태)이 공개 폴더에 섞이지 않게 하기 위해서다.
    - 호출 뒤 `ls -a {slug}/site | grep -E 'brag|\.omc|node_modules'`가 비어 있는지 확인한다. 무엇이 나오면 `{slug}/brag-output/`으로 옮기거나 지운다.
    - 매번 같은 지시로 부른다:
      > 책 「{제목} — {부제}」의 소개 영상을 만든다. 소스는 `{slug}/site/`(웹 버전·표지·그림), 결과물과 작업 파일은 전부 `{slug}/brag-output/`에 쓴다. 톤은 polished, 가로형, 약 20초. 화면 텍스트는 한국어. 색은 표지와 웹 버전을 따른다. 책의 결론 문장, site-builder가 추천한 대표 그림 2~3개, 핵심 수치 하나(출처 라벨 그대로), 마지막 장면에 표지와 "웹에서 읽기" 주소(공개 주소가 있을 때만)를 넣는다. 원고에 없는 주장·수치·과장된 카피는 쓰지 않는다.
    - 산출물: `{slug}/brag-output/brag.mp4`, `brag.jpg`(포스터), `share-copy.txt`
    - brag 플러그인이 설치돼 있지 않거나 렌더에 필요한 도구가 없으면 영상은 건너뛰고, 그 사실과 설치 방법을 완료 보고에 적는다. 영상이 없다고 책 산출을 실패로 보지 않는다.
-4. **공개하지 않는다.** 공개 저장소 생성·푸시는 사용자가 원고와 비식별을 확인한 뒤 요청할 때 한다. 올릴 때는 `{slug}/site/`의 파일을 이름으로 지정해 커밋한다(`git add -A` 금지). 커밋 전에 `git status --short`의 목록이 허용 목록과 맞는지 대조한다. 허용 목록은 `index.html`·`presentation/`·`epub/`·`figures/`·`media/`·`cover.png`·`BOOK.md`·`README.md`·`.gitignore`, 그리고 덱 원천을 공개할 때의 `deck/slides.py` 하나다. `brag-output/`·`.omc/`·`deck/shots/`·`figures/shots/`는 공개 저장소에 두지 않는다.
+5. **공개하지 않는다.** 공개 저장소 생성·푸시는 사용자가 원고와 비식별을 확인한 뒤 요청할 때 한다. 올릴 때는 `{slug}/site/`의 파일을 이름으로 지정해 커밋한다(`git add -A` 금지). 커밋 전에 `git status --short`의 목록이 허용 목록과 맞는지 대조한다. 허용 목록은 `index.html`·`presentation/`·`epub/`·`figures/`·`media/`·`cover.png`·`BOOK.md`·`README.md`·`.gitignore`, 그리고 덱 원천을 공개할 때의 `deck/slides.py` 하나다. `brag-output/`·`.omc/`·`deck/shots/`·`figures/shots/`는 공개 저장소에 두지 않는다.
 
 ## Phase 7: 교차 검토 (요청 시)
 
@@ -163,7 +169,8 @@ EPUB과 책 소개가 나오면 매번, 같은 방식으로 동반 산출물을 
 
 0. **산출물 점검표(보고 전 필수).** 아래를 실제 파일로 세어 보고 하나라도 비면 그 Phase로 돌아간다. 건너뛴 단계를 "다음에 할 일"로 미루지 않는다. 2026-11 「코드 너머의 리더」를 자율 모드로 만들 때 그림 14점(4.2)과 발표자료·오프닝 영상(6)을 건너뛴 채 완료·공개했다가 저자가 발견했다.
    - 그림: `02_plan.md`의 `**그림:**` 배정 수(선택 제외)와 원고의 `![그림 ` 수가 같은가
-   - `site/index.html`, `site/presentation/index.html`, `site/media/opening.mp4`·`opening.jpg`, `brag-output/brag.mp4`가 있는가
+   - 삽화: `illustrations/plan.json` 항목 수와 원고의 `![삽화.` 수가 같은가(narrative 외 장르는 장마다 1점)
+   - `site/index.html`, `site/presentation/index.html`, `site/media/opening.mp4`·`opening.jpg`, `site/media/talk.mp4`·`talk.jpg`·`talk.vtt`, `brag-output/brag.mp4`가 있는가
    - EPUB·책 소개 md가 판권 판본과 같은 판인가
 1. 자율 모드였으면 맨 앞에 "대신 내린 결정"(`decisions.md` 요약)과 "정해 주실 것"(공개 여부, 판권 문구, 그림, 분량, 정오 후보)을 따로 묶는다. 그다음 EPUB 경로, 책 소개 md 경로, 웹 버전·발표자료(`{slug}/site/`)·오프닝 영상(`site/media/opening.mp4`)·홍보 영상(`{slug}/brag-output/brag.mp4`) 경로, 짧은 요약, `02_plan.md` 설계 근거 요약. 교정 패스와 빌드 CI 결과(고친 건수, 건너뛴 도구)도 한 줄로.
 2. 설명 가능성 자문 한 줄: "이 책의 핵심 논지를 남에게 한 문단으로 설명할 수 있는가? 막히는 지점이 직접 읽을 지점이다."
@@ -185,11 +192,13 @@ EPUB과 책 소개가 나오면 매번, 같은 방식으로 동반 산출물을 
 | 표지 변경 | Phase 5 `cover-designer` → 재빌드 → 빌드 CI → Phase 6(site 복사·웹 재빌드·덱 재빌드, 영상은 선택) |
 | 메타데이터·라이선스 변경 | Phase 5 `epub-builder` → 빌드 CI → Phase 6(site 복사·웹 재빌드. 판번호가 바뀌면 EPUB 파일명이 달라지므로 덱도 재빌드) |
 | 그림만 다시 | Phase 4.2 해당 그림 → editor 부분 갱신 → 4.5의 (i) → 5 → 6 |
+| 삽화만 다시 | Phase 5 `book-illustrations` (해당 장 지우고 draw → sheet 확인 → insert) → EPUB 재빌드 → 6 |
 | 문체 점검 요청 | `style-guardian`을 지정 장에 한 번 |
 | 교정만 다시(CI·deslop) | Phase 4.4 → 원고가 바뀌면 4.5의 영향받은 기준 → 5 → 6 |
 | 발표자료·웹만 다시 | Phase 6 `site-builder` (덱 내용만이면 `deck/slides.py` 수정 후 재빌드) |
 | 홍보 영상만 다시 | Phase 6 brag 호출만 |
 | 오프닝 영상만 다시(속도·문구·소리) | Phase 6 showreel → `site/media/opening.*` 교체 → 웹 재빌드 |
+| 발표 영상만 다시(원고·음성·전환) | Phase 6 `talk-video` (`script.json` 수정 → 바뀐 줄만 재녹음 → plan·mix·render·finish) → `site/media/talk.*` 교체 → 웹 재빌드 |
 | 외부 검토 반영 (GPT 폴더·Codex) | Phase 7 (웹·덱 재빌드까지). 다시 올리는 것은 이번 판의 공개 요청이 있을 때 Phase 8 |
 | 첫 공개 | Phase 8 (`book-launch` 1 → 2 → 4) |
 | 재배포(새 판 올리기) | Phase 8 (`book-launch` 1 → 3 → 4) |

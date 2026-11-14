@@ -87,7 +87,9 @@ for v in videos:
     vid_id = f' id="{html.escape(v["id"], quote=True)}"' if v.get('id') else ''
     label = f' aria-label="{html.escape(v["label"], quote=True)}"' if v.get('label') else ''
     hero += (f'\n<figure class="web-video"{vid_id}><video controls playsinline preload="metadata"{poster}{label}>'
-             f'<source src="{html.escape(v["src"], quote=True)}" type="video/mp4" /></video>'
+             f'<source src="{html.escape(v["src"], quote=True)}" type="video/mp4" />'
+             + (f'<track kind="subtitles" srclang="ko" label="한국어" src="{html.escape(v["track"], quote=True)}" />'
+                if v.get('track') and (out / v['track']).exists() else '') + '</video>'
              f'<figcaption>{v.get("caption", "")}</figcaption></figure>')
 h = re.sub(r'(<body[^>]*>)', lambda x: x.group(1) + '\n' + hero, h, count=1)
 h = re.sub(r'<table', '<div class="tbl"><table', h)
