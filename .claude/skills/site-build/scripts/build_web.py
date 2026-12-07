@@ -7,7 +7,8 @@
   - site 폴더에는 cover.png·BOOK.md·epub/·presentation/이 함께 놓인다고 가정하고 링크한다.
   - site 폴더에 media/opening.mp4(와 media/opening.jpg)가 있으면 표지 아래에 영상을 싣는다(매니페스트 web_videos로 바꿀 수 있다).
 목차("목차"/"차례") 항목은 같은 제목의 장으로 링크하고, 부(部) 항목은 접는다(web_toc_fold: false로 끔).
-매니페스트 선택 항목: hero_note(표지 옆 안내), web_paths(독자별 읽는 길), edition_history(변경 이력), share_description·site_url(공유 미리보기).
+매니페스트 선택 항목: hero_note(표지 옆 안내), web_paths(독자별 읽는 길)·web_paths_title(그 묶음 제목, 기본 자리별로 읽기), edition_history(변경 이력), share_description·site_url(공유 미리보기).
+읽기 편의(고정 장 주소·목차·검색·테마·인쇄·SEO·이미지 크기·참고문헌 앵커)는 web_reader.py가 붙인다.
 그림 캡션은 "그림 N-k." / "그림 N." 둘 다, 표 캡션은 "표 N-k." 문단, 굵은 글씨 문단, 번호만 굵은 문단("**표 N-k.** 제목")을 모두 인식한다.
 """
 import sys, subprocess, pathlib, re, json, html, zipfile
@@ -96,7 +97,7 @@ hero = (f'<div class="cover-hero"><img src="cover.png" alt="{alt}" /><div class=
         + (f'<p class="hero-meta">{html.escape(_meta)}</p>' if _meta else '') + _note
         + f'<div class="dl">{"".join(links)}</div><!--PATHS-->{_log}</div></div>')
 # 영상 블록: site 폴더에 영상 파일이 있으면 표지 바로 아래에 싣는다. 매니페스트 web_videos로 목록·순서·캡션을 정할 수 있다.
-videos = m.get('web_videos') or [{'src': 'media/opening.mp4', 'poster': 'media/opening.jpg', 'caption': '발표 오프닝 영상 (60초)'}]
+videos = m.get('web_videos') or [{'src': 'media/opening.mp4', 'poster': 'media/opening.jpg', 'track': 'media/opening.vtt', 'caption': '발표 오프닝 영상 (60초)'}]
 for v in videos:
     if not (out / v['src']).exists():
         continue
@@ -105,7 +106,7 @@ for v in videos:
     label = f' aria-label="{html.escape(v["label"], quote=True)}"' if v.get('label') else ''
     hero += (f'\n<figure class="web-video"{vid_id}><video controls playsinline preload="metadata"{poster}{label}>'
              f'<source src="{html.escape(v["src"], quote=True)}" type="video/mp4" />'
-             + (f'<track kind="subtitles" srclang="ko" label="한국어" src="{html.escape(v["track"], quote=True)}" />'
+             + (f'<track kind="subtitles" srclang="ko" label="한국어" src="{html.escape(v["track"], quote=True)}" default />'
                 if v.get('track') and (out / v['track']).exists() else '') + '</video>'
              f'<figcaption>{v.get("caption", "")}</figcaption></figure>')
 h = re.sub(r'(<body[^>]*>)', lambda x: x.group(1) + '\n' + hero, h, count=1)
@@ -128,7 +129,7 @@ for pth in m.get('web_paths', []):
     if items:
         _paths += (f'<details class="path"><summary>{html.escape(pth["label"])} · {len(pth["chapters"])}장</summary>'
                    + (f'<p class="hero-meta">{html.escape(pth["note"])}</p>' if pth.get('note') else '') + f'<ol>{items}</ol></details>')
-h = h.replace('<!--PATHS-->', f'<div class="paths"><p class="paths-h">자리별로 읽기</p><div class="path-tabs">{_paths}</div></div>' if _paths else '', 1)
+h = h.replace('<!--PATHS-->', f'<div class="paths"><p class="paths-h">{m.get('web_paths_title', '자리별로 읽기')}</p><div class="path-tabs">{_paths}</div></div>' if _paths else '', 1)
 # 차례의 부(部) 항목은 접어 둔다(펼치면 장 목록). 매니페스트 web_toc_fold: false 로 끌 수 있다
 if m.get('web_toc_fold', True):
     def _fold(sec):
@@ -140,6 +141,8 @@ _site = m.get('site_url')
 if not _site and m.get('repo_url'):
     mr_ = re.match(r'https?://github\.com/([^/]+)/([^/#?]+)', m['repo_url'])
     _site = f'https://{mr_.group(1)}.github.io/{mr_.group(2)}/' if mr_ else None
+if _site and not _site.endswith('/'):
+    _site += '/'
 _og = [('og:type', 'book'), ('og:title', title), ('og:description', m.get('share_description') or m.get('subtitle', '')), ('og:locale', 'ko_KR')]
 if _site:
     _og += [('og:url', _site), ('og:image', _site + 'cover.png')]
@@ -172,6 +175,8 @@ def _linkify(doc):
             out_s.append(html.escape(txt[last:], quote=False))
             parts[i] = ''.join(out_s)
     return ''.join(parts), n
+from web_reader import enhance as _enhance   # 고정 주소·목차·검색·테마·인쇄·SEO·이미지 크기·참고문헌 앵커
+h, _rst = _enhance(h, m, out, title, _site)
 h, n_url = _linkify(h)
 def _newwin(m):   # 바깥 링크는 기존 target을 덮어 새 창으로, rel에는 noopener noreferrer를 합친다
     tag = m.group(0)
@@ -192,4 +197,5 @@ if cover_name:
     for f in (out / 'media').rglob(cover_name):
         f.unlink()  # EPUB 속 표지 사본만 지운다 — 본문 PNG 그림·사진은 그대로 둔다
 n_fig = h.count('<figure')
-print('web build 완료:', out / 'index.html', '· 그림', n_fig, '· 표 캡션', h.count('class="tcap"'), '· 목차 링크', n_toc, '· 맨 주소 링크', n_url, '· 새 창 링크', h.count('target="_blank"'))
+print('web build 완료:', out / 'index.html', '· 그림', n_fig, '· 표 캡션', h.count('class="tcap"'), '· 목차 링크', n_toc, '· 맨 주소 링크', n_url, '· 새 창 링크', h.count('target="_blank"'),
+      *[x for k, v in _rst.items() for x in ('·', k, v)])

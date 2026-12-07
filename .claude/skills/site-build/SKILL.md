@@ -51,6 +51,14 @@ python3 .claude/skills/site-build/scripts/build_web.py {slug} $S/epub/{책-제�
                   "caption": "발표 오프닝 영상 · 60초", "label": "발표 오프닝 영상"}],
   "web_links": [{"href": "presentation/요약본.pptx", "text": "발표자료 요약본", "download": true}]
   ```
+- 읽기 편의(`scripts/web_reader.py`, build_web.py가 부른다. 매니페스트에 정보가 없으면 그 항목만 건너뛴다):
+  - 장별 고정 주소 `#ch01`~`#chNN`, `#preface`, `#epilogue`, `#part-N`, `#appendix-a`…, `#author`, `#colophon`. pandoc 옛 id는 빈 `<span>` 별칭으로 남아 옛 링크도 산다. h1~h3에 마우스를 올리면 `#` 링크가 보인다.
+  - 위쪽 읽기 진행 바, 목차(1360px 이상은 왼쪽 고정, 좁으면 `목차` 버튼 서랍), `어둡게`/`밝게` 토글(localStorage `book-theme`), `검색`(페이지 안 소절 검색, `/` 키로 연다), 인쇄 스타일(버튼·영상·진행 바 숨김, 흑백, 장마다 새 쪽).
+  - 새 매니페스트 필드 `site_url`(공개 웹판 주소). `<link rel="canonical">`·og:url·og:image·JSON-LD Book·sitemap.xml이 이 주소를 쓴다. 없으면 `repo_url`이 `github.com/OWNER/REPO`일 때 `https://OWNER.github.io/REPO/`로 유도하고, 그것도 없으면 이 넷을 빼고 robots.txt만 쓴다. meta description은 `share_description`을 160자 안팎에서 문장 단위로 자른다.
+  - `<img>`에 `loading="lazy"`(표지 제외)와 실제 `width`/`height`(PNG·JPEG·GIF·WebP·SVG 헤더를 표준 라이브러리로 읽음).
+  - 참고문헌 절의 번호 항목에 `#ref-N`, 그 절 머리에 "인용하는 법"(author·title·version·pub_date·site 주소), `repo_url`이 있으면 푸터에 "오류 제보: GitHub Issues".
+  - `web_videos` 항목의 `track`(WebVTT)은 `default` 자막으로 붙는다. `web_videos`가 없으면 `media/opening.vtt`가 있을 때 오프닝 영상에 붙인다.
+  - 출력 끝 통계 줄 뒤에 "고정 id · 인용하는 법 · 참고문헌 앵커 · 이미지 크기 · sitemap" 수가 더 붙는다.
 
 ## 2. 발표자료
 
