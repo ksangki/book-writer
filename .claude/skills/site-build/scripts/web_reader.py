@@ -4,11 +4,11 @@
 enhance(h, m, out, title, site) -> (h, stats)
   - 장별 고정 주소: 장 ch01~chNN, 서문 preface, 맺음말 epilogue, 부 part-N, 부록 appendix-a…, 저자 소개 author, 판권 colophon.
     pandoc이 만든 옛 id는 빈 <span id="옛id">로 남기고, 문서 안 링크는 새 id로 바꾼다. h1~h3에 마우스를 올리면 # 링크가 보인다.
-  - 읽기 진행 바, 목차(넓은 화면은 고정, 좁은 화면은 버튼으로 여는 서랍), 라이트/다크 토글, 페이지 안 검색.
+  - 읽기 진행 바, 목차(넓은 화면은 고정, 좁은 화면은 버튼으로 여는 서랍, 닫힌 서랍은 visibility:hidden이라 탭 순서에서 빠진다), 라이트/다크 토글, 페이지 안 검색.
   - @media print 인쇄 스타일.
   - canonical, JSON-LD Book, 파비콘, meta description 160자 안팎, robots.txt·sitemap.xml(site 주소가 있을 때).
   - <img> loading="lazy"(표지 제외)와 실제 width/height.
-  - 참고문헌 번호 항목에 id ref-N, 참고문헌 절에 "인용하는 법", repo_url이 있으면 푸터에 오류 제보 링크.
+  - 참고문헌 번호 항목에 id ref-N, 본문의 저자-연도 인용을 그 항목으로 잇는 링크, 참고문헌 절에 "인용하는 법", repo_url이 있으면 푸터에 오류 제보 링크.
 매니페스트에 필요한 정보가 없으면 그 항목만 조용히 건너뛴다.
 """
 import re, html, json, struct, pathlib
@@ -127,17 +127,18 @@ h1:hover>.anchor,h2:hover>.anchor,h3:hover>.anchor,.anchor:focus{opacity:1}
 .reader-bar button{font:inherit;font-size:.82rem;line-height:1;padding:.5rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .reader-bar button:hover,.reader-bar button[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
 body{padding-top:56px}
-#reader-toc{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--bg);border-right:1px solid var(--line);z-index:58;overflow-y:auto;padding:16px 14px 40px;box-sizing:border-box;transform:translateX(-105%);transition:transform .2s;font-size:.9rem;line-height:1.5}
-#reader-toc.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.3)}
+#reader-toc{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--bg);border-right:1px solid var(--line);z-index:58;overflow-y:auto;padding:16px 14px 40px;box-sizing:border-box;transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility 0s .2s;font-size:.9rem;line-height:1.5}
+#reader-toc.open{transform:none;visibility:visible;transition:transform .2s,visibility 0s;box-shadow:0 0 40px rgba(0,0,0,.3)}
 #reader-toc .toc-h{font-weight:800;margin:0 0 8px;font-size:.95rem}
 #reader-toc ol{list-style:none;margin:0;padding:0}
 #reader-toc li a{display:block;padding:.28rem .5rem;border-radius:6px;text-decoration:none;color:var(--text)}
 #reader-toc li.part a{color:var(--muted);font-weight:700;margin-top:.5rem;font-size:.82rem}
 #reader-toc li a:hover{background:var(--panel)}
 #reader-toc li a.on{color:var(--accent);background:var(--panel);font-weight:700}
+a.cite{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.cite:hover{color:var(--accent)}
 #reader-shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:57;display:none}
 #reader-shade.open{display:block}
-@media (min-width:1360px){#reader-toc{transform:none;top:56px;bottom:auto;max-height:calc(100vh - 72px);left:max(12px,calc(50% - 410px - 296px));width:270px;border:1px solid var(--line);border-radius:10px;box-shadow:none}#reader-toc.open{box-shadow:none}#btn-toc{display:none}#reader-shade{display:none!important}}
+@media (min-width:1360px){#reader-toc{transform:none;visibility:visible;top:56px;bottom:auto;max-height:calc(100vh - 72px);left:max(12px,calc(50% - 410px - 296px));width:270px;border:1px solid var(--line);border-radius:10px;box-shadow:none}#reader-toc.open{box-shadow:none}#btn-toc{display:none}#reader-shade{display:none!important}}
 #reader-search{position:fixed;top:52px;right:10px;left:10px;max-width:520px;margin-left:auto;z-index:59;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 12px 36px rgba(0,0,0,.25);display:none;box-sizing:border-box}
 #reader-search.open{display:block}
 #reader-search input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}
@@ -294,6 +295,40 @@ def enhance(h, m, out, title, site):
             body = (body[:6 + sub.start()] + cite + '\n' + body[6 + sub.start():]) if sub else re.sub(r'(</h[1-3]>)', lambda x: x.group(1) + '\n' + cite, body, count=1)
             st['인용하는 법'] = 1
         h = h[:rs.start()] + body + h[i:]
+        # 본문의 저자-연도 인용(Bayus(2013), Bayus 2013, Nolte 외 2020, Helic·Santos 2026, Wenger와 Snyder(2000))을
+        # 첫 저자·연도가 한 항목에만 맞을 때 그 항목으로 잇는다
+        keys = {}
+        for lm in re.finditer(r'<li id="(ref-\d+)">(.*?)</li>', body, re.S):
+            em = re.match(r'(?:\[[^\]]*\]\s*)?([A-Z][A-Za-z\'’-]+)(?:[^()]*?)\((\d{4})[a-z]?\)', _text(lm.group(2)))
+            if em:
+                keys.setdefault((em.group(1), em.group(2)), []).append(lm.group(1))
+        keys = {k: v[0] for k, v in keys.items() if len(v) == 1}
+        n_cite = 0
+        if keys:
+            names = sorted({a for a, _ in keys}, key=len, reverse=True)
+            crx = re.compile(r'(?<![A-Za-z])(' + '|'.join(re.escape(a) for a in names) + r')((?:(?:·|,\s|\s&amp;\s|와\s|과\s)[A-Z][A-Za-z\'’-]+)*(?:\s외)?)(?:(\()(\d{4})\)|(\s)(\d{4}))(?![0-9])')
+
+            def _cite(cm):
+                nonlocal n_cite
+                rid = keys.get((cm.group(1), cm.group(4) or cm.group(6)))
+                if not rid:
+                    return cm.group(0)
+                n_cite += 1
+                return f'<a class="cite" href="#{rid}">{cm.group(0)}</a>'
+            head, tail = h[:rs.start()], h[rs.start():]
+            # 태그 밖 글자만 바꾸고, 링크·코드·제목 안은 건드리지 않는다
+            out_, skip = [], 0
+            for tok in re.split(r'(<[^>]+>)', head):
+                if tok.startswith('<'):
+                    tm2 = re.match(r'<(/?)(a|code|pre|h[1-6]|script|style|title)\b', tok)
+                    if tm2:
+                        skip += -1 if tm2.group(1) else 1
+                        skip = max(skip, 0)
+                    out_.append(tok)
+                else:
+                    out_.append(crx.sub(_cite, tok) if not skip else tok)
+            h = ''.join(out_) + tail
+        st['본문 인용 링크'] = n_cite
     st['참고문헌 앵커'] = n_ref
 
     # ---- 4. 이미지 lazy·크기 ----
