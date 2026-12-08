@@ -100,7 +100,8 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 
 1. **원고 CI 정적 점검:** `.claude/skills/manuscript-qa/scripts/run_ci.sh check {slug}/04_manuscript.md` → `{slug}/ci_report.md`. 중복 문단은 정리하고, 과한 단정어는 근거가 받치지 못하는 문장만 고친다. 건수를 0으로 만드는 것이 목표가 아니다.
 2. **writing-deslop 11개 패턴:** writing-deslop 스킬(Skill 도구로 부르거나, `~/.claude/skills/`·플러그인 캐시에서 SKILL.md를 찾는다)의 정의로 원고를 훑고, 확정한 것만 활성 프로필의 문체로 고친다. 기본은 외부 전송 없는 직접 점검이다. 문단을 외부 API로 보내는 `--jev`는 기본으로 쓰지 않는다. 두 조건이 모두 맞을 때만 쓴다. 첫째, 사용자가 이 세션에서 외부 전송을 명시적으로 허락했다. 둘째, 원고의 비식별 검토가 끝났다. 쓰면 `proofread_log.md`에 "Jev 사용: 사용자 허락 {날짜}"를 남긴다. 기밀·미공개 내용이 섞일 수 있는 원고를 외부 서비스로 보내지 않기 위해서다.
-3. 고친 곳은 `04_manuscript.md`와 그 원천(`chapters/{NN}_final.md` 또는 부속 원고) 양쪽에 반영하고, `{slug}/proofread_log.md`에 기록한다.
+3. **문장 호흡 다듬기 (tech-book):** `manuscript-qa` §2.5. editor가 산문 문단만 `voice.md` §8로 다듬고, `polish_check.py`로 기계 대조한 뒤, 새 컨텍스트의 `fact-checker`가 `_polish/{NN}_pairs.md`로 뜻이 바뀐 문장만 되돌린다. 다듬는 쪽과 대조하는 쪽을 나누는 이유는 다듬은 사람이 자기 문장의 뜻 변화를 놓치기 쉬워서다.
+4. 고친 곳은 `04_manuscript.md`와 그 원천(`chapters/{NN}_final.md` 또는 부속 원고) 양쪽에 반영하고, `{slug}/proofread_log.md`에 기록한다.
 
 도구가 설치돼 있지 않으면 건너뛴다. manuscript-ci가 없으면 `run_ci.sh`가 종료 코드 3을 낸다. writing-deslop 스킬이 없으면 스킬 파일을 찾을 수 없다. 어느 쪽이든 건너뛴 사실을 로그와 완료 보고에 적는다. 교정 패스는 사실을 바꾸지 않는다. 문형을 고치다 주장이 달라질 것 같으면 "보류"로 남긴다.
 
