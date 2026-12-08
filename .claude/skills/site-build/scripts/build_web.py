@@ -5,6 +5,7 @@
   - 제목·부제·표지 alt·저장소 링크(repo_url, 있으면)는 <slug>/book_manifest.json에서 읽는다.
   - 색은 매니페스트의 theme.light_accent / theme.dark_accent(없으면 기본값)로 정한다.
   - site 폴더에는 cover.png·BOOK.md·epub/·presentation/이 함께 놓인다고 가정하고 링크한다.
+  - site/BOOK.md가 있으면 같은 CSS로 site/about/index.html(책 소개 페이지)을 만들고, 표지의 "책 소개" 버튼을 그쪽에 단다.
   - site 폴더에 media/opening.mp4(와 media/opening.jpg)가 있으면 표지 아래에 영상을 싣는다(매니페스트 web_videos로 바꿀 수 있다).
 목차("목차"/"차례") 항목은 같은 제목의 장으로 링크하고, 부(部) 항목은 접는다(web_toc_fold: false로 끔).
 매니페스트 선택 항목: hero_note(표지 옆 안내), web_paths(독자별 읽는 길)·web_paths_title(그 묶음 제목, 기본 자리별로 읽기), edition_history(변경 이력), share_description·site_url(공유 미리보기).
@@ -79,7 +80,8 @@ h = re.sub(r'<nav epub:type="landmarks".*?</nav>', '', h, flags=re.S)
 h = re.sub(r'<p><img src="([^"]+)" />\s*(그림 [\d-]+\.[^<]*)</p>',
            lambda x: f'<figure><img src="{x.group(1)}" alt="{x.group(2).strip()}" /><figcaption>{x.group(2).strip()}</figcaption></figure>', h)
 h = re.sub(r'<style>.*?</style>', '', h, flags=re.S).replace('</head>', CSS + '\n</head>', 1)
-links = [f'<a href="epub/{epub.name}">EPUB 내려받기</a>', '<a href="BOOK.md">책 소개</a>']
+_about = (out / 'BOOK.md').exists()   # 책 소개 md가 있으면 about/ 페이지로 만들어 그쪽에 링크한다(md 원문은 브라우저에서 텍스트로 뜬다)
+links = [f'<a href="epub/{epub.name}">EPUB 내려받기</a>'] + (['<a href="about/">책 소개</a>'] if _about else [])
 if (out / 'presentation' / 'index.html').exists():   # 발표자료가 아직 없으면 버튼을 달지 않는다(404 링크 방지)
     links.append('<a href="presentation/">발표자료</a>')
 for l in m.get('web_links', []):   # 표지 아래 버튼 줄에 더할 링크(매니페스트). download 가 참이면 내려받기 링크
@@ -175,6 +177,24 @@ def _linkify(doc):
             out_s.append(html.escape(txt[last:], quote=False))
             parts[i] = ''.join(out_s)
     return ''.join(parts), n
+# 책 소개 페이지: site/BOOK.md(원본) → site/about/index.html. 웹판과 같은 CSS·테마, 위에 웹판·EPUB으로 돌아가는 링크.
+if _about:
+    _ab = subprocess.run(['pandoc', '-f', 'gfm', '-t', 'html5', str(out / 'BOOK.md')], capture_output=True, text=True, check=True).stdout
+    _ab = re.sub(r'<table', '<div class="tbl"><table', _ab).replace('</table>', '</table></div>')
+    _ab = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener noreferrer"', _ab)
+    from web_reader import HEAD_JS as _HJS
+    _nav = (f'<p class="dl" style="justify-content:flex-start"><a href="../">웹에서 읽기</a><a href="../epub/{epub.name}">EPUB 내려받기</a>'
+            + ('<a href="../presentation/">발표자료</a>' if (out / 'presentation' / 'index.html').exists() else '') + '</p>')
+    _desc = html.escape(m.get('share_description') or m.get('subtitle', ''), quote=True)
+    (out / 'about').mkdir(exist_ok=True)
+    (out / 'about' / 'index.html').write_text(
+        f'<!doctype html>\n<html lang="{m.get("language", "ko")}">\n<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />'
+        f'<title>책 소개 · {html.escape(m.get("title", ""))}</title><meta name="description" content="{_desc}" />'
+        + (f'<link rel="canonical" href="{_site}about/" /><meta property="og:image" content="{_site}cover.png" />' if _site else '')
+        + f'<meta property="og:title" content="책 소개 · {html.escape(title, quote=True)}" />{_HJS}{CSS}'
+        '<style>.about-cover{float:right;width:150px;margin:0 0 16px 20px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.2)}'
+        '@media (max-width:560px){.about-cover{float:none;display:block;margin:0 auto 16px}}h1{margin-top:1rem}</style></head>\n<body>\n'
+        f'{_nav}<img class="about-cover" src="../cover.png" alt="{alt}" />\n{_ab}\n{_nav}\n</body></html>\n', encoding='utf-8')
 from web_reader import enhance as _enhance   # 고정 주소·목차·검색·테마·인쇄·SEO·이미지 크기·참고문헌 앵커
 h, _rst = _enhance(h, m, out, title, _site)
 h, n_url = _linkify(h)

@@ -409,7 +409,7 @@ def enhance(h, m, out, title, site):
     robots = 'User-agent: *\nAllow: /\n' + (f'Sitemap: {site}sitemap.xml\n' if site else '')
     (out / 'robots.txt').write_text(robots, encoding='utf-8')
     if site:
-        urls = [site] + ([site + 'presentation/'] if (out / 'presentation' / 'index.html').exists() else [])
+        urls = [site] + ([site + 'presentation/'] if (out / 'presentation' / 'index.html').exists() else []) + ([site + 'about/'] if (out / 'about' / 'index.html').exists() else [])
         lm = f'<lastmod>{html.escape(m["pub_date"])}</lastmod>' if m.get('pub_date') else ''
         (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + ''.join(f'<url><loc>{html.escape(u)}</loc>{lm}</url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')

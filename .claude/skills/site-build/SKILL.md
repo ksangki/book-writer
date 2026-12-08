@@ -13,7 +13,8 @@ EPUB이 나온 뒤 Phase 6에서 돈다. 모든 책이 같은 모양의 동반 �
 {slug}/site/                  ← 공개 저장소에 그대로 올라가는 폴더
   index.html                  웹 버전 (EPUB → pandoc HTML)
   cover.png                   {slug}/cover.png 복사본
-  BOOK.md                     책 소개 md 복사본
+  BOOK.md                     책 소개 md 복사본 (원본, 저장소에서 렌더링)
+  about/index.html            책 소개 웹 페이지 (build_web.py가 BOOK.md로 만든다, 표지 "책 소개" 버튼이 가리킴)
   epub/{책-제목}-v{version}.epub
   figures/fig-*.svg           본문 그림 (덱이 ../figures로 참조)
   media/                      웹 버전이 추출한 그림
