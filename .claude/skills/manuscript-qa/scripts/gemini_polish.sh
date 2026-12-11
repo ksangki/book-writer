@@ -44,20 +44,23 @@ SID=$(printf '%s' "$SENT" | jq -r '[.. | objects | .comet_message_id? // empty |
 [[ -n "$SID" ]] || { echo "전송 실패: $SENT" >&2; exit 1; }
 echo "보냄: $NAME_IN (message $SID) — 결과 파일을 기다린다"
 
-# 3. 첨부가 달린 Gemini 메시지를 기다린다 (.md 첨부를 우선)
+# 3. 이 파일의 결과가 첨부된 Gemini 메시지를 기다린다.
+#    Gemini는 같은 DM에 연달아 온 파일을 한 답에 묶어 '{이름}(1).md'처럼 붙이므로, 파일 이름(확장자 앞 줄기)으로 자기 첨부만 고른다.
+#    이름이 맞는 첨부가 없고 첨부가 하나뿐인 답이면 그것을 쓴다(이름을 바꿔 돌려준 경우).
+STEM="${NAME_IN%.*}"
 ELAPSED=0; REF=""
 while (( ELAPSED < MAX_WAIT )); do
   sleep "$POLL"; ELAPSED=$((ELAPSED + POLL))
   R=$(gsk genteam read --channel_id "$CH" --after_message_id "$SID" --limit 50 2>/dev/null || true)
-  REF=$(printf '%s' "$R" | jq -r '
+  REF=$(printf '%s' "$R" | jq -r --arg stem "$STEM" '
     [ .data.items[]? | .data | select(.sender_actor_type=="agent" and ((.attachments // []) | length > 0)) ]
-    | last // empty
-    | . as $m
-    | [ ($m.attachments | to_entries[])
+    | map(. as $m | [ ($m.attachments | to_entries[])
         | {ref: (.value.attachment_ref // ($m.comet_message_id + ":" + (.key|tostring))),
-           md: ((.value.file_name // .value.name // "") | test("\\.(md|markdown|txt)$"; "i"))} ]
-    | (map(select(.md)) + .) | first | .ref // empty' 2>/dev/null || true)
-  [[ -n "$REF" ]] && break
+           fn: (.value.file_name // .value.name // ""), n: ($m.attachments|length)} ])
+    | flatten
+    | ( map(select(.fn | startswith($stem)) | select(.fn | test("\\.(md|markdown|txt)$"; "i"))) | last | .ref )
+      // ( map(select(.n == 1)) | last | .ref ) // empty' 2>/dev/null || true)
+[[ -n "$REF" ]] && break
 done
 [[ -n "$REF" ]] || { echo "${MAX_WAIT}초 안에 결과 파일이 오지 않음 (message $SID)" >&2; exit 1; }
 
