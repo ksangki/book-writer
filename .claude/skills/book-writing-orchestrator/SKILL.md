@@ -100,7 +100,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 
 1. **원고 CI 정적 점검:** `.claude/skills/manuscript-qa/scripts/run_ci.sh check {slug}/04_manuscript.md` → `{slug}/ci_report.md`. 중복 문단은 정리하고, 과한 단정어는 근거가 받치지 못하는 문장만 고친다. 건수를 0으로 만드는 것이 목표가 아니다.
 2. **writing-deslop 11개 패턴:** writing-deslop 스킬(Skill 도구로 부르거나, `~/.claude/skills/`·플러그인 캐시에서 SKILL.md를 찾는다)의 정의로 원고를 훑고, 확정한 것만 활성 프로필의 문체로 고친다. 기본은 외부 전송 없는 직접 점검이다. 문단을 외부 API로 보내는 `--jev`는 기본으로 쓰지 않는다. 두 조건이 모두 맞을 때만 쓴다. 첫째, 사용자가 이 세션에서 외부 전송을 명시적으로 허락했다. 둘째, 원고의 비식별 검토가 끝났다. 쓰면 `proofread_log.md`에 "Jev 사용: 사용자 허락 {날짜}"를 남긴다. 기밀·미공개 내용이 섞일 수 있는 원고를 외부 서비스로 보내지 않기 위해서다.
-3. **문장 호흡 다듬기 (tech-book):** `manuscript-qa` §2.5. editor가 산문 문단만 `voice.md` §8로 다듬고, `polish_check.py`로 기계 대조한 뒤, 새 컨텍스트의 `fact-checker`가 `_polish/{NN}_pairs.md`로 뜻이 바뀐 문장만 되돌린다. 다듬는 쪽과 대조하는 쪽을 나누는 이유는 다듬은 사람이 자기 문장의 뜻 변화를 놓치기 쉬워서다.
+3. **문장 호흡 다듬기 (tech-book):** `manuscript-qa` §2.5. editor가 산문 문단만 `voice.md` §8로 다듬고, `polish_check.py`로 기계 대조한 뒤, 새 컨텍스트의 `fact-checker`가 `_polish/{NN}_pairs.md`로 뜻이 바뀐 문장만 되돌린다. 다듬는 쪽과 대조하는 쪽을 나누는 이유는 다듬은 사람이 자기 문장의 뜻 변화를 놓치기 쉬워서다. 저자가 외부 다듬기를 허락한 책(매니페스트 `"external_polish": "genspark-gemini"` 또는 세션 안의 직접 요청)은 다듬는 쪽을 젠스파크 Gemini로 바꾼다(`manuscript-qa` §2.6: `gemini_polish.sh` → `polish_merge.py` → `polish_check.py` → fact-checker 뜻 대조). 교정 패스의 마지막 문장 변경이라, 이 뒤의 수락 게이트가 다듬은 원고를 그대로 본다. `gsk`가 없으면(종료 코드 3) editor가 다듬는다.
 4. 고친 곳은 `04_manuscript.md`와 그 원천(`chapters/{NN}_final.md` 또는 부속 원고) 양쪽에 반영하고, `{slug}/proofread_log.md`에 기록한다.
 
 도구가 설치돼 있지 않으면 건너뛴다. manuscript-ci가 없으면 `run_ci.sh`가 종료 코드 3을 낸다. writing-deslop 스킬이 없으면 스킬 파일을 찾을 수 없다. 어느 쪽이든 건너뛴 사실을 로그와 완료 보고에 적는다. 교정 패스는 사실을 바꾸지 않는다. 문형을 고치다 주장이 달라질 것 같으면 "보류"로 남긴다.
@@ -197,6 +197,7 @@ EPUB과 책 소개가 나오면 매번, 같은 방식으로 동반 산출물을 
 | 삽화만 다시 | Phase 5 `book-illustrations` (해당 장 지우고 draw → sheet 확인 → insert) → EPUB 재빌드 → 6 |
 | 문체 점검 요청 | `style-guardian`을 지정 장에 한 번 |
 | 교정만 다시(CI·deslop) | Phase 4.4 → 원고가 바뀌면 4.5의 영향받은 기준 → 5 → 6 |
+| 외부 모델 문체 다듬기(이미 나온 책, "Gemini로 다듬어") | `manuscript-qa` §2.6을 장·부속 원고마다 → fact-checker 뜻 대조 → 재조립·삽화 insert → 4.5의 영향받은 기준 → 5(minor 판, 판 이력 "문체 다듬기, 내용·수치 변경 없음") → 6(웹·덱. 영상은 내레이션이 바뀐 문장을 인용할 때만 재녹음, 표지 판본만 바뀌면 재캡처·렌더). 공개는 저자 요청 시 Phase 8 |
 | 발표자료·웹만 다시 | Phase 6 `site-builder` (덱 내용만이면 `deck/slides.py` 수정 후 재빌드) |
 | 홍보 영상만 다시 | Phase 6 brag 호출만 |
 | 오프닝 영상만 다시(속도·문구·소리) | Phase 6 showreel → `site/media/opening.*` 교체 → 웹 재빌드 |
@@ -218,7 +219,7 @@ EPUB과 책 소개가 나오면 매번, 같은 방식으로 동반 산출물을 
 | narrative 계획이 인물·설정을 충분히 정하지 않음 | continuity-keeper가 1장 final에서 캐논을 뽑아 bible을 채운다 |
 | 표지 생성 실패 | ImageMagick 타이포 표지로 대체하고 알린다 |
 | EPUB 빌드 실패 | 에러 메시지를 그대로 보고하고 원고는 보존한다 |
-| 선택 도구가 없음 (manuscript-ci 종료 코드 3 · writing-deslop 스킬 없음 · Chrome 없음(shot.sh 종료 코드 2) · showreel 스킬 없음 · brag 플러그인 없음 · codex CLI 없음(codex_review.sh 종료 코드 3)) | 해당 단계만 건너뛰고 흐름은 계속한다. 건너뛴 도구와 설치 방법을 완료 보고에 적는다 |
+| 선택 도구가 없음 (manuscript-ci 종료 코드 3 · writing-deslop 스킬 없음 · Chrome 없음(shot.sh 종료 코드 2) · showreel 스킬 없음 · brag 플러그인 없음 · codex CLI 없음(codex_review.sh 종료 코드 3) · gsk·jq 없음(gemini_polish.sh 종료 코드 3)) | 해당 단계만 건너뛰고 흐름은 계속한다. 건너뛴 도구와 설치 방법을 완료 보고에 적는다 |
 | 덱 빌드가 종료 코드 1 (`'쉽게 말하면'` 누락 또는 참조 파일 없음) | 누락 슬라이드에 `ez()`를 달거나 site에 그림·표지를 복사한 뒤 다시 빌드한다 |
 
 ## 파일 규칙

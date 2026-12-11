@@ -58,6 +58,32 @@ deslop 뒤에 장마다 한 번 돈다. 짧은 평서문을 끊어 늘어놓아 
 
 외부 모델이나 사람이 다듬은 원고를 받아 넣을 때도 같은 1~4를 쓴다. 받은 파일이 EPUB에서 뽑은 것이라면 목록·굵은 글씨·표 제목·상자가 풀려 있으니, 산문 문단만 받고 구조는 원고 쪽을 따른다.
 
+## 2.6 외부 모델 다듬기: 젠스파크 Gemini (선택, v2.4.6)
+
+§2.5의 1번(다듬기)을 editor 대신 젠스파크 Gemini에게 맡기는 방식이다. 2~4번(기계 대조·뜻 대조·재통합)은 그대로 한다. 원고 파일을 외부 서비스로 보내므로 **저자가 그 책에 대해 허락했을 때만** 쓴다. 허락은 매니페스트 `"external_polish": "genspark-gemini"`로 남기거나, 저자가 이 세션에서 "Gemini로 다듬어" 같이 직접 말한 경우다. 개인정보·인증정보·미공개 사업정보가 섞인 원고는 보내지 않는다.
+
+준비(한 번): `gsk`(젠스파크 CLI) 로그인과 `jq`. 채널은 스크립트가 `gsk genteam dm --op list --server_slug genspark`에서 이름이 "Gemini"인 DM을 찾는다. 다른 채널을 쓰려면 `GEMINI_DM_CHANNEL_ID`를 둔다.
+
+대상은 산문이 있는 원천 파일이다: `chapters/{NN}_final.md`, 서문·맺음말·부록·저자 소개 같은 부속 원고(`parts/*.md` 등). 판권·참고문헌·도구 양식만 있는 파일은 보내지 않는다.
+
+장마다(여러 장은 백그라운드로 2~3개씩 나눠 돌린다):
+
+```bash
+Q=.claude/skills/manuscript-qa/scripts
+mkdir -p {slug}/_polish
+cp {slug}/chapters/{NN}_final.md {slug}/_polish/{NN}_before.md
+$Q/gemini_polish.sh {slug}/_polish/{NN}_before.md {slug}/_polish/{NN}_gemini.md          # 보내고 · 기다리고 · 받기
+python3 $Q/polish_merge.py {slug}/_polish/{NN}_before.md {slug}/_polish/{NN}_gemini.md \
+  {slug}/chapters/{NN}_final.md --report {slug}/_polish/{NN}_merge.json                    # 산문만 받아 넣기
+python3 $Q/polish_check.py {slug}/_polish/{NN}_before.md {slug}/chapters/{NN}_final.md \
+  --anchors {slug}/illustrations/plan.json --pairs {slug}/_polish/{NN}_pairs.md            # §2.5의 2번
+```
+
+- `gemini_polish.sh`는 지시문 `gemini_polish_prompt.md`(산문만, 문단 수 유지, 숫자·근거 표시·굵은 글씨 유지, 사실·세기 추가 금지, 엠 대시·금지어)를 붙여 보낸다. Gemini는 진행 안내를 먼저 보내고 파일을 나중에 붙이므로, 첨부가 달린 응답이 올 때까지 기다린다(기본 20분, `GEMINI_MAX_WAIT`). 종료 코드 3은 `gsk`·`jq`가 없다는 뜻이다. 이 단계를 건너뛰고 §2.5를 editor가 한다.
+- `polish_merge.py`는 받은 파일과 원본을 블록 단위로 맞춰 산문 문단만 받는다. 제목·표·그림·HTML은 언제나 원본을 두고, 목록·인용 상자는 줄 수가 같을 때만 받는다. 풀린 굵은 글씨는 되살린다. `unaligned`나 `LOWSIM`이 나오면 그 문단을 열어 보고 원본을 둘지 정한다.
+- 이어서 §2.5의 3번(새 컨텍스트 fact-checker의 뜻 대조)을 반드시 한다. 외부 모델은 강조 부사("완전히·전혀·가장"), 판단 덧붙이기("관행처럼"), 화자의 말 바꾸기("말했다"→"털어놓았다")를 자주 넣는다. 2026-12 axedu에서 약 24곳, ax-hr에서 약 17곳을 되돌렸다.
+- `proofread_log.md`의 문장 호흡 줄에 "다듬기: Gemini(젠스파크) {날짜}, 허락 근거"를 적는다.
+
 ## 3. 기록
 
 `{slug}/proofread_log.md`에 한 파일로 append한다.
