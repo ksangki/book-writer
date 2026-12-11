@@ -52,9 +52,10 @@ No stock photography. No generic tech gradient.
 ## 이미지 생성 도구 우선순위
 
 1. **로컬 Codex CLI 이미지 생성** — 가장 선호. `codex features list`에 `image_generation … true`이면 GPT 이미지 모델로 바로 그린다. ChatGPT 웹을 거치지 않고, API 키를 따로 넣지 않으며, 한글 제목·부제·저자를 정확히 그린다(2026-11 「코드 너머의 리더」 표지 시안 2개에서 확인).
-2. **이미지 생성 MCP** (설치되어 있으면)
-3. **외부 API** — OpenAI `gpt-image-1`, Stability SDXL 등 (사용자 API 키 필요)
-4. **ImageMagick 폴백** — 단순 타이포그래피 플레이스홀더
+2. **젠스파크 CLI(`gsk img`)** — Codex가 없거나 실패할 때(2026-12 구독 해지로 403). `gsk_image.sh`가 `codex_image.sh`와 같은 인자를 받는다: `bash $S/gsk_image.sh prompt.md out.png 1600x2400 2:3`. 모델은 `GSK_IMAGE_MODEL`(기본 `gpt-image-2.5`). 지시문이 젠스파크 서버로 가므로 사내 정보·실명은 넣지 않는다. 종료 코드 3이면 다음 도구로.
+3. **이미지 생성 MCP** (설치되어 있으면)
+4. **외부 API** — OpenAI `gpt-image-1`, Stability SDXL 등 (사용자 API 키 필요)
+5. **ImageMagick 폴백** — 단순 타이포그래피 플레이스홀더
 
 ## Codex로 그리기
 
@@ -115,7 +116,7 @@ convert -size 1600x2560 \
 
 ## Version 1 (YYYY-MM-DD)
 - Concept: {A/B/C}
-- Tool: {codex / mcp / api / imagemagick}
+- Tool: {codex / gsk / mcp / api / imagemagick}
 - Prompt:
   ```
   ...

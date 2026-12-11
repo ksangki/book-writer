@@ -1,6 +1,6 @@
 ---
 name: book-illustrations
-description: Phase 5 — give every chapter one imagined-scene illustration, the same way every time. An agent writes {slug}/illustrations/plan.json (anchor paragraph, caption, alt, scene) from the accepted manuscript; illustrations.py draws each with the local Codex CLI image generation (cover-design/scripts/codex_image.sh, parallel), crops to 1400×933 JPEG, builds a contact sheet for visual review, and inserts the 삽화 lines with the fixed fiction notice into 04_manuscript.md before the EPUB build. Triggers on "삽화", "일러스트", "장마다 그림", "Codex로 삽화".
+description: Phase 5 — give every chapter one imagined-scene illustration, the same way every time. An agent writes {slug}/illustrations/plan.json (anchor paragraph, caption, alt, scene) from the accepted manuscript; illustrations.py draws each with the local Codex CLI image generation (cover-design/scripts/codex_image.sh, parallel), falling back to Genspark `gsk img` (gsk_image.sh) when Codex fails, crops to 1400×933 JPEG, builds a contact sheet for visual review, and inserts the 삽화 lines with the fixed fiction notice into 04_manuscript.md before the EPUB build. Triggers on "삽화", "일러스트", "장마다 그림", "Codex로 삽화", "젠스파크로 삽화".
 ---
 
 # 삽화 (장마다 한 점)
@@ -9,7 +9,7 @@ description: Phase 5 — give every chapter one imagined-scene illustration, the
 
 ## 언제
 
-Phase 4.5 수락 뒤, Phase 5에서 표지와 함께 그린다(둘 다 Codex 이미지 생성이고 시간이 걸리므로 백그라운드로 동시에). EPUB 빌드 전에 원고에 넣는다. 장르별 기본값: tech-book·practical·essay는 장마다 1점, narrative는 계획이 정한 장면만. codex CLI가 없거나 `image_generation`이 꺼져 있으면 건너뛰고 완료 보고에 적는다.
+Phase 4.5 수락 뒤, Phase 5에서 표지와 함께 그린다(둘 다 Codex 이미지 생성이고 시간이 걸리므로 백그라운드로 동시에). EPUB 빌드 전에 원고에 넣는다. 장르별 기본값: tech-book·practical·essay는 장마다 1점, narrative는 계획이 정한 장면만. 그리는 도구는 `--engine`(또는 `BOOK_IMAGE_ENGINE`)으로 정한다. 기본 `auto`는 Codex를 먼저 쓰고, 실패하면(미설치·기능 꺼짐·구독 해지 403 등) 같은 지시문으로 젠스파크 `gsk img`(`cover-design/scripts/gsk_image.sh`, 모델 `GSK_IMAGE_MODEL` 기본 `gpt-image-2.5`, 3:2)로 다시 그린다. 한 장 30초~1분이다. 지시문은 화풍과 장면 묘사뿐이지만 외부 서버로 가므로 사내 이름·실명·수치를 넣지 않는다. 두 도구가 모두 없으면 건너뛰고 완료 보고에 적는다.
 
 ## 순서
 
@@ -17,7 +17,7 @@ Phase 4.5 수락 뒤, Phase 5에서 표지와 함께 그린다(둘 다 Codex 이
 B={slug 폴더}; S=~/source/github/book-writer-harness/.claude/skills/book-illustrations/scripts
 # 1. 계획: 에이전트가 $B/illustrations/plan.json을 쓴다(아래 규칙). 원고는 고치지 않는다
 # 2. 그리기: 한 장 3~4분, 4장씩 동시(run_in_background)
-python3 $S/illustrations.py draw $B --jobs 4
+python3 $S/illustrations.py draw $B --jobs 4            # Codex → 실패하면 gsk. 한쪽만: --engine gsk
 # 3. 보기: 접촉 시트를 Read로 직접 본다. 글자·로고·손가락·실존 인물 닮음이 보이면 그 장만 지우고 다시 그린다
 python3 $S/illustrations.py sheet $B          # → illustrations/sheet.jpg
 rm $B/illustrations/ch04.jpg $B/illustrations/raw/ch04*; python3 $S/illustrations.py draw $B --only ch04
@@ -43,4 +43,4 @@ python3 $S/illustrations.py insert $B
 
 - 접촉 시트를 직접 본다. 화면·종이에 읽히는 글자, 로고, 이상한 손, 실존 인물처럼 보이는 얼굴이 있으면 다시 그린다.
 - 원고의 `![삽화.` 수가 plan의 항목 수와 같고, 삽화 줄 앞뒤가 빈 줄인지 본다. 붙어 있으면 pandoc이 그림으로 인식하지 못한다.
-- 판권에 생성 이미지 고지가 있는지 본다(cross-review의 판권 규칙). 예: "삽화는 OpenAI 이미지 모델(Codex CLI)로 생성한 상상 장면이다."
+- 판권에 생성 이미지 고지가 있는지 본다(cross-review의 판권 규칙). 예: "삽화는 OpenAI 이미지 모델(Codex CLI)로 생성한 상상 장면이다." 젠스파크로 그렸으면 "장마다 실린 삽화 N점은 Genspark 이미지 생성 기능(gpt-image-2.5 모델)으로 그린 상상 장면이다." `draw`의 출력 줄 `✓ ch01.jpg (gsk)`에서 실제로 쓴 도구를 확인해 고지를 맞춘다.

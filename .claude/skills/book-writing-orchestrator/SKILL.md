@@ -20,7 +20,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 | 4.3. 통합 | `editor` | `04_manuscript.md`, `book_manifest.json`, `length_report.md` |
 | 4.4. 교정 패스 | `editor` + `manuscript-qa` (원고 CI · writing-deslop) | `ci_report.md`, `proofread_log.md`, 교정된 `04_manuscript.md` |
 | 4.5. 수락 게이트 | `manuscript-reviewer` (신선 컨텍스트) | `05_acceptance.md` |
-| 5. 표지 · 삽화 + EPUB | `cover-designer`·`book-illustrations`(둘 다 Codex 이미지, 백그라운드) + `epub-builder` → 빌드 CI | `cover.png`, `illustrations/ch*.jpg`, `{책-제목}-v{version}.epub`·`.md` |
+| 5. 표지 · 삽화 + EPUB | `cover-designer`·`book-illustrations`(둘 다 Codex 이미지, 실패하면 젠스파크 gsk, 백그라운드) + `epub-builder` → 빌드 CI | `cover.png`, `illustrations/ch*.jpg`, `{책-제목}-v{version}.epub`·`.md` |
 | 6. 웹 · 발표자료 · 영상 | `site-builder` → showreel 스킬(오프닝) → `talk-video`(발표 영상) → brag 스킬(홍보) | `{slug}/site/`(웹·발표자료·`media/opening.mp4`·`media/talk.mp4`), `{slug}/brag-output/brag.mp4` |
 | 7. 교차 검토 (요청 시) | `cross-review` (GPT 결과 수용 · 로컬 Codex 직접 검토 · 재대조) | `_v{이전}/`, `07_cross_review.md`, `illustrations/`, 새 판 EPUB |
 | 8. 공개 · 홍보 (요청 시) | `book-launch` | `ksangki/{repo}` 공개 저장소·Pages, `{slug}/linkedin/`(글·캐러셀) |
@@ -115,7 +115,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 
 ## Phase 5: 표지 · 삽화 + EPUB
 
-**삽화:** `book-illustrations` 스킬을 따른다. 에이전트 하나가 수락된 원고로 `{slug}/illustrations/plan.json`(장마다 1점: anchor·캡션·alt·장면)을 쓰고, `illustrations.py draw`를 표지와 함께 백그라운드로 돌린다. 접촉 시트를 직접 보고 글자·로고·실존 인물 닮음이 있는 장은 다시 그린 뒤, EPUB 빌드 전에 `illustrations.py insert`로 원고에 넣는다. 판권에 생성 이미지 고지를 단다. codex CLI가 없으면 건너뛰고 완료 보고에 적는다.
+**삽화:** `book-illustrations` 스킬을 따른다. 에이전트 하나가 수락된 원고로 `{slug}/illustrations/plan.json`(장마다 1점: anchor·캡션·alt·장면)을 쓰고, `illustrations.py draw`를 표지와 함께 백그라운드로 돌린다. 접촉 시트를 직접 보고 글자·로고·실존 인물 닮음이 있는 장은 다시 그린 뒤, EPUB 빌드 전에 `illustrations.py insert`로 원고에 넣는다. 판권에 생성 이미지 고지를 단다(실제로 쓴 도구 이름으로). Codex가 실패하면 `draw`가 젠스파크 `gsk img`로 자동으로 넘어간다. 둘 다 없을 때만 건너뛰고 완료 보고에 적는다. 표지도 Codex가 안 되면 `cover-design/scripts/gsk_image.sh`로 그린다.
 
 `cover-designer`를 백그라운드로 먼저 띄우고(`{slug}/cover.png`), 동시에 `epub-builder`를 호출한다. epub-builder는 매니페스트·콜로폰 정합성 확인과 책 소개 초안처럼 표지와 무관한 일을 먼저 하고, `cover.png`가 생긴 뒤 빌드한다. 산출물은 프로젝트 루트의 `{책-제목}-v{version}.epub`과 같은 stem의 책 소개 `{책-제목}-v{version}.md`.
 
@@ -219,7 +219,7 @@ EPUB과 책 소개가 나오면 매번, 같은 방식으로 동반 산출물을 
 | narrative 계획이 인물·설정을 충분히 정하지 않음 | continuity-keeper가 1장 final에서 캐논을 뽑아 bible을 채운다 |
 | 표지 생성 실패 | ImageMagick 타이포 표지로 대체하고 알린다 |
 | EPUB 빌드 실패 | 에러 메시지를 그대로 보고하고 원고는 보존한다 |
-| 선택 도구가 없음 (manuscript-ci 종료 코드 3 · writing-deslop 스킬 없음 · Chrome 없음(shot.sh 종료 코드 2) · showreel 스킬 없음 · brag 플러그인 없음 · codex CLI 없음(codex_review.sh 종료 코드 3) · gsk·jq 없음(gemini_polish.sh 종료 코드 3)) | 해당 단계만 건너뛰고 흐름은 계속한다. 건너뛴 도구와 설치 방법을 완료 보고에 적는다 |
+| 선택 도구가 없음 (manuscript-ci 종료 코드 3 · writing-deslop 스킬 없음 · Chrome 없음(shot.sh 종료 코드 2) · showreel 스킬 없음 · brag 플러그인 없음 · codex CLI 없음(codex_review.sh 종료 코드 3, 삽화·표지는 gsk로 넘어감) · gsk·jq 없음(gemini_polish.sh 종료 코드 3)) | 해당 단계만 건너뛰고 흐름은 계속한다. 건너뛴 도구와 설치 방법을 완료 보고에 적는다 |
 | 덱 빌드가 종료 코드 1 (`'쉽게 말하면'` 누락 또는 참조 파일 없음) | 누락 슬라이드에 `ez()`를 달거나 site에 그림·표지를 복사한 뒤 다시 빌드한다 |
 
 ## 파일 규칙

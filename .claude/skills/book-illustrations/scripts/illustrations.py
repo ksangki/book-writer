@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""장마다 삽화 한 점: Codex CLI 이미지 생성으로 그리고, 원고에 캡션·alt와 함께 넣는다.
+"""장마다 삽화 한 점: Codex CLI 또는 젠스파크(gsk) 이미지 생성으로 그리고, 원고에 캡션·alt와 함께 넣는다.
 
 사용법:
-  python3 illustrations.py draw   <slug 폴더> [--only ch03,ch07] [--jobs 4]   plan.json의 그림을 그린다(있는 것은 건너뜀)
+  python3 illustrations.py draw   <slug 폴더> [--only ch03,ch07] [--jobs 4] [--engine auto|codex|gsk]
+                                                                             plan.json의 그림을 그린다(있는 것은 건너뜀)
+    --engine: auto(기본, BOOK_IMAGE_ENGINE로도 지정)는 Codex를 먼저 쓰고 실패하면(미설치·기능 꺼짐·403 등) gsk로 다시 그린다.
   python3 illustrations.py sheet  <slug 폴더>                                  접촉 시트 illustrations/sheet.jpg
   python3 illustrations.py insert <slug 폴더>                                  04_manuscript.md에 삽화 줄을 넣는다(이미 있으면 건너뜀)
 
@@ -14,10 +16,11 @@
   ![삽화. {caption} 상상으로 그린 장면으로, 특정 인물이나 조직이 아니다.](illustrations/ch01.jpg){alt="{alt}"}
 - 그림은 1536×1024로 받아 1400×933 JPEG로 줄인다. 원본·로그는 illustrations/raw/에 남는다.
 """
-import argparse, concurrent.futures as cf, json, pathlib, subprocess, sys
+import argparse, concurrent.futures as cf, json, os, pathlib, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 CODEX_IMAGE = HERE.parent.parent / 'cover-design/scripts/codex_image.sh'
+GSK_IMAGE = HERE.parent.parent / 'cover-design/scripts/gsk_image.sh'
 NOTE = '상상으로 그린 장면으로, 특정 인물이나 조직이 아니다.'
 STYLE = ("Photorealistic editorial illustration for a Korean business book, landscape 3:2 (1536x1024). "
          "Modern office interiors at dusk: deep navy-blue evening light through large windows, warm desk-lamp light, calm cinematic mood, "
@@ -31,26 +34,41 @@ def load(book):
     return P, json.load(open(P / 'plan.json'))
 
 
-def draw_one(P, style, it):
+def run_engine(name, prompt, png):
+    if name == 'codex':
+        cmd = ['bash', str(CODEX_IMAGE), str(prompt), str(png), '1400x933^']
+    else:
+        cmd = ['bash', str(GSK_IMAGE), str(prompt), str(png), '1400x933^', '3:2']
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    ok = r.returncode == 0 and png.exists()
+    if not ok and png.exists():
+        png.unlink()  # 실패한 엔진의 반쪽 결과를 남기지 않는다(다음 엔진이 덮어쓰기 거부로 멈추지 않게)
+    return ok, f"{r.stdout.strip()[-200:]} {r.stderr.strip()[-200:]}"
+
+
+def draw_one(P, style, it, engine):
     out = P / it['file']
     if out.exists():
         return f"= {it['file']} 있음"
     raw = P / 'raw'; raw.mkdir(exist_ok=True)
     prompt = raw / (out.stem + '.prompt.md')
-    prompt.write_text(f"{style}\n\nScene: {it['scene']}\n\nGenerate exactly one landscape image (1536x1024).\n")
+    prompt.write_text(f"{style}\n\nScene: {it['scene']}\n\nGenerate exactly one landscape image (3:2).\n")
     png = raw / (out.stem + '.png')
-    r = subprocess.run(['bash', str(CODEX_IMAGE), str(prompt), str(png), '1400x933^'], capture_output=True, text=True)
-    if r.returncode != 0 or not png.exists():
-        return f"✗ {it['file']}: {r.stdout.strip()[-200:]} {r.stderr.strip()[-200:]}"
-    subprocess.run(['magick', str(png), '-gravity', 'center', '-extent', '1400x933', '-quality', '86', '-strip', str(out)], check=True)
-    return f"✓ {it['file']}"
+    msgs = []
+    for name in (['codex', 'gsk'] if engine == 'auto' else [engine]):
+        ok, msg = run_engine(name, prompt, png)
+        if ok:
+            subprocess.run(['magick', str(png), '-gravity', 'center', '-extent', '1400x933', '-quality', '86', '-strip', str(out)], check=True)
+            return f"✓ {it['file']} ({name})"
+        msgs.append(f"{name}: {msg}")
+    return f"✗ {it['file']}: " + ' | '.join(msgs)
 
 
-def draw(book, only, jobs):
+def draw(book, only, jobs, engine):
     P, plan = load(book); style = plan.get('style') or STYLE
     items = [it for it in plan['items'] if not only or it['file'].split('.')[0] in only]
     with cf.ThreadPoolExecutor(jobs) as ex:
-        for msg in ex.map(lambda it: draw_one(P, style, it), items):
+        for msg in ex.map(lambda it: draw_one(P, style, it, engine), items):
             print(msg, flush=True)
 
 
@@ -83,5 +101,6 @@ def insert(book):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['draw', 'sheet', 'insert']); ap.add_argument('book')
     ap.add_argument('--only', default=''); ap.add_argument('--jobs', type=int, default=4)
+    ap.add_argument('--engine', choices=['auto', 'codex', 'gsk'], default=os.environ.get('BOOK_IMAGE_ENGINE', 'auto'))
     a = ap.parse_args(); book = pathlib.Path(a.book).resolve()
-    {'draw': lambda: draw(book, set(filter(None, a.only.split(','))), a.jobs), 'sheet': lambda: sheet(book), 'insert': lambda: insert(book)}[a.cmd]()
+    {'draw': lambda: draw(book, set(filter(None, a.only.split(','))), a.jobs, a.engine), 'sheet': lambda: sheet(book), 'insert': lambda: insert(book)}[a.cmd]()
