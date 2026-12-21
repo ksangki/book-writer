@@ -17,10 +17,12 @@
 - 그림은 1536×1024로 받아 1400×933 JPEG로 줄인다. 원본·로그는 illustrations/raw/에 남는다.
 """
 import argparse, concurrent.futures as cf, json, os, pathlib, subprocess, sys
+import base64, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 CODEX_IMAGE = HERE.parent.parent / 'cover-design/scripts/codex_image.sh'
 GSK_IMAGE = HERE.parent.parent / 'cover-design/scripts/gsk_image.sh'
+DRAWTHINGS_URL = os.environ.get('DRAWTHINGS_URL', 'http://127.0.0.1:7860')
 NOTE = '상상으로 그린 장면으로, 특정 인물이나 조직이 아니다.'
 STYLE = ("Photorealistic editorial illustration for a Korean business book, landscape 3:2 (1536x1024). "
          "Modern office interiors at dusk: deep navy-blue evening light through large windows, warm desk-lamp light, calm cinematic mood, "
@@ -37,8 +39,18 @@ def load(book):
 def run_engine(name, prompt, png):
     if name == 'codex':
         cmd = ['bash', str(CODEX_IMAGE), str(prompt), str(png), '1400x933^']
-    else:
+    elif name == 'gsk':
         cmd = ['bash', str(GSK_IMAGE), str(prompt), str(png), '1400x933^', '3:2']
+    else:
+        body = {'prompt': pathlib.Path(prompt).read_text(), 'negative_prompt': 'text, letters, numbers, words, caption, logo, watermark, signature', 'width': 1216, 'height': 832, 'steps': int(os.environ.get('DRAWTHINGS_STEPS', '4')), 'guidance_scale': float(os.environ.get('DRAWTHINGS_GUIDANCE', '1.0')), 'seed': -1}
+        req = urllib.request.Request(DRAWTHINGS_URL.rstrip('/') + '/sdapi/v1/txt2img', data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=int(os.environ.get('DRAWTHINGS_TIMEOUT', '600'))) as response:
+                result = json.load(response)
+            png.write_bytes(base64.b64decode(result['images'][0]))
+            return True, 'Draw Things local API'
+        except Exception as e:
+            return False, str(e)
     r = subprocess.run(cmd, capture_output=True, text=True)
     ok = r.returncode == 0 and png.exists()
     if not ok and png.exists():
@@ -55,7 +67,9 @@ def draw_one(P, style, it, engine):
     prompt.write_text(f"{style}\n\nScene: {it['scene']}\n\nGenerate exactly one landscape image (3:2).\n")
     png = raw / (out.stem + '.png')
     msgs = []
-    for name in (['codex', 'gsk'] if engine == 'auto' else [engine]):
+    order = ['codex', 'gsk'] if engine == 'auto' else [engine]
+    if engine == 'auto': order.insert(0, 'drawthings')
+    for name in order:
         ok, msg = run_engine(name, prompt, png)
         if ok:
             subprocess.run(['magick', str(png), '-gravity', 'center', '-extent', '1400x933', '-quality', '86', '-strip', str(out)], check=True)
@@ -101,6 +115,6 @@ def insert(book):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['draw', 'sheet', 'insert']); ap.add_argument('book')
     ap.add_argument('--only', default=''); ap.add_argument('--jobs', type=int, default=4)
-    ap.add_argument('--engine', choices=['auto', 'codex', 'gsk'], default=os.environ.get('BOOK_IMAGE_ENGINE', 'auto'))
+    ap.add_argument('--engine', choices=['auto', 'codex', 'gsk', 'drawthings'], default=os.environ.get('BOOK_IMAGE_ENGINE', 'auto'))
     a = ap.parse_args(); book = pathlib.Path(a.book).resolve()
     {'draw': lambda: draw(book, set(filter(None, a.only.split(','))), a.jobs, a.engine), 'sheet': lambda: sheet(book), 'insert': lambda: insert(book)}[a.cmd]()

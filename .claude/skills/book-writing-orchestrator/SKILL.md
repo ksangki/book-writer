@@ -115,7 +115,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 
 ## Phase 5: 표지 · 삽화 + EPUB
 
-**삽화:** `book-illustrations` 스킬을 따른다. 에이전트 하나가 수락된 원고로 `{slug}/illustrations/plan.json`(장마다 1점: anchor·캡션·alt·장면)을 쓰고, `illustrations.py draw`를 표지와 함께 백그라운드로 돌린다. 접촉 시트를 직접 보고 글자·로고·실존 인물 닮음이 있는 장은 다시 그린 뒤, EPUB 빌드 전에 `illustrations.py insert`로 원고에 넣는다. 판권에 생성 이미지 고지를 단다(실제로 쓴 도구 이름으로). Codex가 실패하면 `draw`가 젠스파크 `gsk img`로 자동으로 넘어간다. 둘 다 없을 때만 건너뛰고 완료 보고에 적는다. 표지도 Codex가 안 되면 `cover-design/scripts/gsk_image.sh`로 그린다.
+**삽화:** `book-illustrations` 스킬을 따른다. 에이전트 하나가 수락된 원고로 `{slug}/illustrations/plan.json`(장마다 1점: anchor·캡션·alt·장면)을 쓰고, `illustrations.py draw`를 표지와 함께 백그라운드로 돌린다. 접촉 시트를 직접 보고 글자·로고·실존 인물 닮음이 있는 장은 다시 그린 뒤, EPUB 빌드 전에 `illustrations.py insert`로 원고에 넣는다. 판권에 생성 이미지 고지를 단다(실제로 쓴 도구 이름으로). `draw`는 Draw Things 로컬 API를 먼저 시도하고, 실패하면 Codex, 이어 젠스파크 `gsk img`로 넘어간다. Draw Things는 `DRAWTHINGS_URL`(기본 `http://127.0.0.1:7860`)의 `/sdapi/v1/txt2img` 호환 API를 사용한다. 둘 다 없을 때만 건너뛰고 완료 보고에 적는다. 표지도 Codex가 안 되면 `cover-design/scripts/gsk_image.sh`로 그린다.
 
 `cover-designer`를 백그라운드로 먼저 띄우고(`{slug}/cover.png`), 동시에 `epub-builder`를 호출한다. epub-builder는 매니페스트·콜로폰 정합성 확인과 책 소개 초안처럼 표지와 무관한 일을 먼저 하고, `cover.png`가 생긴 뒤 빌드한다. 산출물은 프로젝트 루트의 `{책-제목}-v{version}.epub`과 같은 stem의 책 소개 `{책-제목}-v{version}.md`.
 

@@ -9,7 +9,7 @@ description: Phase 5 — give every chapter one imagined-scene illustration, the
 
 ## 언제
 
-Phase 4.5 수락 뒤, Phase 5에서 표지와 함께 그린다(둘 다 Codex 이미지 생성이고 시간이 걸리므로 백그라운드로 동시에). EPUB 빌드 전에 원고에 넣는다. 장르별 기본값: tech-book·practical·essay는 장마다 1점, narrative는 계획이 정한 장면만. 그리는 도구는 `--engine`(또는 `BOOK_IMAGE_ENGINE`)으로 정한다. 기본 `auto`는 Codex를 먼저 쓰고, 실패하면(미설치·기능 꺼짐·구독 해지 403 등) 같은 지시문으로 젠스파크 `gsk img`(`cover-design/scripts/gsk_image.sh`, 모델 `GSK_IMAGE_MODEL` 기본 `gpt-image-2.5`, 3:2)로 다시 그린다. 한 장 30초~1분이다. 지시문은 화풍과 장면 묘사뿐이지만 외부 서버로 가므로 사내 이름·실명·수치를 넣지 않는다. 두 도구가 모두 없으면 건너뛰고 완료 보고에 적는다.
+Phase 4.5 수락 뒤, Phase 5에서 표지와 함께 그린다(둘 다 Codex 이미지 생성이고 시간이 걸리므로 백그라운드로 동시에). EPUB 빌드 전에 원고에 넣는다. 장르별 기본값: tech-book·practical·essay는 장마다 1점, narrative는 계획이 정한 장면만. 그리는 도구는 `--engine`(또는 `BOOK_IMAGE_ENGINE`)으로 정한다. 기본 `auto`는 Draw Things 로컬 API(`DRAWTHINGS_URL`, 기본 `http://127.0.0.1:7860`)를 먼저 시도하고, 실패하면 Codex, 이어 젠스파크 `gsk img`(`cover-design/scripts/gsk_image.sh`, 모델 `GSK_IMAGE_MODEL` 기본 `gpt-image-2.5`, 3:2)로 다시 그린다. 한 장 30초~1분이다. 지시문은 화풍과 장면 묘사뿐이지만 외부 서버로 가므로 사내 이름·실명·수치를 넣지 않는다. 두 도구가 모두 없으면 건너뛰고 완료 보고에 적는다.
 
 ## 순서
 
@@ -17,7 +17,7 @@ Phase 4.5 수락 뒤, Phase 5에서 표지와 함께 그린다(둘 다 Codex 이
 B={slug 폴더}; S=~/source/github/book-writer-harness/.claude/skills/book-illustrations/scripts
 # 1. 계획: 에이전트가 $B/illustrations/plan.json을 쓴다(아래 규칙). 원고는 고치지 않는다
 # 2. 그리기: 한 장 3~4분, 4장씩 동시(run_in_background)
-python3 $S/illustrations.py draw $B --jobs 4            # Codex → 실패하면 gsk. 한쪽만: --engine gsk
+python3 $S/illustrations.py draw $B --jobs 4            # Draw Things → Codex → gsk. 한쪽만: --engine drawthings
 # 3. 보기: 접촉 시트를 Read로 직접 본다. 글자·로고·손가락·실존 인물 닮음이 보이면 그 장만 지우고 다시 그린다
 python3 $S/illustrations.py sheet $B          # → illustrations/sheet.jpg
 rm $B/illustrations/ch04.jpg $B/illustrations/raw/ch04*; python3 $S/illustrations.py draw $B --only ch04
