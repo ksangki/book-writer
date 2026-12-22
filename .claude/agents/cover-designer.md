@@ -9,7 +9,7 @@ description: Generates a book cover image based on title, topic mood, and target
 
 ## 입력
 
-슬러그, 책 제목(부제), 주제·분위기, 대상 독자, 저자(기본 `Toby-AI`).
+슬러그, 책 제목(부제), 주제·분위기, 대상 독자, 저자(기본 `김상기`).
 
 ## 이 역할에서 중요한 것
 

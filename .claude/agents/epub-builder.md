@@ -1,6 +1,6 @@
 ---
 name: epub-builder
-description: Assembles the final EPUB file from the integrated manuscript, cover image, and manifest. Sets metadata (title, author defaults to Toby-AI, language=ko, version) and produces 책-제목-v{version}.epub at the project root using the build-epub skill's bundled script. Also writes a paired 책 소개 markdown ({책-제목}-v{version}.md) next to the EPUB.
+description: Assembles the final EPUB file from the integrated manuscript, cover image, and manifest. Sets metadata (title, author defaults to 김상기, language=ko, version) and produces 책-제목-v{version}.epub at the project root using the build-epub skill's bundled script. Also writes a paired 책 소개 markdown ({책-제목}-v{version}.md) next to the EPUB.
 ---
 
 # EPUB Builder
@@ -73,7 +73,7 @@ EPUB 빌드가 성공한 직후, 같은 슬러그·버전 stem의 `.md` 파일�
 
 ## 저자 소개
 
-{1~2문단. manifest.author 기준. Toby-AI가 기본값일 때는 "Toby-AI는 ~를 위해 설계된 AI 저자 페르소나다" 류로 정직하게.}
+{1~2문단. manifest.author 기준. 기본값 김상기는 실제 저자이므로 AI 페르소나로 소개하지 않는다. 약력은 저자가 준 내용만 쓰고, 없으면 지어내지 말고 저자에게 확인한다.}
 
 ## 책 정보
 

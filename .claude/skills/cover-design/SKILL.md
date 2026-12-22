@@ -1,6 +1,6 @@
 ---
 name: cover-design
-description: Generate a book cover image (1600x2400 PNG from GPT via the local Codex CLI, or 1600x2560) based on title, topic mood, and target audience. Craft image generation prompts in English, generate with the local Codex CLI's image_generation (GPT image model, renders Korean text correctly) first, then image-gen MCPs or APIs, fallback to ImageMagick typography. Use when creating, revising, or A/B testing book covers. Author attribution defaults to Toby-AI (override via orchestrator input).
+description: Generate a book cover image (1600x2400 PNG from GPT via the local Codex CLI, or 1600x2560) based on title, topic mood, and target audience. Craft image generation prompts in English, generate with the local Codex CLI's image_generation (GPT image model, renders Korean text correctly) first, then image-gen MCPs or APIs, fallback to ImageMagick typography. Use when creating, revising, or A/B testing book covers. Author attribution defaults to 김상기 (override via orchestrator input).
 ---
 
 # Cover Design
@@ -44,14 +44,15 @@ A minimalist book cover in portrait format (1600x2560).
 Title "효과적인 SQL 쿼리 튜닝" in bold modern sans-serif 
 occupying the top third. Center: a single abstract symbol 
 resembling an interconnected graph in deep indigo. 
-Background: warm off-white. Bottom-right: "Toby-AI" 
+Background: warm off-white. Bottom-right: "김상기" 
 in small elegant serif. Editorial, calm, confident. 
 No stock photography. No generic tech gradient.
 ```
 
 ## 이미지 생성 도구 우선순위
 
-1. **로컬 Codex CLI 이미지 생성** — 가장 선호. `codex features list`에 `image_generation … true`이면 GPT 이미지 모델로 바로 그린다. ChatGPT 웹을 거치지 않고, API 키를 따로 넣지 않으며, 한글 제목·부제·저자를 정확히 그린다(2026-11 「코드 너머의 리더」 표지 시안 2개에서 확인).
+0. **로컬 Draw Things(FLUX.2 [klein] 4B)** — 무료이고 그림이 맥 밖으로 나가지 않는다. `local-image` 스킬을 따른다. 한글을 못 쓰므로 글자 없는 배경을 그리고(`drawthings_image.py`) 제목은 `cover_title.sh`로 얹는다. 저자가 준 배경이나 앞 시안을 바탕으로 다시 그릴 때는 `--init`(img2img). API 서버가 꺼져 있으면(종료 코드 3) 1번으로.
+1. **로컬 Codex CLI 이미지 생성** — 한글 제목까지 한 번에 그린다. `codex features list`에 `image_generation … true`이면 GPT 이미지 모델로 바로 그린다. ChatGPT 웹을 거치지 않고, API 키를 따로 넣지 않으며, 한글 제목·부제·저자를 정확히 그린다(2026-11 「코드 너머의 리더」 표지 시안 2개에서 확인).
 2. **젠스파크 CLI(`gsk img`)** — Codex가 없거나 실패할 때(2026-12 구독 해지로 403). `gsk_image.sh`가 `codex_image.sh`와 같은 인자를 받는다: `bash $S/gsk_image.sh prompt.md out.png 1600x2400 2:3`. 모델은 `GSK_IMAGE_MODEL`(기본 `gpt-image-2.5`). 지시문이 젠스파크 서버로 가므로 사내 정보·실명은 넣지 않는다. 종료 코드 3이면 다음 도구로.
 3. **이미지 생성 MCP** (설치되어 있으면)
 4. **외부 API** — OpenAI `gpt-image-1`, Stability SDXL 등 (사용자 API 키 필요)
@@ -94,7 +95,7 @@ convert -size 1600x2560 \
   -gravity center -font 'Apple-SD-Gothic-Neo' -pointsize 120 -fill white \
   -annotate +0-400 "{책 제목}" \
   -pointsize 70 -fill '#c9b8d8' -annotate +0+600 "{부제}" \
-  -pointsize 50 -fill white -annotate +0+1000 "Toby-AI" \
+  -pointsize 50 -fill white -annotate +0+1000 "김상기" \
   {slug}/cover.png
 ```
 
@@ -104,7 +105,7 @@ convert -size 1600x2560 \
 
 - [ ] 해상도 ≥ 1600×2560 (Codex 생성은 1600×2400)
 - [ ] 썸네일(200×320)로 축소해도 제목 읽힘
-- [ ] 저자 표기 존재 (기본값 `Toby-AI`, 사용자 지정 시 그 값 — 이미지 안 또는 메타데이터 예정)
+- [ ] 저자 표기 존재 (기본값 `김상기`, 사용자 지정 시 그 값 — 이미지 안 또는 메타데이터 예정)
 - [ ] 클리셰 회피 (기본 그라데이션, 스톡사진 느낌 없음)
 
 ## 프롬프트 기록

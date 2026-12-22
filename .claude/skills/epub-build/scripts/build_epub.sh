@@ -53,8 +53,8 @@ if [[ -z "$COVER_ALT" ]]; then
 fi
 
 if [[ -z "$AUTHOR" ]]; then
-  AUTHOR="Toby-AI"
-  echo "info: manifest author empty — falling back to default 'Toby-AI'" >&2
+  AUTHOR="김상기"
+  echo "info: manifest author empty — falling back to default '김상기'" >&2
 fi
 
 # License default: harness-wide CC BY-NC-SA 4.0 unless manifest overrides.

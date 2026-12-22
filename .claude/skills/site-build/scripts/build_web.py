@@ -108,7 +108,7 @@ for v in videos:
     label = f' aria-label="{html.escape(v["label"], quote=True)}"' if v.get('label') else ''
     hero += (f'\n<figure class="web-video"{vid_id}><video controls playsinline preload="metadata"{poster}{label}>'
              f'<source src="{html.escape(v["src"], quote=True)}" type="video/mp4" />'
-             + (f'<track kind="subtitles" srclang="ko" label="한국어" src="{html.escape(v["track"], quote=True)}" default />'
+             + (f'<track kind="subtitles" srclang="ko" label="한국어" src="{html.escape(v["track"], quote=True)}" />'
                 if v.get('track') and (out / v['track']).exists() else '') + '</video>'
              f'<figcaption>{v.get("caption", "")}</figcaption></figure>')
 h = re.sub(r'(<body[^>]*>)', lambda x: x.group(1) + '\n' + hero, h, count=1)
@@ -121,6 +121,8 @@ h = re.sub(r'<figcaption([^>]*)>(?:<p>)?(그림 [\d-]+\.)', r'<figcaption\1><b>\
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from toc_links import link as _toc_link   # 목차 항목 → 해당 장 링크
 h, n_toc = _toc_link(h)
+from xref_links import link as _xref_link   # 본문의 "9-2"·"4장"·"표 10-1"·"부록 B" → 웹판 안 링크
+h, n_xref = _xref_link(h)
 # 자리별(독자별) 읽는 길: 매니페스트 web_paths = [{"label": "실무자 코스", "chapters": [3, 4]}] → 표지 옆에 접는 목록
 _chap = {}
 for mt in re.finditer(r'<a href="(#[^"]+)">(\d+)장\. ([^<]+)</a>', h):

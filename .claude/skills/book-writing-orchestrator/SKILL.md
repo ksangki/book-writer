@@ -1,6 +1,6 @@
 ---
 name: book-writing-orchestrator
-description: Orchestrate a full book-writing workflow from topic to finished EPUB with cover image. Use when the user asks to "write a book", "draft a book", "author a book", "책 쓰기", "책 저술해줘", "책 만들어줘", "전자책 만들어줘", "EPUB 생성", provides a topic/audience/outline and asks to turn it into a book, or says "~에 대한 책을 써줘". Also triggers on follow-ups like "다시 저술", "계획 수정", "챕터 다시 써줘", "표지 바꿔", "책 업데이트", "특정 챕터 보완", "이전 책 개선", "리서치만 다시". Coordinates research, planning, chapter writing in the active genre voice (auto-detected; defaults to tech-book = Toby's style), fact/continuity checks, editing, a proofreading pass (manuscript-ci + writing-deslop), cover design, EPUB assembly, and — every time — the web edition, a one-hour presentation deck, a showreel opening video and a brag launch video; then, on request, cross-model review (GPT/Codex) and publishing + LinkedIn promotion. Supports an author-absent autonomous mode ("검토 없이 끝까지"). Also triggers on "GPT 검토 반영", "Codex 검토", "공개해줘", "링크드인", "정오". Author defaults to Toby-AI (overridable via user prompt — include "저자: {이름}").
+description: Orchestrate a full book-writing workflow from topic to finished EPUB with cover image. Use when the user asks to "write a book", "draft a book", "author a book", "책 쓰기", "책 저술해줘", "책 만들어줘", "전자책 만들어줘", "EPUB 생성", provides a topic/audience/outline and asks to turn it into a book, or says "~에 대한 책을 써줘". Also triggers on follow-ups like "다시 저술", "계획 수정", "챕터 다시 써줘", "표지 바꿔", "책 업데이트", "특정 챕터 보완", "이전 책 개선", "리서치만 다시". Coordinates research, planning, chapter writing in the active genre voice (auto-detected; defaults to tech-book = Toby's style), fact/continuity checks, editing, a proofreading pass (manuscript-ci + writing-deslop), cover design, EPUB assembly, and — every time — the web edition, a one-hour presentation deck, a showreel opening video and a brag launch video; then, on request, cross-model review (GPT/Codex) and publishing + LinkedIn promotion. Supports an author-absent autonomous mode ("검토 없이 끝까지"). Also triggers on "GPT 검토 반영", "Codex 검토", "공개해줘", "링크드인", "정오". Author defaults to 김상기 (overridable via user prompt — include "저자: {이름}").
 ---
 
 # Book Writing Orchestrator
@@ -37,7 +37,7 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 
 ## Phase 0: 컨텍스트 확인
 
-1. 사용자 입력에서 주제·주요 내용·대상 독자를 뽑는다. 하나라도 불명확하면 `AskUserQuestion`으로 짧게 묻는다. `저자: {이름}`이 있으면 그 값, 없으면 `Toby-AI`. `라이선스: {값}`이 있으면 그 값, 없으면 매니페스트 `license`를 비워 빌드 스크립트 기본값(`CC BY-NC-SA 4.0`)을 쓴다.
+1. 사용자 입력에서 주제·주요 내용·대상 독자를 뽑는다. 하나라도 불명확하면 `AskUserQuestion`으로 짧게 묻는다. `저자: {이름}`이 있으면 그 값, 없으면 `김상기`. `라이선스: {값}`이 있으면 그 값, 없으면 매니페스트 `license`를 비워 빌드 스크립트 기본값(`CC BY-NC-SA 4.0`)을 쓴다.
 2. 장르를 정한다. `장르: {값}`이 있으면 그대로 쓴다. 없으면 `profiles/_registry.md`의 감지 규칙으로 추정하고, 신호가 분명하면 알리고 진행하며, 애매하면 `AskUserQuestion`으로 추정값을 첫 옵션으로 제시해 확인받는다.
 3. 위임 모드를 정한다. `모드: 학습`이나 "이 주제를 공부하려고" 같은 명확한 학습 신호가 있으면 `learning`, 없으면 묻지 않고 `production`. 어차피 질문할 일이 있으면 거기에 함께 묻는다 (`docs/learning-loop.md`).
 4. 같은 `genre`의 교훈이 `book-lessons.md`(없으면 `.omc/book-lessons.md`)에 있으면 최근 몇 건을 읽어 planner·writer 브리프에 참고 메모로 넣는다. 파일이 없으면 건너뛴다.
@@ -115,11 +115,11 @@ description: Orchestrate a full book-writing workflow from topic to finished EPU
 
 ## Phase 5: 표지 · 삽화 + EPUB
 
-**삽화:** `book-illustrations` 스킬을 따른다. 에이전트 하나가 수락된 원고로 `{slug}/illustrations/plan.json`(장마다 1점: anchor·캡션·alt·장면)을 쓰고, `illustrations.py draw`를 표지와 함께 백그라운드로 돌린다. 접촉 시트를 직접 보고 글자·로고·실존 인물 닮음이 있는 장은 다시 그린 뒤, EPUB 빌드 전에 `illustrations.py insert`로 원고에 넣는다. 판권에 생성 이미지 고지를 단다(실제로 쓴 도구 이름으로). `draw`는 Draw Things 로컬 API를 먼저 시도하고, 실패하면 Codex, 이어 젠스파크 `gsk img`로 넘어간다. Draw Things는 `DRAWTHINGS_URL`(기본 `http://127.0.0.1:7860`)의 `/sdapi/v1/txt2img` 호환 API를 사용한다. 둘 다 없을 때만 건너뛰고 완료 보고에 적는다. 표지도 Codex가 안 되면 `cover-design/scripts/gsk_image.sh`로 그린다.
+**삽화:** `book-illustrations` 스킬을 따른다. 에이전트 하나가 수락된 원고로 `{slug}/illustrations/plan.json`(장마다 1점: anchor·캡션·alt·장면)을 쓰고, `illustrations.py draw`를 표지와 함께 백그라운드로 돌린다. 접촉 시트를 직접 보고 글자·로고·실존 인물 닮음이 있는 장은 다시 그린 뒤, EPUB 빌드 전에 `illustrations.py insert`로 원고에 넣는다. 판권에 생성 이미지 고지를 단다(실제로 쓴 도구 이름으로). `draw`는 로컬 Draw Things(`local-image` 스킬)를 먼저 쓰고, 꺼져 있으면 Codex, 그다음 젠스파크 `gsk img`로 넘어간다. 표지도 Draw Things로 글자 없는 배경을 그리고 `cover_title.sh`로 제목을 얹을 수 있다. 둘 다 없을 때만 건너뛰고 완료 보고에 적는다. 표지도 Codex가 안 되면 `cover-design/scripts/gsk_image.sh`로 그린다.
 
 `cover-designer`를 백그라운드로 먼저 띄우고(`{slug}/cover.png`), 동시에 `epub-builder`를 호출한다. epub-builder는 매니페스트·콜로폰 정합성 확인과 책 소개 초안처럼 표지와 무관한 일을 먼저 하고, `cover.png`가 생긴 뒤 빌드한다. 산출물은 프로젝트 루트의 `{책-제목}-v{version}.epub`과 같은 stem의 책 소개 `{책-제목}-v{version}.md`.
 
-EPUB 메타데이터: 저자(기본 `Toby-AI`), Phase 2에서 확정된 제목, 버전(첫 실행 `1.0.0`, 재실행 시 증가), 언어 `ko`, 라이선스(기본 `CC BY-NC-SA 4.0`), `genre`, `harness_version`. epub-builder가 mermaid 미렌더나 epubcheck 문제를 보고하면 그대로 사용자에게 전한다.
+EPUB 메타데이터: 저자(기본 `김상기`), Phase 2에서 확정된 제목, 버전(첫 실행 `1.0.0`, 재실행 시 증가), 언어 `ko`, 라이선스(기본 `CC BY-NC-SA 4.0`), `genre`, `harness_version`. epub-builder가 mermaid 미렌더나 epubcheck 문제를 보고하면 그대로 사용자에게 전한다.
 
 빌드가 끝나면 `manuscript-qa`의 빌드 점검을 돌린다: `.claude/skills/manuscript-qa/scripts/run_ci.sh check-build {책-제목}-v{version}.epub`. 기준은 `No build findings.`다. 결함이 나오면 `editor`가 원인을 고친다. 원인은 대개 원고의 마크다운이다. 예를 들어 `[라벨](날짜)`처럼 붙어 링크로 해석된 괄호가 있다. 이 단계에서 허용되는 수정은 마크다운 구문뿐이고 문장은 바꾸지 않는다. 문장이 바뀌면 수락 게이트를 우회하게 된다. 수정은 `proofread_log.md`에 append하고, 같은 버전으로 다시 빌드해 덮어쓴다(이 루프에서는 `_prev/` 이동을 하지 않는다). 두 번 고쳐도 결함이 남으면 사용자에게 묻는다.
 

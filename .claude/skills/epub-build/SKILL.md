@@ -1,6 +1,6 @@
 ---
 name: epub-build
-description: Build a standards-compliant EPUB 3 file from a manuscript markdown, cover image, and book_manifest.json using the bundled pandoc-based script. Output is 책-제목-v{version}.epub with the manifest's author (defaults to Toby-AI), accompanied by a paired 책 소개 markdown ({책-제목}-v{version}.md) in the same folder. Use when converting the final book manuscript to EPUB, rebuilding after edits, or testing EPUB output.
+description: Build a standards-compliant EPUB 3 file from a manuscript markdown, cover image, and book_manifest.json using the bundled pandoc-based script. Output is 책-제목-v{version}.epub with the manifest's author (defaults to 김상기), accompanied by a paired 책 소개 markdown ({책-제목}-v{version}.md) in the same folder. Use when converting the final book manuscript to EPUB, rebuilding after edits, or testing EPUB output.
 ---
 
 # EPUB Build
@@ -15,7 +15,7 @@ description: Build a standards-compliant EPUB 3 file from a manuscript markdown,
    - `{slug}/book_manifest.json`
 2. **매니페스트 필드 점검**
    - `title` 비어있지 않음
-   - `author` 필드 존재 (기본값 `Toby-AI`, 사용자 지정 시 매니페스트 값을 그대로 사용)
+   - `author` 필드 존재 (기본값 `김상기`, 사용자 지정 시 매니페스트 값을 그대로 사용)
    - `language` 존재 (`ko`)
    - `version` 존재 (예: `1.0.0`)
    - `identifier` (옵션) — 비어 있거나 플레이스홀더 `urn:uuid:...`이면 스크립트가 `urn:uuid:{uuid4}` 한 번 발급 후 매니페스트에 기록한다. **신간에 1회 발급되고 이후 재빌드에서 그대로 보존(불변)** — version/date만 바뀐다. `_prev`에 다른 식별자가 있으면 경고

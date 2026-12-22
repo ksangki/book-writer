@@ -58,7 +58,7 @@ python3 .claude/skills/site-build/scripts/build_web.py {slug} $S/epub/{책-제�
   - 새 매니페스트 필드 `site_url`(공개 웹판 주소). `<link rel="canonical">`·og:url·og:image·JSON-LD Book·sitemap.xml이 이 주소를 쓴다. 없으면 `repo_url`이 `github.com/OWNER/REPO`일 때 `https://OWNER.github.io/REPO/`로 유도하고, 그것도 없으면 이 넷을 빼고 robots.txt만 쓴다. meta description은 `share_description`을 160자 안팎에서 문장 단위로 자른다.
   - `<img>`에 `loading="lazy"`(표지 제외)와 실제 `width`/`height`(PNG·JPEG·GIF·WebP·SVG 헤더를 표준 라이브러리로 읽음).
   - 참고문헌 절의 번호 항목에 `#ref-N`, 본문의 저자-연도 인용(`Bayus(2013)`, `Nolte 외 2020`)은 첫 저자·연도가 한 항목에만 맞으면 그 `#ref-N`으로 잇는다, 그 절 머리에 "인용하는 법"(author·title·version·pub_date·site 주소), `repo_url`이 있으면 푸터에 "오류 제보: GitHub Issues".
-  - `web_videos` 항목의 `track`(WebVTT)은 `default` 자막으로 붙는다. `web_videos`가 없으면 `media/opening.vtt`가 있을 때 오프닝 영상에 붙인다.
+  - `web_videos` 항목의 `track`(WebVTT)은 자막으로 붙되 기본으로 꺼져 있다(보는 사람이 동영상 메뉴에서 켠다). `web_videos`가 없으면 `media/opening.vtt`가 있을 때 오프닝 영상에 붙인다.
   - 출력 끝 통계 줄 뒤에 "고정 id · 인용하는 법 · 본문 인용 링크 · 참고문헌 앵커 · 이미지 크기 · sitemap" 수가 더 붙는다.
 
 ## 2. 발표자료

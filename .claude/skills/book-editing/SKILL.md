@@ -134,7 +134,7 @@ python3 .claude/skills/book-editing/scripts/length_report.py {slug} > {slug}/len
 {
   "title": "...",
   "subtitle": "...",
-  "author": "Toby-AI",
+  "author": "김상기",
   "language": "ko",
   "pub_date": "YYYY-MM-DD",
   "identifier": "urn:uuid:...",
