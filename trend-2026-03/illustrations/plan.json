@@ -1,0 +1,40 @@
+{
+ "style": "Hand-painted gouache editorial illustration for a thoughtful business book, landscape 3:2. Simple shapes, visible brush texture, generous empty space, one clear focal idea. Limited palette: deep plum purple, pale plum-blossom pink, warm mustard yellow, soft off-white. Early spring mood. No robots. Absolutely no text: no letters, numbers, logos, signs or watermarks; papers and tags are blank.",
+ "items": [
+  {
+   "file": "ch01.jpg",
+   "anchor": "앞으로 다섯 장을 함께 갈 가상 사례를 하나 두자.",
+   "caption": "큰 바람을 작은 문장 하나로 깎아 낸다.",
+   "alt": "목공 작업대 앞에서 나무토막 하나를 대패로 깎는 사람과 바닥에 쌓인 대팻밥",
+   "scene": "A single craftsman alone in an empty workshop, exactly one person in the picture, seen from behind at a small workbench, holding a hand plane on one short wooden block. Curled wood shavings lie on the floor. The other side of the bench is empty. A window shows a plum blossom branch at dawn. The person is an anonymous ordinary Korean adult."
+  },
+  {
+   "file": "ch02.jpg",
+   "anchor": "덮개를 닫거나, 사무실에서",
+   "caption": "덮개가 닫히면 맡긴 일도 함께 잠든다.",
+   "alt": "어두운 새벽 방의 탁자 위에 닫힌 노트북이 놓여 있고 창밖이 밝아 온다",
+   "scene": "Still life before sunrise, nobody in the room. A closed silver-grey aluminium laptop computer lying flat with its lid shut, thin rounded metal edges, a charging cable plugged into its side, on a bare wooden table under a window. Lid shut, no screen, no keyboard visible, no paper. Through the window the sky turns pale pink behind rooftops. Dim and quiet."
+  },
+  {
+   "file": "ch03.jpg",
+   "anchor": "혼자 쓰는 에이전트에 상자 두 개는",
+   "caption": "손님은 문간채까지 들어오고, 안채의 문은 닫혀 있다.",
+   "alt": "불 켜진 작은 문간채 앞에 손님이 서 있고 마당 건너 안채의 문은 닫혀 있다",
+   "scene": "A Korean traditional courtyard at dusk seen from slightly above. In front a small gatehouse with a glowing mustard yellow window, one anonymous visitor standing before it seen from the back. Across an empty courtyard the main house stands dark with its door closed. One blossoming plum tree. Nobody else. The person is an anonymous ordinary Korean adult."
+  },
+  {
+   "file": "ch04.jpg",
+   "anchor": "두 사건을 나란히 놓으면 공통점이 보인다.",
+   "caption": "멈추는 손잡이는 바깥에 두어야 닿을 수 있다.",
+   "alt": "달밤에 불 켜진 작업장 바깥에 서서 큰 손잡이를 잡아 내리는 사람",
+   "scene": "One solitary person in a night coat, seen from the back, pulling down a single large simple lever mounted on the outside wall of a small wooden workshop at night. Warm mustard light glows from the workshop window. Moonlit plum purple sky, a plum branch. Nobody else. The person is an anonymous ordinary Korean adult."
+  },
+  {
+   "file": "ch05.jpg",
+   "anchor": "공방 주인의 서랍에도 종이 다섯 장이",
+   "caption": "다 모아도 서랍 하나에 들어가는 크기.",
+   "alt": "열린 나무 서랍 안에 빈 종이 몇 장과 열쇠 하나가 가지런히 놓여 있다",
+   "scene": "Still life seen from directly above, an empty room without people. One open wooden desk drawer holding a small neat stack of blank off-white paper sheets. On the paper lies one simple old iron key with one round ring at one end and small teeth at the other end. A sprig of pink plum blossom on the desk top beside the drawer. Soft morning light."
+  }
+ ]
+}

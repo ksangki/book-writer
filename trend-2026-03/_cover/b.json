@@ -1,0 +1,11 @@
+{
+ "prompt": "Full-bleed night landscape painting filling the entire canvas edge to edge, no border, no margin, no white paper. Hand-painted gouache with visible brush texture. One continuous deep dark plum purple evening sky covers the upper two thirds, completely empty, darkening smoothly upward. Low in the picture on dark plum purple ground stands one tiny Korean traditional wooden gatehouse with a tiled roof and a half-open door, warm mustard yellow light glowing from inside and spilling onto stepping stones. Beside it at the right an old plum tree with pale pink blossoms, lit faintly. Whole scene is dark dusk, limited palette of plum purple, pale pink, mustard yellow. No people, no text, no letters, no numbers, no logos.",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 832,
+ "height": 1216,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 1807494141,
+ "init": null,
+ "engine": "drawthings"
+}

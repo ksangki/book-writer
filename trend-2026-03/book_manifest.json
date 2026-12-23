@@ -1,0 +1,42 @@
+{
+ "title": "혼자 만드는 작은 에이전트",
+ "subtitle": "무엇을 맡기고, 어디에 세우고, 얼마나 좁게 여는가",
+ "author": "김상기",
+ "language": "ko",
+ "version": "0.1.0",
+ "pub_date": "2026-12-23",
+ "identifier": "urn:uuid:f1a85c94-65de-4fc0-9f73-d50591077020",
+ "genre": "tech-book",
+ "delegation_mode": "production",
+ "license": "CC BY-NC-SA 4.0",
+ "harness_version": "2.5.1",
+ "slug": "trend-2026-03",
+ "theme": {
+  "figures": {
+   "paper": "#fbf6f6",
+   "card": "#fffdfc",
+   "line": "#e2d3d8",
+   "ink": "#2b1b28",
+   "muted": "#6d5865",
+   "accent": "#7d3560",
+   "accent_soft": "#f3dce7",
+   "second": "#93650f",
+   "second_soft": "#f7e9c8"
+  },
+  "deck": {
+   "bg": "#22131f",
+   "panel": "#31202d",
+   "line": "#523a4b",
+   "accent": "#e6b34f",
+   "accent_d": "#93650f",
+   "glow": "#4a2a41",
+   "muted": "#c3adba",
+   "dim": "#927c89"
+  },
+  "light_accent": "#7d3560",
+  "dark_accent": "#e6b34f"
+ },
+ "cover_alt": "이른 봄밤, 꽃 핀 매화나무 옆에 불 켜진 작은 문간채를 그린 표지",
+ "description": "2026년 3월에 공개된 1인 운영 기록을 바탕으로, 혼자 만드는 에이전트에게 무엇을 맡기고 어디에 세우고 얼마나 좁게 열지 정하는 법을 담은 짧은 책",
+ "repo_url": "https://github.com/ksangki/trend-2026-03"
+}
