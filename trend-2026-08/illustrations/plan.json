@@ -1,0 +1,68 @@
+{
+  "style": "Hand-painted gouache editorial illustration, landscape 3:2, late August light, limited palette of tomato red, leaf green, warm cream and pale sky blue, visible brush texture, calm quiet mood. Draw only the people named in the scene, no extra bystanders; anyone shown is anonymous, with natural proportions, seen from behind or from the side. No robots. Absolutely no text: no letters, no numbers, no logos, no signs, blank screens, blank papers.",
+  "items": [
+    {
+      "file": "ch01.jpg",
+      "anchor": "곱셈으로 보면 무엇이 비싼지에 대한 감이 바뀐다",
+      "caption": "끝난 일의 짐까지 모두 메고 다음 일로 가는 사람.",
+      "alt": "커다란 배낭에 물건을 가득 멘 사람이 여름 언덕길을 오르는 그림",
+      "scene": "A person seen from behind walks up a gentle summer hill path carrying an absurdly overfilled canvas backpack stacked with folded blankets, pots, books and boxes tied with rope, holding only one tiny envelope in the hand."
+    },
+    {
+      "file": "ch02.jpg",
+      "anchor": "사람들은 대체로 기본값을 바꾸지 않는다",
+      "caption": "잔 하나를 채우는 데 가장 큰 양동이가 필요하지는 않다.",
+      "alt": "창가 탁자에 큰 양동이와 작은 양동이가 놓이고 그 옆에 유리잔 하나가 있는 그림",
+      "scene": "A still life: a wooden kitchen table by a sunny window with a row of four simple zinc buckets without lids, arranged from very large to very small, and one small empty drinking glass standing next to the smallest bucket. No people, no hands."
+    },
+    {
+      "file": "ch03.jpg",
+      "anchor": "한도 하나로는 두 종류의 사고를 함께 막을 수 없다",
+      "caption": "보는 사람이 없는 마당에서 물은 그대로 넘친다.",
+      "alt": "아무도 없는 마당에서 열린 수도꼭지 아래 붉은 대야의 물이 바닥으로 넘치는 그림",
+      "scene": "An empty sunny courtyard, completely deserted, no people at all, nobody. A small brass bell hangs on a bracket on the cream wall. Below it an open brass garden tap pours water into an overflowing red rubber tub, clear water spreading over the stone floor."
+    },
+    {
+      "file": "ch04.jpg",
+      "anchor": "사람과 서비스를 가르는 일은 특히 앞서 해 둘 만하다",
+      "caption": "끈 색이 달라야 누구의 열쇠인지 안다.",
+      "alt": "색색의 끈이 달린 열쇠들이 걸린 나무판 앞에 선 사람의 그림",
+      "scene": "A person seen from behind stands before a wooden wall board with many hanging keys, each key tied with a different coloured ribbon, a few keys without ribbon lie in a tray, hands tying a red ribbon on one key."
+    },
+    {
+      "file": "ch05.jpg",
+      "anchor": "문을 세우면 새 일이 생긴다",
+      "caption": "문을 세운 뒤에는 그 문을 돌보는 사람이 필요하다.",
+      "alt": "들판에 난 돌담의 하나뿐인 문 앞에 한 사람이 쪼그려 앉아 문기둥을 손보고, 여러 사람이 기다리는 그림",
+      "scene": "A long low stone wall crossing a green summer field with one single open wooden gate, a worker kneeling at the gate oiling its hinge, several people waiting calmly in a short line on the path."
+    },
+    {
+      "file": "ch06.jpg",
+      "anchor": "시간에 따른 변화가 더 의미심장하다",
+      "caption": "같은 창이 쉰 번쯤 지나가면 눈은 창밖으로 간다.",
+      "alt": "높이 쌓인 빈 종이와 나무 도장이 놓인 책상 너머로 여름 나무가 보이는 창가의 그림",
+      "scene": "A still life: an office desk by a wide open window with green summer trees, a very tall stack of blank white papers and a plain wooden stamp with an ink pad lying beside it, an empty chair turned toward the window. No people, no hands."
+    },
+    {
+      "file": "ch07.jpg",
+      "anchor": "가장 서늘한 대목은 세대에 관한 것이다",
+      "caption": "오래 쓰던 사람이 떠나고 연장만 남는다.",
+      "alt": "벽에 오래된 연장이 걸리고 작업대에 대패와 톱이 놓인, 사람 없는 작업장의 열린 문으로 여름빛이 드는 그림",
+      "scene": "A quiet empty carpentry workshop with old hand tools, saws, chisels and planes hanging on the wall covered with dust, a worn workbench with one hand plane, an apron left hanging on a hook, an open door letting in summer light. No people at all."
+    },
+    {
+      "file": "ch08.jpg",
+      "anchor": "그는 거기서 멈췄다",
+      "caption": "틀어진 무늬 앞에서 잠시 멈춘 저녁.",
+      "alt": "저녁 등불 아래 탁자에 올이 풀린 붉은 뜨개와 바늘, 화면이 꺼진 전화기가 놓인 그림",
+      "scene": "A still life: on a wooden table under a warm evening lamp lies a half-knitted tomato red sweater piece whose top rows have been pulled loose, the curly loose red yarn leading to a yarn ball, two wooden knitting needles beside it, a dark phone lying face down at the far edge, dusk outside the window. No people, no hands."
+    },
+    {
+      "file": "ch09.jpg",
+      "anchor": "석 장을 따로 채울 때는 아무도 틀리지 않았다",
+      "caption": "따로 만든 석 장을 한 탁자에 겹쳐 본다.",
+      "alt": "탁자 위에 붉은색, 초록색, 크림색의 빈 종이 석 장이 겹쳐 놓인 그림",
+      "scene": "Seen straight from above: a wooden table with three large translucent blank sheets of coloured paper, tomato red, leaf green and warm cream, partly overlapping each other in the middle, blending where they overlap. A plate with cut watermelon at the corner, summer window light and leaf shadows. No people, no hands."
+    }
+  ]
+}

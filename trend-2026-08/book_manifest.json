@@ -1,0 +1,21 @@
+{
+ "title": "맡긴 일에도 값이 있다",
+ "subtitle": "돈과 권한과 기량, 맡기기 전에 한도를 정하는 법",
+ "author": "김상기",
+ "language": "ko",
+ "version": "0.1.0",
+ "pub_date": "2026-12-23",
+ "identifier": "urn:uuid:0a361425-36ad-4938-9a68-798f7c042288",
+ "genre": "tech-book",
+ "delegation_mode": "production",
+ "license": "CC BY-NC-SA 4.0",
+ "harness_version": "2.5.1",
+ "slug": "trend-2026-08",
+ "theme": {"figures": {
+   "paper": "#fdf8f0", "card": "#fffefb", "line": "#e6d8c6", "ink": "#2b211c", "muted": "#6e5f55",
+   "accent": "#b23a2e", "accent_soft": "#f9dfd8", "second": "#2f6b4a", "second_soft": "#dcebdf"
+ }},
+ "cover_alt": "늦여름 마당에서 물을 받고 있는 붉은 대야에 수박 한 통이 떠 있고, 그 위로 황동 수도꼭지가 있는 그림",
+ "description": "2026년 8월에 나온 공개 글을 바탕으로, 에이전트에게 맡긴 일의 세 가지 값인 돈과 권한과 기량을 살피고, 맡기기 전에 한도표 한 장을 채우는 법을 정리한 책.",
+ "repo_url": "https://github.com/ksangki/trend-2026-08"
+}
