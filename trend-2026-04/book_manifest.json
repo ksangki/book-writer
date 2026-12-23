@@ -1,0 +1,42 @@
+{
+  "title": "빌린 도구로 일하는 사람에게",
+  "subtitle": "품질이 흔들리고 공급망이 뚫리고 규칙이 바뀔 때",
+  "author": "김상기",
+  "language": "ko",
+  "version": "0.1.0",
+  "pub_date": "2026-12-23",
+  "identifier": "urn:uuid:424c0b1a-7684-40c6-a80e-3cdea450897d",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "license": "CC BY-NC-SA 4.0",
+  "harness_version": "2.5.1",
+  "slug": "trend-2026-04",
+  "theme": {
+    "figures": {
+      "paper": "#faf6f4",
+      "card": "#fffdfc",
+      "line": "#e0d3d6",
+      "ink": "#2c1d26",
+      "muted": "#6d5c65",
+      "accent": "#7a3558",
+      "accent_soft": "#f3dfe8",
+      "second": "#5c7a2e",
+      "second_soft": "#e6eed6"
+    },
+    "deck": {
+      "bg": "#22141c",
+      "panel": "#2f1d28",
+      "line": "#4c3341",
+      "accent": "#d98aae",
+      "accent_d": "#7a3558",
+      "glow": "#3b2431",
+      "muted": "#c2aab6",
+      "dim": "#8f7683"
+    },
+    "light_accent": "#7a3558",
+    "dark_accent": "#d98aae"
+  },
+  "cover_alt": "자두색 하늘 아래 벚꽃 핀 언덕길에, 공구 상자와 담요를 실어 끈으로 묶은 나무 손수레가 선 그림 표지",
+  "description": "2026년 4월에 공개된 기록으로, 남이 만든 도구가 바뀌고 뚫리고 멈출 때 빌려 쓰는 사람이 무엇을 준비할지 정리한 책",
+  "repo_url": "https://github.com/ksangki/trend-2026-04"
+}

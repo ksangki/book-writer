@@ -1,0 +1,11 @@
+{
+ "prompt": "Hand-painted gouache editorial illustration, portrait 2:3 composition. Visible brush texture, simple shapes, limited palette of moss green, deep plum, warm off-white and soft petal pink. The upper half is completely empty: a plain, pale moss green painted wall with nothing on it. Lower half: a tidy row of borrowed hand tools hanging from small wooden pegs on the same wall, a hand saw, a hammer, a plane and a pair of pliers with plum colored handles. In the middle of the row one peg is empty, and only the pale outline of a missing tool remains on the wall. Below them a narrow wooden counter with a few cherry blossom petals, soft spring morning light from the left. No people. Absolutely no text, no letters, no numbers, no logos.",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 832,
+ "height": 1216,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 350768305,
+ "init": null,
+ "engine": "drawthings"
+}

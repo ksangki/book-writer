@@ -1,0 +1,61 @@
+{
+ "style": "Hand-painted gouache editorial illustration for a thoughtful book, landscape 3:2. Simple shapes, visible brush texture, generous empty space, one clear focal idea. Limited palette: deep plum, moss green, warm off-white, soft petal pink, a little dark brown. Quiet natural spring light. Paint only what the scene describes and nothing else. No robots, no computers. Absolutely no text: no letters, numbers, logos, signs or watermarks; tags and paper are blank.",
+ "items": [
+  {
+   "file": "ch01.jpg",
+   "anchor": "그래서 도구 이름보다 맡긴 일을 먼저 적기를 권한다",
+   "caption": "연장마다 빈 꼬리표를 달고 나서야 어느 것이 빌린 것인지 보였다.",
+   "alt": "빈 종이 꼬리표를 하나씩 단 나무망치와 칼이 작업대에 놓인 모습",
+   "scene": "Top-down view of a wooden workbench in morning light. Exactly two old hand tools lie side by side with wide space around them: a wooden mallet on the left and a wooden-handled chisel on the right. Each tool has one small blank off-white paper tag tied to its handle with moss green string. A few pink petals in the corner. Nothing else on the bench."
+  },
+  {
+   "file": "ch02.jpg",
+   "anchor": "과제는 이미 끝낸 일에서 고른다",
+   "caption": "같은 나무를 같은 칼로 깎아 보면 칼이 무뎌진 날을 알 수 있다.",
+   "alt": "한 줄로 선 나무토막 가운데 마지막 하나만 끝이 거칠게 갈라진 모습",
+   "scene": "Close-up at eye level of a pale wooden table against a plain moss green wall. Four short wooden pegs stand in a neat row with wide gaps. The first three have clean smooth flat tops. The last peg on the right has a rough splintered top. A few curled wood shavings lie on the table. Nothing else."
+  },
+  {
+   "file": "ch03.jpg",
+   "anchor": "중국 회사 Moonshot AI는 자기네 공개 모델",
+   "caption": "똑같이 생긴 단지도 기울여 보기 전에는 안에 든 것을 모른다.",
+   "alt": "똑같은 초록 단지 세 개 중 하나를 손으로 기울이자 자두색 씨앗이 쏟아지는 모습",
+   "scene": "Side view of a kitchen shelf with three identical closed moss green ceramic jars. A single hand from the right tilts the third jar, and plum colored seeds spill out onto the shelf, while pale seeds lie in front of the other two jars. Warm afternoon light, plain wall."
+  },
+  {
+   "file": "ch04.jpg",
+   "anchor": "기다림이 완벽한 방패는 아니다",
+   "caption": "하룻밤 문밖에 두었을 뿐인데 어떤 꾸러미는 아침에 이미 치워져 있었다.",
+   "alt": "새벽 현관 앞 돌계단 왼쪽에 꾸러미 하나가 남고 오른쪽은 비어 있는 모습",
+   "scene": "A quiet house doorstep at dawn, seen straight from the front. One closed plum colored door in the middle of a plain off-white wall. On the flat grey stone step in front of it, one small brown paper parcel tied with string sits on the left side; the right side of the step is empty and bare. Dewy grass in the foreground. Nobody in the scene."
+  },
+  {
+   "file": "ch05.jpg",
+   "anchor": "문제를 키우는 것은 크기의 어긋남이다",
+   "caption": "작은 문 하나에 온 집의 열쇠를 걸어 두었다.",
+   "alt": "복도 벽의 작은 초록 벽장에 열쇠 꾸러미가 걸려 있고 그 뒤로 열린 문들이 이어진 모습",
+   "scene": "A long hallway of open doors receding one behind another in dim evening light, each doorway glowing softly. In the foreground on the left wall, a very small moss green cupboard door has an oversized heavy ring of brass keys hanging from its tiny hook. Nobody in the scene."
+  },
+  {
+   "file": "ch06.jpg",
+   "anchor": "그 화면은 고칠 것이 없다는 뜻일 수도 있고",
+   "caption": "물건은 다 됐는데 건너갈 다리가 아직 이어지지 않았다.",
+   "alt": "강 중간에서 끊긴 나무다리 끝에 서서 건너편 불 켜진 집을 바라보는 사람의 뒷모습",
+   "scene": "Wide view of a misty river valley. A wooden footbridge has a missing section in the middle. On the near side one person in a plum coat, seen from behind and small, stands next to a covered basket set on the planks, looking across at a little house with a lit window on the far bank. Early spring trees, one person only."
+  },
+  {
+   "file": "ch07.jpg",
+   "anchor": "가상의 공방 예약 서비스 팀은 반나절을",
+   "caption": "비를 그치게 할 수는 없어도 처마 밑에서 할 일은 있다.",
+   "alt": "비 오는 거리의 처마 밑 의자에 앉아 뜨개질하는 사람과 옆에 놓인 보온병",
+   "scene": "Heavy rain on an empty street at noon. Under a wide moss green awning in front of a closed plain wooden shutter, one older person sits on a stool calmly knitting plum colored wool, a thermos flask beside the stool. One person only, seen from the side, simple face. Puddles with ripples."
+  },
+  {
+   "file": "ch08.jpg",
+   "anchor": "18년을 쓴 사람도, 코드를 누구보다 잘 아는 사람도",
+   "caption": "한 번 실어 본 수레는 다음에 언제든 떠날 수 있다.",
+   "alt": "벚꽃 핀 저녁 집 앞에서 상자 두 개를 실은 손수레의 끈을 묶는 손",
+   "scene": "Low close view of a wooden handcart in front of an open house door on a spring evening. Two plain boxes and a rolled blanket are loaded on the cart; two hands tie a plum colored rope over them. Cherry petals on the ground, golden light coming from inside the house."
+  }
+ ]
+}

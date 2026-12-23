@@ -1,0 +1,11 @@
+{
+ "prompt": "Hand-painted gouache editorial illustration, portrait 2:3 composition. Visible brush texture, simple shapes, limited palette of deep plum, moss green, warm off-white and soft petal pink. The upper half is completely empty: a flat deep plum evening sky with nothing in it. Lower half: a wooden handcart standing on a hill road, loaded with a toolbox, a saw and a rolled blanket tied with moss green rope, one cherry tree branch entering from the right with pink blossom, petals on the ground. No people. Absolutely no text, no letters, no numbers, no logos.",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 832,
+ "height": 1216,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 704583210,
+ "init": null,
+ "engine": "drawthings"
+}
