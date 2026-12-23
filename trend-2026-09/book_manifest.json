@@ -1,0 +1,24 @@
+{
+ "title": "틀렸음을 알아보는 사람",
+ "subtitle": "AI에게 판단을 맡기기 전에 정할 것들",
+ "author": "김상기",
+ "language": "ko",
+ "version": "0.1.0",
+ "pub_date": "2026-12-23",
+ "identifier": "urn:uuid:1bf471fc-8971-4cf9-8045-db77f04f304c",
+ "genre": "tech-book",
+ "delegation_mode": "production",
+ "license": "CC BY-NC-SA 4.0",
+ "harness_version": "2.5.1",
+ "slug": "trend-2026-09",
+ "theme": {
+  "light_accent": "#6b2f5b", "dark_accent": "#e0a94a",
+  "figures": {
+   "paper": "#faf7f4", "card": "#fffdfb", "line": "#dfd3da", "ink": "#2b1a29", "muted": "#6d5a69",
+   "accent": "#6b2f5b", "accent_soft": "#efe0ea", "second": "#9a6410", "second_soft": "#f7e9cd"
+  }
+ },
+ "cover_alt": "가지색 벽 앞에 노란 배가 늘어선 선반이 있고, 한 손이 그 위로 흠이 있는 검붉은 사과 하나를 들어 올린 그림",
+ "description": "2026년 9월에 공개된 글을 바탕으로, AI에게 판단을 맡길 때 틀렸음을 누가 어떻게 알아볼지 정하는 법을 다룬 책",
+ "repo_url": "https://github.com/ksangki/trend-2026-09"
+}

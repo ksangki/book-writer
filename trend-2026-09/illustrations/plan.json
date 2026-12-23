@@ -1,0 +1,68 @@
+{
+ "style": "Hand-painted gouache editorial illustration for a thoughtful business book, landscape 3:2. Simple shapes, visible brush texture, generous empty space, one clear focal idea. Limited palette: deep aubergine plum, dusty mauve, warm ochre yellow, cream paper. People are anonymous ordinary adults, not resembling any real person; every visible face is complete with simple small eyes, nose and mouth, never blank. No robots. Absolutely no text: no letters, numbers, logos, signs or watermarks; papers, boxes and tags are blank.",
+ "items": [
+  {
+   "file": "ch01.jpg",
+   "anchor": "줄이 길어지면 사람은 두 가지 중",
+   "caption": "답은 한꺼번에 도착하지만 읽는 사람은 한 명이다.",
+   "alt": "책상에 앉아 종이를 읽는 한 사람과, 그 앞으로 길게 줄지어 쌓인 종이 더미의 그림",
+   "scene": "A single person sits at a small desk on the right, reading one blank sheet of paper. A very long straight line of trays holding blank paper stacks stretches from the desk far to the left. Morning light."
+  },
+  {
+   "file": "ch02.jpg",
+   "anchor": "난감한 결과는 그다음에 나온다",
+   "caption": "저울 옆에 놓인 잎 하나가 판단을 흔든다.",
+   "alt": "탁자 위 양팔 저울과 그 옆에 놓인 작은 잎사귀, 저울을 바라보는 사람의 그림",
+   "scene": "A simple brass two-pan balance scale on a wooden table, each pan holding one plain round stone, tilted slightly. A single dry leaf lies on the table beside the scale. A person leans in from the left edge, puzzled, chin on hand."
+  },
+  {
+   "file": "ch03.jpg",
+   "anchor": "이 도구에 1,000건을 넣으면",
+   "caption": "표시된 상자를 열어 보면 대부분 멀쩡하다.",
+   "alt": "선반 앞 탁자에서 두 사람이 비슷하게 생긴 작은 상자들을 하나씩 열어 보는 그림",
+   "scene": "Two people stand at a long table opening many identical small plain cardboard boxes one by one. Rows of the same small boxes fill the shelves behind them. All opened boxes contain ordinary plain notebooks. Afternoon light, slightly weary mood."
+  },
+  {
+   "file": "ch04.jpg",
+   "anchor": "신고가 들어오면 개발자는 먼저",
+   "caption": "겹겹이 풀어 본 상자 안이 비어 있을 때가 있다.",
+   "alt": "무릎을 꿇은 사람이 점점 작아지는 상자들 곁에서 가장 작은 상자를 들고 들여다보는 그림",
+   "scene": "A person kneels on the floor surrounded by open nested boxes, from large to small, set in a curved row. The person holds the smallest box, opened and completely empty, and looks into it. Plain mauve background."
+  },
+  {
+   "file": "ch05.jpg",
+   "anchor": "버크마스터도 비슷한 이야기를 한다",
+   "caption": "옳다고 확인된 뒤에도 두 사람은 밤늦게까지 읽었다.",
+   "alt": "밤에 스탠드 불빛 아래 두 사람이 탁자에 길게 펼친 종이를 함께 들여다보는 그림",
+   "scene": "Late night room, one desk lamp glowing ochre. Two people sit side by side at a wide table, bending over one very long unrolled sheet of paper covered only with soft pale brush strokes. Dark plum window behind them."
+  },
+  {
+   "file": "ch06.jpg",
+   "anchor": "모든 일에 과정을 사려 들면",
+   "caption": "빨리 닿는 길과 걸어서 아는 길이 같은 언덕으로 이어진다.",
+   "alt": "언덕 꼭대기로 오르는 케이블카와, 구불구불한 산길을 걸어 오르는 두 사람의 그림",
+   "scene": "A wide hillside landscape. On the left a small empty cable car glides straight up a cable to the hilltop. On the right a lone walker with a backpack climbs a long winding path to the same hilltop, passing trees and stones. Early morning."
+  },
+  {
+   "file": "ch07.jpg",
+   "anchor": "이렇게 흘러간 사람은",
+   "caption": "샛길로 접어든 사람은 자기가 샛길에 있는 줄 모른다.",
+   "alt": "넓은 두 갈래 흙길 사이, 풀이 자란 가운데 샛길을 혼자 걷는 사람의 그림",
+   "scene": "Aerial-like view of an open field with two clear wide paths forking apart. Between them a faint, half-overgrown track fades into tall mauve grass, and a small lone person walks along this faint track, head down, not noticing. Large empty sky, soft dusk."
+  },
+  {
+   "file": "ch08.jpg",
+   "anchor": "고치는 데 큰돈은 들지 않는다",
+   "caption": "시험 문제에 없던 것을 창고에서는 알고 있었다.",
+   "alt": "창고 작업대에 놓인 연 상자 속 만년필을 앞치마를 두른 사람과 젊은 동료가 함께 내려다보는 그림",
+   "scene": "A warehouse packing table with one opened small cardboard box resting on it, a single dark fountain pen lying inside. On the left an older worker with grey hair in a plum apron stands with both arms folded, looking down at the box. On the right one younger colleague leans forward with hands resting flat on the table edge, looking into the box. Shelves with plain blank parcels behind. Warm ochre light from a high window."
+  },
+  {
+   "file": "ch09.jpg",
+   "anchor": "가상의 문구 쇼핑몰에서는 이렇게 한다",
+   "caption": "답을 덮어 두고 먼저 판단해 본다.",
+   "alt": "둥근 탁자에 마주 앉은 두 사람이 엎어 놓은 카드들을 내려다보며 생각하는 그림",
+   "scene": "Two people sit across from each other at a round table, both thinking quietly with hands folded in their laps, looking down at the table. On the table lies a neat row of five face-down plain plum rectangles of card, completely blank, and one yellow pear on a small plate. Nobody holds anything. Calm daylight."
+  }
+ ]
+}

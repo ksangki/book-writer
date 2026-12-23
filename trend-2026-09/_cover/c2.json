@@ -1,0 +1,11 @@
+{
+ "prompt": "Hand-painted gouache editorial illustration, portrait 2:3 composition. Visible brush texture, simple shapes, limited palette of deep aubergine plum, dusty mauve, warm ochre yellow and cream. The upper half is completely empty: a plain, dark aubergine plum wall with nothing on it. Lower half: a long wooden fruit-sorting table with neat rows of golden yellow pears; in the empty space above the row, exactly one human hand reaches in from the right edge with a long plum sleeve, a clean natural hand with four fingers and one thumb, holding a single pear by its sides between thumb and fingers. The held pear has a clear pear shape and a brown bruise. No second hand. Quiet, attentive mood, warm side light from the left. Absolutely no text, no letters, no numbers, no logos, no labels, no signs. No robots, no machines.",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 832,
+ "height": 1216,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 730141813,
+ "init": null,
+ "engine": "drawthings"
+}
