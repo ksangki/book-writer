@@ -1,0 +1,32 @@
+{
+ "title": "사흘에 만들고 삼 년을 돌본다",
+ "subtitle": "코드를 싸게 만드는 시대, 떠안을 값을 먼저 정하는 법",
+ "author": "김상기",
+ "language": "ko",
+ "version": "0.1.0",
+ "pub_date": "2026-12-23",
+ "identifier": "urn:uuid:64eeb7ed-76bd-4594-a04b-1ae043cf5ae0",
+ "genre": "tech-book",
+ "delegation_mode": "production",
+ "license": "CC BY-NC-SA 4.0",
+ "harness_version": "2.5.1",
+ "slug": "trend-2026-05",
+ "theme": {
+  "figures": {
+   "paper": "#f8f7f1",
+   "card": "#fffefb",
+   "line": "#d8dccb",
+   "ink": "#20291d",
+   "muted": "#5e6956",
+   "accent": "#3f7a3a",
+   "accent_soft": "#dcebd3",
+   "second": "#8f3a5a",
+   "second_soft": "#f5dfe6"
+  },
+  "light_accent": "#3f7a3a",
+  "dark_accent": "#a5cf8f"
+ },
+ "cover_alt": "장미 덩굴이 뒤덮은 작은 작업장 앞에 서서 바라보는 사람의 뒷모습과, 벽에 기댄 사다리를 그린 표지",
+ "description": "2026년 5월, 코드를 빨리 만드는 일이 쉬워진 달의 공개 기록을 읽고, 만든 코드를 떠안는 값을 미리 정하고 낮추는 법을 정리한 책",
+ "repo_url": "https://github.com/ksangki/trend-2026-05"
+}

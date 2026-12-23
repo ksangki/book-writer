@@ -1,0 +1,68 @@
+{
+ "style": "Hand-painted gouache editorial illustration for a thoughtful business book, landscape 3:2. Simple shapes, visible brush texture, generous empty space, one clear focal idea. Limited palette: moss green, pale sage, warm cream paper, dark forest ink, with a single burgundy-rose accent. Soft May morning light, quiet mood. The figure is an anonymous ordinary Korean person with a simple face, seen from the side or back. No robots. Absolutely no text: no letters, numbers, logos, signs or watermarks; papers and tags are blank.",
+ "items": [
+  {
+   "file": "ch01.jpg",
+   "anchor": "유지비는 코드 한 단위를 돌보는 값이다.",
+   "caption": "심은 날의 기쁨은 하루, 물 주는 날은 그 뒤로 날마다 온다.",
+   "alt": "끝없이 이어지는 어린나무 줄 앞에서 물뿌리개 하나를 들고 선 사람",
+   "scene": "One solitary man, seen from behind, stands with a single burgundy watering can at the start of very long straight rows of newly planted small saplings stretching to the horizon. Nobody else. Wide empty cream sky."
+  },
+  {
+   "file": "ch02.jpg",
+   "anchor": "앞으로 들어올 코드는 표로 막는다 쳐도",
+   "caption": "담쟁이는 하루 만에 벽을 덮지 않는다. 떼어 낼 날을 놓쳤을 뿐이다.",
+   "alt": "집 벽 구석에 자리 잡은 담쟁이덩굴을 쪼그려 앉아 살펴보는 사람",
+   "scene": "One solitary woman crouches at the lower corner of a plain cream house wall, gently lifting the edge of an ivy patch that has taken root on the wall. One burgundy leaf among green leaves. The rest of the wall is bare. Nobody else."
+  },
+  {
+   "file": "ch03.jpg",
+   "anchor": "테스트는 하루아침에 써 둔 것이 아니다.",
+   "caption": "집을 통째로 옮길 수 있었던 것은 받침을 오래 놓아 둔 덕분이다.",
+   "alt": "튼튼한 나무 받침 위에 올려진 작은 집을 옆에서 바라보는 사람",
+   "scene": "Side view. A small moss green wooden house has been lifted whole and rests on a sturdy lattice of many stacked thick timber beams, clearly raised above the ground. One solitary man stands beside it with one hand on the beams, looking up. A burgundy door on the house. Nobody else. Empty meadow."
+  },
+  {
+   "file": "ch04.jpg",
+   "anchor": "작은 팀이 네 창을 다 갖추기는 어렵다.",
+   "caption": "한 창문으로 보이지 않던 것이 옆 창문에서는 보인다.",
+   "alt": "창문 네 개가 나란히 난 방에서 한 창문 너머를 내다보는 사람",
+   "scene": "Interior of a quiet empty room with exactly four tall windows in a row on one wall, each showing a different part of a garden: a tree, a pond, a path, a burgundy rosebush. One solitary woman seen from behind stands at one window looking out. Nobody else."
+  },
+  {
+   "file": "ch05.jpg",
+   "anchor": "26년 전의 충고에서 낡은 부분은",
+   "caption": "다리를 새로 놓는 동안에도 사람은 건너야 한다.",
+   "alt": "낡은 나무다리 옆에 반쯤 놓인 새 다리를 바라보는 사람",
+   "scene": "A quiet stream seen from slightly above. An old wooden footbridge crosses it completely. Right next to it a new pale timber bridge is only half built and stops in midair above the water. One solitary man with a burgundy scarf stands on the old bridge looking at the unfinished one. Nobody else."
+  },
+  {
+   "file": "ch06.jpg",
+   "anchor": "잠갔다고 믿은 자물쇠가 헛도는 경우는",
+   "caption": "잠갔는지는 한 번 당겨 봐야 안다.",
+   "alt": "정원 문의 자물쇠를 손으로 당겨 확인하는 사람",
+   "scene": "One solitary woman stands at a tall moss green wooden garden gate and tugs with one hand on a burgundy padlock hanging on its latch, checking that it holds. Hedge on both sides. Nobody else. Evening light."
+  },
+  {
+   "file": "ch07.jpg",
+   "anchor": "눈여겨볼 것은 두 번째 문이다.",
+   "caption": "길이 하나뿐이면 표지판을 세울 일이 없다.",
+   "alt": "산울타리 사이로 난 하나뿐인 길을 걸어가는 사람",
+   "scene": "High wide view of tall clipped green hedges that form one single clear winding path to a small house with a burgundy roof. One solitary tiny man walks along the path. No signs, no posts. Nobody else."
+  },
+  {
+   "file": "ch08.jpg",
+   "anchor": "90줄은 14줄이 되었다.",
+   "caption": "덜어 낸 책상에서는 필요한 종이가 먼저 보인다.",
+   "alt": "책상에 종이 한 장과 책 한 권만 남기고 내려다보는 사람. 바닥에는 자주색 상자가 있다",
+   "scene": "One solitary man stands in front of a wide clean wooden desk, seen from behind, looking down at one single blank sheet of paper on it. On the floor beside the desk stands one closed burgundy box with its lid on. Large window, plain wall. Nobody else."
+  },
+  {
+   "file": "ch09.jpg",
+   "anchor": "지우기 전에 겁이 나는 것은 당연하다.",
+   "caption": "가지를 치고 나면 어디에 빛이 드는지 보인다.",
+   "alt": "나무 아래 떨어진 가지들 옆에서 전정가위를 들고 나무를 올려다보는 사람",
+   "scene": "One solitary woman with long-handled pruning shears stands under a small neatly pruned tree, looking up at open sky through its branches. A small pile of cut branches with a few burgundy leaves lies on the ground. Nobody else. Bright morning."
+  }
+ ]
+}

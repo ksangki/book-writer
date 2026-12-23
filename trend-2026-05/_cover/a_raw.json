@@ -1,0 +1,11 @@
+{
+ "prompt": "Hand-painted gouache editorial illustration, portrait 2:3 composition. Visible brush texture, simple shapes, limited palette of moss green, pale sage, warm cream, dark forest ink and burgundy-rose. The upper half is completely empty, plain pale warm cream sky. Absolutely no text, no letters, no numbers, no logos, no signs. Lower half: a tiny wooden workshop shed almost swallowed by lush green vines and burgundy climbing roses in May; beside it one solitary gardener seen from behind stands on a wooden ladder and trims the vines with pruning shears. Morning light, a few cut branches on the grass. Nobody else.",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 832,
+ "height": 1216,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 1565143936,
+ "init": null,
+ "engine": "drawthings"
+}

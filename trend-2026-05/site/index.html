@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="김상기" />
+  <meta name="dcterms.date" content="2026-12-23" />
+  <title>사흘에 만들고 삼 년을 돌본다: 코드를 싸게 만드는 시대, 떠안을 값을 먼저 정하는 법</title>
+  
+<style>
+:root{--bg:#fbfaf7;--text:#1b2430;--muted:#5f6b78;--line:#e1e4e8;--accent:#3f7a3a;--panel:#f1f3f5;--code:#eef1f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a24;--text:#e8ecf0;--muted:#9aa6b2;--line:#2c3a4a;--accent:#a5cf8f;--panel:#18232f;--code:#1c2835}}
+:root[data-theme="dark"]{--bg:#111a24;--text:#e8ecf0;--muted:#9aa6b2;--line:#2c3a4a;--accent:#a5cf8f;--panel:#18232f;--code:#1c2835}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);margin:0 auto;max-width:820px;padding:24px 16px 80px;
+ font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:17px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h1{font-size:1.9rem;margin-top:3.2rem;border-bottom:2px solid var(--accent);padding-bottom:.4rem}
+h2{font-size:1.35rem;margin-top:2.4rem} h3{font-size:1.1rem}
+a{color:var(--accent)} blockquote{margin:1.2rem 0;padding:.6rem 1rem;border-left:4px solid var(--accent);background:var(--panel);color:var(--text)}
+.tbl{overflow-x:auto;margin:1.6rem 0 .4rem;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .75rem;vertical-align:top;text-align:left}
+th{background:var(--panel);font-weight:700;white-space:nowrap} tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 45%,transparent)}
+tbody tr:last-child td{border-bottom:0}
+th,td{overflow-wrap:break-word} td{min-width:6.5em}
+p.tcap{color:var(--muted);font-size:.88rem;text-align:center;margin:.3rem 0 1.8rem} p.tcap b,figcaption b{color:var(--accent)}
+img,svg{max-width:100%;height:auto} figure{margin:2rem 0;text-align:center}
+figure img{display:block;margin:0 auto;border-radius:10px;border:1px solid var(--line);background:#fbf7f2}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:.6rem}
+code{background:var(--code);padding:.1em .3em;border-radius:4px} pre{background:var(--code);padding:1rem;overflow-x:auto}
+hr{border:0;border-top:1px solid var(--line);margin:2.4rem 0}
+.cover-hero{text-align:center;margin:8px 0 32px} .cover-hero img{max-width:320px;width:70%;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.dl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0 8px;font-size:.95rem}
+.dl a{border:1px solid var(--accent);padding:.35rem .9rem;border-radius:999px;text-decoration:none}
+.hero-info{text-align:center} .hero-title{font-size:1.7rem;font-weight:800;line-height:1.3;margin:18px 0 4px} .hero-sub{color:var(--muted);margin:0 0 6px;font-size:1.02rem}
+.hero-meta{color:var(--muted);font-size:.88rem;margin:0 0 10px} .hero-note{font-size:.9rem;margin:0 0 6px}
+@media (min-width:760px){.cover-hero{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center;text-align:left}.cover-hero img{width:100%}.hero-info{text-align:left}.hero-info .dl{justify-content:flex-start}.hero-title{margin-top:0}}
+.paths{margin:14px 0 4px} .paths-h{font-size:.85rem;color:var(--muted);margin:0 0 6px;font-weight:700}
+.path-tabs{display:flex;flex-wrap:wrap;gap:8px} details.path{flex:1 1 100%} details.path>summary{cursor:pointer;display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.3rem .8rem;font-size:.92rem;list-style:none}
+details.path[open]>summary{border-color:var(--accent);color:var(--accent)} details.path ol{text-align:left;margin:.5rem 0 .2rem;padding-left:1.4rem;font-size:.92rem;line-height:1.6}
+details.changelog{margin-top:10px;font-size:.88rem;color:var(--muted)} details.changelog summary{cursor:pointer} details.changelog ul{margin:.4rem 0;padding-left:1.2rem;line-height:1.6}
+details.toc-part>summary{cursor:pointer} details.toc-part>ul{margin-top:.2rem}
+.web-video{margin:0 0 32px} .web-video video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#000}
+</style>
+<meta property="og:type" content="book" />
+<meta property="og:title" content="사흘에 만들고 삼 년을 돌본다: 코드를 싸게 만드는 시대, 떠안을 값을 먼저 정하는 법" />
+<meta property="og:description" content="코드를 싸게 만드는 시대, 떠안을 값을 먼저 정하는 법" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://ksangki.github.io/trend-2026-05/" />
+<meta property="og:image" content="https://ksangki.github.io/trend-2026-05/cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="description" content="2026년 5월, 코드를 빨리 만드는 일이 쉬워진 달의 공개 기록을 읽고, 만든 코드를 떠안는 값을 미리 정하고 낮추는 법을 정리한 책" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2712%27%20fill%3D%27%233f7a3a%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-size%3D%2734%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27700%27%3E%EC%82%AC%3C/text%3E%3C/svg%3E" />
+<link rel="canonical" href="https://ksangki.github.io/trend-2026-05/" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "사흘에 만들고 삼 년을 돌본다: 코드를 싸게 만드는 시대, 떠안을 값을 먼저 정하는 법", "inLanguage": "ko", "author": {"@type": "Person", "name": "김상기"}, "bookEdition": "0.1.0", "datePublished": "2026-12-23", "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "description": "2026년 5월, 코드를 빨리 만드는 일이 쉬워진 달의 공개 기록을 읽고, 만든 코드를 떠안는 값을 미리 정하고 낮추는 법을 정리한 책", "url": "https://ksangki.github.io/trend-2026-05/", "image": "https://ksangki.github.io/trend-2026-05/cover.png"}</script>
+<style id="reader-css">
+[id]{scroll-margin-top:64px}
+.alias{display:block;height:0}
+.anchor{margin-left:.35em;color:var(--muted);text-decoration:none;font-weight:400;opacity:0;transition:opacity .15s}
+h1:hover>.anchor,h2:hover>.anchor,h3:hover>.anchor,.anchor:focus{opacity:1}
+@media (hover:none){.anchor{opacity:.35}}
+#read-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+.reader-bar{position:fixed;top:10px;right:10px;z-index:55;display:flex;gap:6px}
+.reader-bar button{font:inherit;font-size:.82rem;line-height:1;padding:.5rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.reader-bar button:hover,.reader-bar button[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+body{padding-top:56px}
+#reader-toc{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--bg);border-right:1px solid var(--line);z-index:58;overflow-y:auto;padding:16px 14px 40px;box-sizing:border-box;transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility 0s .2s;font-size:.9rem;line-height:1.5}
+#reader-toc.open{transform:none;visibility:visible;transition:transform .2s,visibility 0s;box-shadow:0 0 40px rgba(0,0,0,.3)}
+#reader-toc .toc-h{font-weight:800;margin:0 0 8px;font-size:.95rem}
+#reader-toc ol{list-style:none;margin:0;padding:0}
+#reader-toc li a{display:block;padding:.28rem .5rem;border-radius:6px;text-decoration:none;color:var(--text)}
+#reader-toc li.part a{color:var(--muted);font-weight:700;margin-top:.5rem;font-size:.82rem}
+#reader-toc li a:hover{background:var(--panel)}
+#reader-toc li a.on{color:var(--accent);background:var(--panel);font-weight:700}
+a.cite{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.cite:hover{color:var(--accent)}
+#reader-shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:57;display:none}
+#reader-shade.open{display:block}
+@media (min-width:1360px){#reader-toc{transform:none;visibility:visible;top:56px;bottom:auto;max-height:calc(100vh - 72px);left:max(12px,calc(50% - 410px - 296px));width:270px;border:1px solid var(--line);border-radius:10px;box-shadow:none}#reader-toc.open{box-shadow:none}#btn-toc{display:none}#reader-shade{display:none!important}}
+#reader-search{position:fixed;top:52px;right:10px;left:10px;max-width:520px;margin-left:auto;z-index:59;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 12px 36px rgba(0,0,0,.25);display:none;box-sizing:border-box}
+#reader-search.open{display:block}
+#reader-search input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}
+#reader-search .s-count{color:var(--muted);font-size:.8rem;margin:.5rem 0 .2rem}
+#reader-search ol{list-style:none;margin:0;padding:0;max-height:min(60vh,520px);overflow-y:auto}
+#reader-search li a{display:block;padding:.45rem .5rem;border-radius:6px;text-decoration:none;color:var(--text);font-size:.88rem;line-height:1.5;border-bottom:1px solid var(--line)}
+#reader-search li a:hover,#reader-search li a:focus{background:var(--panel)}
+#reader-search li b{display:block;color:var(--accent);font-size:.8rem}
+#reader-search mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:2px}
+.cite-how{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;font-size:.92rem}
+.site-foot{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;text-align:center}
+.site-foot a{margin:0 .4rem}
+@media print{
+ @page{margin:18mm 16mm}
+ :root,:root[data-theme="dark"]{--bg:#fff;--text:#000;--muted:#333;--line:#bbb;--accent:#000;--panel:#f3f3f3;--code:#f3f3f3}
+ body{max-width:none;padding:0;font-size:11pt;line-height:1.6;background:#fff;color:#000}
+ #read-progress,.reader-bar,#reader-toc,#reader-shade,#reader-search,.web-video,.dl,.paths,.anchor,.alias,.site-foot,video{display:none!important}
+ a{color:#000;text-decoration:underline}
+ .cover-hero{display:block;text-align:center}.cover-hero img{box-shadow:none;max-width:200px}
+ h1{page-break-before:always;break-before:page;border-bottom-color:#000}
+ h1,h2,h3{break-after:avoid;page-break-after:avoid}
+ figure,table,pre,blockquote{break-inside:avoid;page-break-inside:avoid}
+ .tbl{overflow:visible;border-color:#999} tbody tr:nth-child(even) td{background:none}
+ figure img{background:#fff}
+}
+</style>
+<script>try{var t=localStorage.getItem('book-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<div id="read-progress" aria-hidden="true"></div>
+<div class="reader-bar" role="toolbar" aria-label="읽기 도구"><button type="button" id="btn-toc" aria-expanded="false" aria-controls="reader-toc">목차</button><button type="button" id="btn-search" aria-expanded="false" aria-controls="reader-search">검색</button><button type="button" id="btn-theme">어둡게</button></div>
+<nav id="reader-toc" aria-label="목차"><p class="toc-h">목차</p><ol><li class=""><a href="#preface">서문</a></li><li class=""><a href="#ch01">1장. 두 배로 빨라지면 떠안을 일도 두 배로 쌓인다</a></li><li class=""><a href="#ch02">2장. 합쳐진 문제 가운데 일부는 오래 눌러앉는다</a></li><li class=""><a href="#ch03">3장. 백만 줄을 옮긴 힘은 테스트에서 나왔다</a></li><li class=""><a href="#ch04">4장. 테스트가 모두 통과해도 모르는 것이 남는다</a></li><li class=""><a href="#ch05">5장. 한꺼번에 바꿀 수 있는 때는 드물다</a></li><li class=""><a href="#ch06">6장. 좋아진 것은 잠가야 되돌아가지 않는다</a></li><li class=""><a href="#ch07">7장. 규칙은 안내문보다 빌드가 잘 지킨다</a></li><li class=""><a href="#ch08">8장. 사람이 읽기 좋은 코드가 AI에도 낫다</a></li><li class=""><a href="#ch09">9장. 떠안을 사람이 없으면 만들지 않는다</a></li><li class=""><a href="#epilogue">맺음말</a></li><li class=""><a href="#references">참고문헌</a></li></ol></nav><div id="reader-shade"></div>
+<div id="reader-search" role="search"><input id="reader-q" type="search" placeholder="본문에서 찾기 (예: 접수 양식)" aria-label="본문 검색" /><p class="s-count" id="reader-count" aria-live="polite">두 글자 이상 입력하면 소절 목록이 나옵니다.</p><ol id="reader-res"></ol></div>
+
+<div class="cover-hero"><img src="cover.png" alt="장미 덩굴이 뒤덮은 작은 작업장 앞에 서서 바라보는 사람의 뒷모습과, 벽에 기댄 사다리를 그린 표지" fetchpriority="high" width="1600" height="2560" /><div class="hero-info"><p class="hero-title">사흘에 만들고 삼 년을 돌본다</p><p class="hero-sub">코드를 싸게 만드는 시대, 떠안을 값을 먼저 정하는 법</p><p class="hero-meta">김상기 · v0.1.0 · 2026-12-23</p><div class="dl"><a href="epub/사흘에-만들고-삼-년을-돌본다-v0.1.0.epub">EPUB 내려받기</a><a href="about/">책 소개</a><a href="https://github.com/ksangki/trend-2026-05" rel="noopener noreferrer" target="_blank">GitHub</a></div></div></div>
+
+
+<p><span id="cover.xhtml"></span></p>
+<div id="cover.xhtml_cover-image">
+
+</div>
+<p><span id="title_page.xhtml"></span></p>
+<p><span id="nav.xhtml"></span></p>
+
+<p><span id="ch001.xhtml"></span></p>
+<section id="ch001.xhtml_사흘에-만들고-삼-년을-돌본다" class="level1">
+<h1>사흘에 만들고 삼 년을 돌본다<a class="anchor" href="#ch001.xhtml_사흘에-만들고-삼-년을-돌본다" aria-label="이 제목 주소">#</a></h1>
+<p><strong>코드를 싸게 만드는 시대, 떠안을 값을 먼저 정하는
+법</strong></p>
+<p>김상기</p>
+<hr />
+<section id="colophon" class="level2"><span id="ch001.xhtml_판권" class="alias"></span>
+<h2>판권<a class="anchor" href="#colophon" aria-label="이 제목 주소">#</a></h2>
+<p><strong>사흘에 만들고 삼 년을 돌본다: 코드를 싸게 만드는 시대, 떠안을
+값을 먼저 정하는 법</strong><br />
+<strong>판본:</strong> v0.1.0 (초안, 저자 검토 전)<br />
+<strong>작성일:</strong> 2026-12-23<br />
+<strong>저자:</strong> 김상기<br />
+<strong>식별자:</strong>
+urn:uuid:64eeb7ed-76bd-4594-a04b-1ae043cf5ae0</p>
+<section id="ch001.xhtml_라이선스" class="level3">
+<h3>라이선스<a class="anchor" href="#ch001.xhtml_라이선스" aria-label="이 제목 주소">#</a></h3>
+<p>이 책은 <strong>CC BY-NC-SA 4.0</strong> 라이선스로 배포한다. 전문은
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener noreferrer" target="_blank">Creative
+Commons 저작자표시-비영리-동일조건변경허락 4.0 국제</a>에서 볼 수
+있다.</p>
+</section>
+<section id="ch001.xhtml_출처" class="level3">
+<h3>출처<a class="anchor" href="#ch001.xhtml_출처" aria-label="이 제목 주소">#</a></h3>
+<p>이 책은 <a
+href="https://github.com/ksangki/book-writer" rel="noopener noreferrer" target="_blank">book-writer</a> 하네스
+v2.5.1로 AI의 도움을 받아 썼다. 본문의 그림 9개는 하네스의 그림
+스크립트로 그린 도식이다. 장마다 실린 삽화 9점은 저자의 컴퓨터에서 Draw
+Things 앱의 이미지 생성 모델(FLUX.2 [klein] 4B)로 그린 상상 장면이며,
+실제 사람이나 장소를 그린 것이 아니다. 표지 그림도 같은 방법으로
+그렸다.</p>
+</section>
+<section id="ch001.xhtml_시점" class="level3">
+<h3>시점<a class="anchor" href="#ch001.xhtml_시점" aria-label="이 제목 주소">#</a></h3>
+<p>이 책은 2026년 5월에 알려진 일을 중심으로 썼고 자료는 2026년 12월에
+다시 확인했다. 5월 뒤에 나온 기록(<a class="xref" href="#ch03">3장</a>부터 <a class="xref" href="#ch05">5장</a>까지의 Bun 제작자와
+비평가의 7월 글, <a class="xref" href="#ch08">8장</a> 논문의 9월 개정판)은 해당 자리에서 뒤에 나왔다고
+밝혔다. Bun의 새 구현은 5월에는 미리보기 판에만 들어갔고, 6월 17일
+판부터 Claude Code가 먼저 썼으며, 정식 판은 8월에 나왔다.</p>
+<hr />
+</section>
+</section>
+<section id="preface" class="level2"><span id="ch001.xhtml_서문" class="alias"></span>
+<h2>서문<a class="anchor" href="#preface" aria-label="이 제목 주소">#</a></h2>
+<section id="ch001.xhtml_싸진-것과-비싸진-것" class="level3">
+<h3>싸진 것과 비싸진 것<a class="anchor" href="#ch001.xhtml_싸진-것과-비싸진-것" aria-label="이 제목 주소">#</a></h3>
+<p>2026년 5월, 코드를 만드는 값이 어디까지 내려갔는지 보여 주는 일이
+있었다. 웹에서 널리 쓰는 언어인 자바스크립트의 실행 도구 Bun의 개발팀이
+50만 줄이 넘는 핵심 코드를 다른 언어로 옮겨 합쳤다. 시작부터 합치기까지
+11일이 걸렸다. 같은 달, 오래 소프트웨어 팀을 도와 온 한 컨설턴트는 짧은
+글에서 정반대 방향의 셈을 내놓았다. 코드를 두 배로 빨리 만들었는데
+돌보는 값까지 두 배가 됐다면, 몇 달 만에 원래 속도로 되돌아온다는
+셈이었다.</p>
+<p>두 이야기는 서로 어긋나지 않는다. 만드는 값이 내려갈수록 만든 것을
+돌보는 값이 전체에서 차지하는 몫은 커진다. 이 책은 그 몫을 떠안는
+값이라고 부른다. 코드를 합친 날부터 지우는 날까지 드는 시간, 곧 고치고,
+갈아 끼우고, 묻는 말에 답하고, 마침내 치우는 시간이다.</p>
+<p>책의 주장은 하나다. 만들기 전에 떠안을 값을 먼저 정하고, 테스트와
+빌드와 읽기 쉬운 구조로 그 값을 낮추자는 것이다. 테스트는 코드가 맞게
+움직이는지 확인하는 작은 프로그램이고, 빌드는 흩어진 코드를 모아 실행할
+수 있는 하나로 묶는 과정이다.</p>
+</section>
+<section id="ch001.xhtml_책의-순서" class="level3">
+<h3>책의 순서<a class="anchor" href="#ch001.xhtml_책의-순서" aria-label="이 제목 주소">#</a></h3>
+<p>1장과 <a class="xref" href="#ch02">2장</a>은 떠안는 값이 쌓이는 모습을 본다. 1장에서는 간단한 모형으로
+셈하고, <a class="xref" href="#ch02">2장</a>에서는 실제 저장소, 곧 코드와 그 변경 기록을 함께 모아 둔
+곳을 조사한 연구를 읽는다. <a class="xref" href="#ch03">3장</a>부터 <a class="xref" href="#ch05">5장</a>까지는 그 값을 한 번에 털어 버리고
+싶은 유혹, 곧 재작성을 다룬다. 무엇이 갖춰졌기에 가능했는지, 무엇을
+놓쳤는지, 우리도 해도 되는지를 차례로 묻는다. <a class="xref" href="#ch06">6장</a>부터 <a class="xref" href="#ch08">8장</a>까지는 매일
+조금씩 값을 낮추는 세 가지 장치다. 되돌아가지 않게 잠그고, 어기지 못하게
+막고, 읽기 쉽게 정리한다. <a class="xref" href="#ch09">9장</a>은 만들기 전으로 돌아가 떠안을지 말지를
+정한다.</p>
+<p>코드를 직접 쓰지 않는 기획자도 읽을 수 있도록 주요 개발 용어는 풀어
+썼다. 장마다 가져갈 표가 하나씩 있으니 급한 장부터 펼쳐도 된다. 재작성을
+고민하고 있다면 <a class="xref" href="#ch05">5장</a>, 새 기능 요청이 쌓여 있다면 <a class="xref" href="#ch09">9장</a>이 먼저다.</p>
+</section>
+<section id="ch001.xhtml_먼저-밝혀-둘-것" class="level3">
+<h3>먼저 밝혀 둘 것<a class="anchor" href="#ch001.xhtml_먼저-밝혀-둘-것" aria-label="이 제목 주소">#</a></h3>
+<p>사례와 숫자는 공개된 글과 논문을 직접 읽고 옮겼다. 저자가 현장에서
+겪은 일로 쓴 대목은 없다. 회사와 개인이 스스로 센 값, 도구를 파는 쪽이
+쓴 글, 가정으로 만든 셈은 그때마다 그렇다고 적었다. 2026년 5월에 알려진
+일을 중심에 두었고, 그 뒤에 나온 기록은 뒤에 나왔다고 밝혔다.</p>
+<p>본문에서 국내 회사의 이름은 일반화했다. 원문 주소는 책 끝 참고문헌에
+있다. 근거에서 한 걸음 더 나간 해석에는 이 책의 추론, 직접 만든 방법에는
+이 책의 제안이라고 표시했다. 자전거 대여소의 정비 예약 서비스는 설명을
+위해 지어낸 가상 사례이고, 그 안의 날짜와 시간과 역할도 지어낸
+값이다.</p>
+<hr />
+</section>
+</section>
+<section id="toc" class="level2"><span id="ch001.xhtml_차례" class="alias"></span>
+<h2>차례<a class="anchor" href="#toc" aria-label="이 제목 주소">#</a></h2>
+<ul>
+<li><a href="#preface">서문</a></li>
+<li><a href="#ch01">1장. 두 배로 빨라지면 떠안을 일도 두 배로 쌓인다</a></li>
+<li><a href="#ch02">2장. 합쳐진 문제 가운데 일부는 오래 눌러앉는다</a></li>
+<li><a href="#ch03">3장. 백만 줄을 옮긴 힘은 테스트에서 나왔다</a></li>
+<li><a href="#ch04">4장. 테스트가 모두 통과해도 모르는 것이 남는다</a></li>
+<li><a href="#ch05">5장. 한꺼번에 바꿀 수 있는 때는 드물다</a></li>
+<li><a href="#ch06">6장. 좋아진 것은 잠가야 되돌아가지 않는다</a></li>
+<li><a href="#ch07">7장. 규칙은 안내문보다 빌드가 잘 지킨다</a></li>
+<li><a href="#ch08">8장. 사람이 읽기 좋은 코드가 AI에도 낫다</a></li>
+<li><a href="#ch09">9장. 떠안을 사람이 없으면 만들지 않는다</a></li>
+<li><a href="#epilogue">맺음말</a></li>
+<li><a href="#references">참고문헌</a></li>
+</ul>
+<hr />
+</section>
+</section>
+<p><span id="ch002.xhtml"></span></p>
+<section id="ch01"
+class="level1"><span id="ch002.xhtml_장.-두-배로-빨라지면-떠안을-일도-두-배로-쌓인다" class="alias"></span>
+<h1>1장. 두 배로 빨라지면 떠안을 일도 두 배로 쌓인다<a class="anchor" href="#ch01" aria-label="이 제목 주소">#</a></h1>
+<p>달력 한 장을 떠올려 보자. 자전거 대여소 40곳을 운영하는 회사의 개발팀
+달력이다. 3월 9일 월요일부터 11일 수요일까지 사흘에 걸쳐 ’정비 예약
+서비스 첫 판’이라는 굵은 줄이 그어져 있다. 대여소 직원이 고장 난
+자전거를 접수하면 정비사를 배정하고, 시각을 잡고, 문자를 보내 주는
+서비스다. 개발자 네 명이 AI 코딩 도구를 써서 사흘 만에 만들었고,
+목요일부터 정비사 여섯 명이 쓰기 시작했다.</p>
+<p>그 뒤의 칸에는 굵은 줄이 없다. 대신 작은 글씨가 흩어져 있다. 문자가
+두 번 감. 취소한 시각이 안 비워짐. 문자 발송 업체의 규격이 바뀜. 한 칸에
+한두 시간짜리 일이라 회의에서 따로 이야기하는 사람도 없다. 5월 달력을
+넘겨 보면 새 일을 그어 놓은 줄이 3월보다 눈에 띄게 짧다.</p>
+<p>이 팀과 서비스는 이 책이 지어낸 가상 사례다. 앞으로 아홉 장 동안 이
+팀과 함께 다닌다. 지어낸 것은 장면이고, 줄이 짧아지는 까닭은 셈으로
+설명할 수 있다.</p>
+<section id="ch002.xhtml_한-달치-코드에는-꼬리가-달린다" class="level2">
+<h2>한 달치 코드에는 꼬리가 달린다<a class="anchor" href="#ch002.xhtml_한-달치-코드에는-꼬리가-달린다" aria-label="이 제목 주소">#</a></h2>
+<p>2026년 5월 10일, 소프트웨어 컨설턴트 제임스 쇼어(James Shore)가
+유지보수 비용을 줄이는 AI가 필요하다는 글을 올렸다. 그가 말하는
+유지보수는 새 기능을 넣거나 있는 기능을 키우는 일을 뺀 나머지다. 버그를
+고치고, 어질러진 코드를 치우고, 의존성을 올린다. 의존성은 우리 코드가
+기대어 쓰는 바깥 코드를 말한다. 바깥이 바뀌면 우리도 따라 바꿔야
+한다.</p>
+<p>쇼어는 가정에서 출발한다. 개발자 50명쯤에게 물었더니 이런 답이
+나왔다고 치자는 것이다. 한 달 동안 쓴 코드는 첫해에 열흘, 그다음
+해부터는 해마다 닷새의 손질을 요구한다. 코드가 살아 있는 한 끝나지 않는
+꼬리다.</p>
+<p>첫 달에는 꼬리가 없다. 온 시간을 새 기능에 쓴다. 둘째 달에는 첫 달의
+꼬리가 하나 붙고, 셋째 달에는 둘이 붙는다. 하나하나는 가늘다. 쇼어의
+셈으로는 2년 반이 지나면 절반이 넘는 시간이 꼬리에 들어가고, 10년이
+지나면 다른 일을 거의 하지 못한다.</p>
+<p>이 숫자를 누군가 실제로 측정한 것은 아니다. 쇼어도 구체적인 값은
+논점에 영향을 주지 않는다고 썼고, 모형은 현실을 그대로 옮긴 것이
+아니라고 덧붙였다. 다만 그는 창업한 지 5년에서 9년쯤 된 회사들을 주로
+도왔는데, 하나같이 일이 앞으로 나가지 않는다며 자신을 찾았다고 한다.
+현실의 팀은 모형보다 형편이 조금 나았다. 고칠 버그를 덮어 두거나, 사람을
+더 뽑거나, 다 버리고 새로 만들면서 가려 왔을 것이라고 그는 짐작한다. 세
+번째 방법은 <a class="xref" href="#ch03">3장</a>부터 <a class="xref" href="#ch05">5장</a>까지 따로 본다.</p>
+</section>
+<section id="ch002.xhtml_산출이-두-배가-되면-셈은-이렇게-바뀐다"
+class="level2">
+<h2>산출이 두 배가 되면 셈은 이렇게 바뀐다<a class="anchor" href="#ch002.xhtml_산출이-두-배가-되면-셈은-이렇게-바뀐다" aria-label="이 제목 주소">#</a></h2>
+<p>여기에 코드를 두 배로 뽑아 주는 도구가 들어온다. 쇼어는 극단적인 예를
+하나 든다. 산출은 두 배인데 코드가 조금 더 읽기 어렵고, 밀려드는 변경
+요청, 곧 고친 코드를 합쳐 달라는 신청을 훑어보기만 하고 승인한다. 그래서
+코드 한 단위를 돌보는 값도 두 배가 됐다고 치자. 새로 쌓이는 떠안을 일은
+네 배다. 그의 셈으로는 다섯 달쯤 지나 도입 전 속도로 돌아오고, 다시 몇
+달이 지나면 도구를 쓰지 않았을 때보다 나빠진다.</p>
+<p>이 책은 같은 가정으로 모형을 다시 만들어 돌려 보았다. 한 달을 20일로
+잡고, 해마다 드는 날수를 열두 달에 고르게 나누고, 2년 된 팀이 도구를
+들였다고 놓았다. <a class="xref" href="#tbl-1-1">표 1-1</a>의 숫자는 새 코드로 나오는 산출이고, 유지보수가
+하나도 없는 첫 달의 산출을 100으로 둔 값이다. 월 단위로 나누어 센 탓에
+쇼어의 문장과 한두 달, 길게는 석 달쯤 어긋나지만 방향은 같다.</p>
+<p class="tcap" id="tbl-1-1"><b><a class="xref" href="#tbl-1-1">표 1-1</a>.</b> 2년 된 팀이 도구를 들인 뒤 새 코드의 산출(이 책의
+계산, 가정값)</p>
+<div class="tbl"><table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>조건</th>
+<th>들인 첫 달</th>
+<th>6개월 뒤</th>
+<th>1년 뒤</th>
+<th>2년 뒤</th>
+<th>3년 동안 만든 양</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>도구 없이 그대로</td>
+<td>52</td>
+<td>47</td>
+<td>42</td>
+<td>35</td>
+<td>14.1개월분</td>
+</tr>
+<tr>
+<td>산출 2배, 유지비도 2배</td>
+<td>103</td>
+<td>44</td>
+<td>24</td>
+<td>21</td>
+<td>12.0개월분</td>
+</tr>
+<tr>
+<td>산출 2배, 유지비 그대로</td>
+<td>103</td>
+<td>73</td>
+<td>55</td>
+<td>43</td>
+<td>19.7개월분</td>
+</tr>
+<tr>
+<td>산출 2배, 유지비 절반</td>
+<td>103</td>
+<td>93</td>
+<td>85</td>
+<td>69</td>
+<td>28.2개월분</td>
+</tr>
+<tr>
+<td>산출 2배, 유지비 그대로, 1년 뒤 도구를 끊음</td>
+<td>103</td>
+<td>73</td>
+<td>27</td>
+<td>31</td>
+<td>16.3개월분</td>
+</tr>
+</tbody>
+</table></div>
+<p>유지비는 코드 한 단위를 돌보는 값이다. 첫 달만 보면 도구를 들인 네
+줄이 똑같다. 어느 줄에 올라탔는지는 첫 달의 성과 보고에 나타나지 않는다.
+몇 달에 걸쳐 갈라지다가 1년이 지나면 24에서 85까지 벌어진다.</p>
+<figure>
+<img src="media/media/file0.jpg"
+alt="끝없이 이어지는 어린나무 줄 앞에서 물뿌리개 하나를 들고 선 사람" loading="lazy" decoding="async" width="1400" height="933" />
+<figcaption>삽화. 심은 날의 기쁨은 하루, 물 주는 날은 그 뒤로 날마다
+온다. 상상으로 그린 장면으로, 특정 인물이나 조직이 아니다.</figcaption>
+</figure>
+<figure id="fig-1-1">
+<img src="media/media/file1.svg"
+alt="그림 1-1. 새 코드 산출의 변화: 첫 달에는 겹치고 여섯 달이면 갈라진다" loading="lazy" decoding="async" width="1000" height="500" />
+<figcaption aria-hidden="true"><b>그림 1-1.</b> 새 코드 산출의 변화: 첫 달에는
+겹치고 여섯 달이면 갈라진다</figcaption>
+</figure>
+<p><a class="xref" href="#fig-1-1">그림 1-1</a>은 같은 셈을 달마다 이어 그린 것이다. 가운데 선, 곧 유지비가
+그대로인 경우를 눈여겨보면 좋겠다. AI가 사람과 똑같이 돌보기 쉬운 코드를
+만들어 준다는 너그러운 가정이다. 3년 동안 만든 양은 도구가 없을 때보다
+분명히 많다. 그러나 이득은 달마다 녹아, 들인 지 45개월째에는 도구 없이
+왔을 때의 산출 아래로 내려간다. 그동안 쌓아 둔 코드가 두 배만큼의 꼬리를
+달고 있기 때문이다. 1년 자리에서 선이 꺾이거나 잠깐 되오르는 것은 첫해의
+열흘이 이듬해 닷새로 줄어든다고 놓았기 때문이다.</p>
+<p>쇼어의 결론은 단순하다. 속도를 두 배로 올렸으면 유지비는 절반으로, 세
+배로 올렸으면 3분의 1로 내려야 한다. 속도 이야기는 누구나 하는데 그
+역수를 말하는 사람은 드물다.</p>
+<section id="ch002.xhtml_도구를-끊어도-코드는-남는다" class="level3">
+<h3>도구를 끊어도 코드는 남는다<a class="anchor" href="#ch002.xhtml_도구를-끊어도-코드는-남는다" aria-label="이 제목 주소">#</a></h3>
+<p><a class="xref" href="#tbl-1-1">표 1-1</a>의 마지막 줄은 비싼 도구를 1년 쓰고 그만둔 팀이다. 산출은
+55에서 27로 떨어진다. 도구를 한 번도 쓰지 않은 팀의 42보다 낮다. 빠르게
+만드는 힘은 도구와 함께 떠나고, 그 힘으로 만든 코드의 꼬리는 팀에
+남는다.</p>
+<p>이 대목은 구독료를 따지는 회의에서 빠지기 쉽다. 도구 값은 매달
+청구서로 오지만 떠안은 코드의 값은 어디에도 청구되지 않는다. 그저
+사람들이 바빠진다. 그래서 이 책은 도구를 들일 때의 셈에 “그만두면 무엇이
+남는가”를 한 줄 넣기를 제안한다.</p>
+</section>
+</section>
+<section id="ch002.xhtml_모형이-말하지-않는-것도-있다" class="level2">
+<h2>모형이 말하지 않는 것도 있다<a class="anchor" href="#ch002.xhtml_모형이-말하지-않는-것도-있다" aria-label="이 제목 주소">#</a></h2>
+<p>셈이 깔끔할수록 빠진 것을 살펴야 한다. 세 가지가 눈에 띈다.</p>
+<p>첫째, 모형은 코드의 양과 쓸모를 구별하지 않는다. 산출 100이 고객에게
+100만큼 도움이 됐는지는 알 수 없다. 아무도 쓰지 않는 기능이라면 지우는
+쪽이 이득이고, 지우면 꼬리도 사라진다. 모형에는 지운다는 선택지가 없다.
+<a class="xref" href="#ch09">9장</a>에서 이 선택지를 넣는다.</p>
+<p>둘째, 유지보수 자체가 빨라질 수 있다. 쇼어도 글 끝에 이 점을 적었다.
+코드가 더 돌보기 쉬워지지 않더라도 AI가 버그를 찾고 의존성을 올리는 일을
+거들어 준다면 꼬리에 드는 시간은 줄어든다. 그는 자기 글이 AI에 반대하는
+글이 아니라며, 스프레드시트를 복사해 자기 상황에 맞는 값을 넣어 보라고
+권한다.</p>
+<p>셋째, 유지비가 두 배가 된다거나 절반이 된다는 가정이 우리 팀에
+맞는지는 모형이 알려 주지 못한다. 그 답은 기록에서 찾아야 한다. 공개
+저장소를 조사한 연구들이 어떤 단서를 주는지는 다음 장에서 본다.</p>
+<p>세 가지를 감안해도 남는 것이 있다. 속도만 보고 있으면 지금 어느 줄에
+올라탔는지 알 수 없다는 점이다. 이 책의 추론으로는, 첫 달의 놀라운
+산출이야말로 가장 덜 믿을 만한 신호다. 표의 네 줄이 거기서는 구별되지
+않으니까.</p>
+</section>
+<section id="ch002.xhtml_우리-팀의-꼬리를-세는-데는-한-달이면-된다"
+class="level2">
+<h2>우리 팀의 꼬리를 세는 데는 한 달이면 된다<a class="anchor" href="#ch002.xhtml_우리-팀의-꼬리를-세는-데는-한-달이면-된다" aria-label="이 제목 주소">#</a></h2>
+<p>정밀한 측정 도구는 없어도 된다. 자전거 회사의 개발팀으로 돌아가 보자.
+이 팀은 6월 한 달 동안 일을 마칠 때마다 이름표를 하나씩 붙이기로 한다.
+새로 만든 일이면 ‘새 일’, 있던 것을 그대로 유지하려고 한 일이면
+’돌봄’이다. 돌봄에는 그 일을 부른 코드가 언제 들어왔는지도 적는다. 3월의
+정비 예약 서비스인지, 재작년의 대여 시스템인지 정도면 충분하다.</p>
+<p>나누기 애매한 일은 꼭 나온다. 문자 문구를 바꿔 달라는 요청은 새
+일일까, 돌봄일까? 쇼어의 구분을 빌리면 기능을 키우는 일은 새 일이고,
+하던 일을 계속하게 하려는 일은 돌봄이다. 그래도 헷갈리면 하나로 정해
+두고 끝까지 같은 쪽에 넣는다. 한 번의 값보다 다음 달과 견줄 수 있다는
+점이 중요하다.</p>
+<p>한 달 뒤에는 숫자 세 개가 손에 남는다. 전체 시간에서 돌봄이 차지한
+비율, 돌봄을 가장 많이 부른 코드, 그리고 최근 석 달 안에 들어온 코드가
+부른 돌봄의 비율이다. 세 번째 숫자가 이 책이 특히 권하는 값이다. 오래된
+코드가 손을 타는 것은 예상한 일이다. 갓 들어온 코드가 벌써 손을 타고
+있다면, 빨라진 속도 가운데 일부는 이미 빚으로 치르고 있다는 뜻으로 읽을
+수 있다.</p>
+<p>조심할 점도 있다. 이 숫자로 사람을 평가하기 시작하면 이름표가
+거짓말을 한다. 돌봄이 많은 사람은 일을 못한 사람이 아니라 남의 꼬리까지
+맡은 사람일 때가 많다. 이름표에는 코드의 이름만 적고 만든 사람의 이름은
+적지 않는 편이 낫다.</p>
+<p>이번 달에 할 일은 하나로 충분하다. 달력이든 업무 게시판이든, 팀이
+이미 쓰는 곳에 ’돌봄’이라는 이름표를 만들어 두는 것이다. 줄이 짧아지고
+있다는 느낌은 누구나 말할 수 있다. 얼마나 짧아졌는지 말할 수 있는 팀은
+줄을 다시 늘릴 방법도 고를 수 있다.</p>
+<hr />
+</section>
+</section>
+<p><span id="ch003.xhtml"></span></p>
+<section id="ch02"
+class="level1"><span id="ch003.xhtml_장.-합쳐진-문제-가운데-일부는-오래-눌러앉는다" class="alias"></span>
+<h1>2장. 합쳐진 문제 가운데 일부는 오래 눌러앉는다<a class="anchor" href="#ch02" aria-label="이 제목 주소">#</a></h1>
+<p>22.7%. 싱가포르경영대 등의 연구자들이 2026년 봄에 내놓은 논문에
+나오는 값이다. 이들은 AI가 썼다고 표시된 커밋에서 새로 생긴 문제 46만여
+건을 끝까지 따라가 보았다. 커밋은 코드 변경을 저장소에 기록하는 단위다.
+따라가 보니 105,364건, 곧 22.7%가 조사 시점의 가장 새로운 코드에도
+그대로 남아 있었다.</p>
+<p>뒤집어 읽으면 열에 여덟 가까이는 사라졌다는 뜻이기도 하다.
+고쳐졌거나, 그 코드가 통째로 없어졌거나. 그래서 이 숫자 하나로 “AI
+코드는 엉망”이라고 말할 수는 없다. 쓸모 있는 질문은 그다음에 온다. 어떤
+문제가 사라지고, 어떤 문제가 눌러앉는가?</p>
+<section id="ch003.xhtml_냄새는-줄고-오류와-구멍은-늘었다"
+class="level2">
+<h2>냄새는 줄고, 오류와 구멍은 늘었다<a class="anchor" href="#ch003.xhtml_냄새는-줄고-오류와-구멍은-늘었다" aria-label="이 제목 주소">#</a></h2>
+<p>연구진은 공개 저장소 6,299개에서 AI 도구의 표시가 남은 커밋 30만여
+개를 골라, 커밋 앞뒤의 코드를 자동 검사 도구에 넣고 달라진 점을 셌다.
+자동 검사 도구는 코드를 실행하지 않고 글자만 읽어 수상한 곳을 짚어 낸다.
+조사한 도구 다섯 가지 어디서나 커밋의 15%가 넘게 문제를 하나 이상
+들여왔다. 적은 쪽이 17.4%, 많은 쪽이 29.1%였다.</p>
+<p>찾아낸 문제는 세 갈래로 나뉜다. 가장 흔한 것은 코드 냄새다. 쓰지 않는
+변수, 무슨 오류든 뭉뚱그려 받아 넘기는 처리처럼 당장 고장은 아니지만
+나중에 발목을 잡는 흔적이다. 전체의 89.3%를 차지했다. 나머지는 돌리면
+틀리는 정확성 문제와, 누군가 악용할 수 있는 보안 문제다.</p>
+<p>흥미로운 것은 들어온 수와 나간 수의 차이다. AI 커밋은 문제를 만들기만
+한 것이 아니라 원래 있던 문제를 고치기도 했다. 코드 냄새는 들여온 것보다
+고친 것이 7천여 건 많았다. 정확성 문제는 고친 것보다 들여온 것이
+3천7백여 건 많았다. 보안 문제는 22,687건이 들어오고 15,345건이 나가,
+들어온 쪽이 1.5배쯤 됐다.</p>
+<figure id="fig-2-1">
+<img src="media/media/file2.svg"
+alt="그림 2-1. 갈래별로 들어온 문제와 사라진 문제: 보안 문제는 나간 수가 적다" loading="lazy" decoding="async" width="1000" height="430" />
+<figcaption aria-hidden="true"><b>그림 2-1.</b> 갈래별로 들어온 문제와 사라진
+문제: 보안 문제는 나간 수가 적다</figcaption>
+</figure>
+<p><a class="xref" href="#fig-2-1">그림 2-1</a>은 세 갈래의 크기를 일부러 지우고, 들어온 수를 같은 길이로
+맞춰 그린 것이다. 수로는 코드 냄새가 압도하지만 봐야 할 것은 짝을 이룬
+두 막대의 차이이기 때문이다. 코드 냄새는 많이 들어온 만큼 많이 나갔다.
+정확성과 보안은 양이 적은데도 쌓이는 쪽으로 기울었다.</p>
+<p>왜 이렇게 갈렸을까? 연구진은 코드 냄새가 단순하고 되풀이되는 모양을
+띠는 데 견주어, 정확성과 보안은 프로그램의 논리와 앞뒤 사정을 깊이
+이해해야 하는 문제라고 풀이했다. 이 책이 고른 예로 바꾸면 이렇다. 쓰지
+않는 변수는 검사 도구가 줄 번호까지 알려 준다. 반면 “이 요청은 상대가
+답하지 않으면 영원히 기다린다”는 문제는 도구가 짚어 주더라도 얼마나
+기다려야 맞는지는 사정을 알아야 정할 수 있고, 고장은 상대가 답하지 않는
+날에야 난다.</p>
+<section id="ch003.xhtml_하루-만에-사라진-줄과-아직-남은-줄"
+class="level3">
+<h3>하루 만에 사라진 줄과 아직 남은 줄<a class="anchor" href="#ch003.xhtml_하루-만에-사라진-줄과-아직-남은-줄" aria-label="이 제목 주소">#</a></h3>
+<p>논문에 실린 사례들이 이 차이를 잘 보여 준다. 한 저장소에서는 AI가
+들여온 쓰지 않는 변수가 곧 고쳐졌다. 고친 커밋의 제목은 린트 오류를
+고친다는 것이었다. 린트는 코드의 맞춤법 검사기 같은 도구다. 검사기가
+시끄럽게 굴었기 때문에 빨리 사라졌다. 다른 저장소에서는 정의하지 않은
+변수를 쓰는 코드가 42일 동안 남아 있었다. 그 줄이 실행되면 프로그램이
+멈추는데도 그랬다.</p>
+<p>세 번째 저장소의 문제는 더 조용하다. 바깥 서비스에 요청을 보내면서
+얼마나 기다릴지 적지 않은 코드가 2024년 12월에 들어와, 연구진이 조사할
+때까지 그대로였다. 상대 서비스가 멈추는 날 이쪽도 함께 멈출 수 있는
+줄이다.</p>
+<p>정비 예약 서비스에도 비슷한 줄이 있을 법하다. 가상의 팀이 문자를
+보내는 코드를 열어 보니, 발송 업체가 답하지 않을 때 얼마나 기다릴지가
+비어 있다고 해 보자. 3월부터 지금까지 아무 일도 없었다. 아무 일이
+없었다는 사실이 이 줄이 괜찮다는 증거처럼 쓰여 왔다.</p>
+</section>
+</section>
+<section id="ch003.xhtml_속도는-옅어지고-복잡함은-남았다"
+class="level2">
+<h2>속도는 옅어지고 복잡함은 남았다<a class="anchor" href="#ch003.xhtml_속도는-옅어지고-복잡함은-남았다" aria-label="이 제목 주소">#</a></h2>
+<p>다른 연구는 저장소 단위로 앞뒤를 비교했다. 미국 카네기멜런대 연구진이
+2026년 1월에 고쳐 올린 논문이다. 코딩 에이전트를 들인 저장소를,
+비슷하지만 들이지 않은 저장소와 견주었다. 에이전트는 목표를 받으면
+파일을 읽고 고치고 명령을 실행하는 일을 스스로 이어 가는 AI다.</p>
+<p>에이전트가 처음 쓰는 AI 도구였던 저장소에서는 커밋이 36.3%, 새로 더한
+줄이 76.6% 늘었다. 이미 편집기 안에서 AI의 도움을 받던 저장소는 달랐다.
+커밋은 3.1% 늘고 더한 줄은 오히려 6.3% 줄어, 달라졌다고 말하기 어려운
+정도였다. 속도의 이득이 어디서나 나타나지는 않았다.</p>
+<p>반면 두 집단에서 함께 나타나 이어진 것이 있다. 자동 검사 도구의
+경고가 18%쯤 늘었고, 코드를 따라 읽기가 얼마나 힘든지를 나타내는 인지
+복잡도가 39%쯤 올랐다. 빨라진 팀에서도, 빨라지지 않은 팀에서도 코드는
+복잡해졌다. 1장의 모형에 넣는다면 산출은 그대로인데 유지비만 오른 줄이
+실제로 있을 수 있다는 이야기다.</p>
+<p>양 자체가 구조를 흔든다는 신호도 있다. 5월 4일에 공개된 작은
+실험에서는 AI가 만든 프로그램의 줄 수가 많을수록 구조에 생긴 문제도
+많았다. 상관의 세기는 0.94로 무척 강했다. 요구 사항을 더 자세히 써
+주어도 뚜렷한 차이는 없었다. 다만 실험의 규모가 작고, 만들고 나서 고치는
+과정을 거치지 않은 결과다. 큰 프로그램은 사람이 만들어도 문제가 많다는
+반론도 자연스럽다. 이 책은 여기서 원인을 단정하지 않고, 양이 늘면
+구조부터 살핀다는 습관 하나만 가져온다.</p>
+<section id="ch003.xhtml_이-숫자들이-말하지-못하는-것" class="level3">
+<h3>이 숫자들이 말하지 못하는 것<a class="anchor" href="#ch003.xhtml_이-숫자들이-말하지-못하는-것" aria-label="이 제목 주소">#</a></h3>
+<p>세 연구 모두 읽을 때 조심할 곳이 있다. 첫 논문은 “AI가 썼다”는 표시가
+남은 커밋만 보았다. 표시를 지운 커밋은 빠졌고, 사람이 혼자 쓴 커밋과
+비교하지도 않았다. 그러니 사람보다 나쁘다거나 낫다고 말할 근거가 되지
+못한다. 자동 검사 도구는 틀린 경고를 내기도 하고, 시스템 전체의 짜임새가
+나빠진 것은 보지 못한다.</p>
+<p>둘째 논문도 공개 저장소에서 얻은 결과다. 회사 안의 코드, 검토 절차가
+엄격한 팀에서는 다르게 나올 수 있다. 숫자는 우리 팀의 점수로 옮겨
+적기보다, 어디를 먼저 볼지 알려 주는 화살표로 쓰는 편이 맞다. 세
+화살표가 가리키는 곳은 비슷하다. 조용한 문제, 쌓이는 복잡함, 갑자기
+늘어난 양이다.</p>
+</section>
+</section>
+<section id="ch003.xhtml_합치기-전-10분이-가장-싸다" class="level2">
+<h2>합치기 전 10분이 가장 싸다<a class="anchor" href="#ch003.xhtml_합치기-전-10분이-가장-싸다" aria-label="이 제목 주소">#</a></h2>
+<p>문제가 눌러앉는 데는 이유가 있다. 합쳐진 뒤에는 그 줄을 다시 열어 볼
+계기가 없기 때문이다. 코드를 가장 자세히 들여다보는 때는 합치기
+직전이고, 그 뒤로는 고장이 나야 다시 연다. 이 책은 그래서 합치기 전
+10분을 가장 값싼 자리로 본다. 다만 그 10분을 검사 도구가 이미 잘 잡는
+냄새에 쓰지 않는다. 사람의 눈은 조용한 문제에 쓴다.</p>
+<p><a class="xref" href="#tbl-2-1">표 2-1</a>은 앞의 연구에서 끌어낸 이 책의 제안이다. 왼쪽 물음에 답하지
+못하면 합치기를 미루고, 오른쪽 칸의 증거를 변경 요청에 붙인다.</p>
+<p class="tcap" id="tbl-2-1"><b><a class="xref" href="#tbl-2-1">표 2-1</a>.</b> 합치기 전에 붙잡을 것</p>
+<div class="tbl"><table style="width:99%;">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>물음</th>
+<th>왜 묻나</th>
+<th>붙일 증거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>바깥 서비스가 답하지 않으면 얼마나 기다리나</td>
+<td>평소에는 드러나지 않고 상대가 멈출 때 함께 멈춘다</td>
+<td>기다리는 시간의 값과, 넘겼을 때의 화면</td>
+</tr>
+<tr>
+<td>오류를 삼키고 넘어가는 곳이 있나</td>
+<td>고장이 조용해져서 원인을 찾는 날이 늦어진다</td>
+<td>삼키는 곳의 목록, 남기는 기록의 예</td>
+</tr>
+<tr>
+<td>입력을 누가 넣을 수 있나</td>
+<td>보안 문제는 들어온 것이 나간 것보다 많았다</td>
+<td>이상한 입력을 넣어 본 결과</td>
+</tr>
+<tr>
+<td>이 변경으로 줄이 얼마나 늘었나</td>
+<td>양이 늘면 구조부터 흔들릴 수 있다</td>
+<td>늘어난 줄 수와 지운 줄 수</td>
+</tr>
+<tr>
+<td>같은 일을 하는 코드가 이미 있나</td>
+<td>같은 규칙이 두 곳에 있으면 하나만 고쳐진다</td>
+<td>찾아본 이름과 자리</td>
+</tr>
+<tr>
+<td>석 달 뒤 이 줄이 틀렸다면 누가 먼저 아나</td>
+<td>알아챌 사람이 없으면 눌러앉는다</td>
+<td>알림이 가는 사람</td>
+</tr>
+</tbody>
+</table></div>
+<p>가상의 팀이 이 표를 처음 쓴 것은 예약 시각을 바꾸는 기능을 합칠
+때였다. 다섯 번째 물음에서 걸렸다. 정비사의 빈 시각을 셈하는 코드가 이미
+접수 화면 쪽에 있었는데, AI가 똑같은 일을 하는 코드를 시각 변경 쪽에
+새로 만들어 둔 것이다. 둘 다 잘 돌아갔다. 그대로 합쳤다면 휴무일 규칙이
+바뀌는 날 한쪽만 고쳐졌을 것이다.</p>
+<p>모든 변경에 여섯 물음을 다 물을 수는 없다. 문구 하나를 고치는
+변경이라면 넷째 줄만 보고 지나가도 된다. 바깥과 말을 주고받거나, 돈과
+개인 정보를 다루거나, 한 번에 수백 줄이 늘어난 변경이라면 여섯 줄을 다
+채운다. 어느 쪽인지 정하는 데 걸리는 시간이 가장 아깝다면, 바뀐 폴더의
+이름으로 자동으로 갈라도 좋다.</p>
+<section id="ch003.xhtml_이미-합쳐진-것은-나이를-센다" class="level3">
+<h3>이미 합쳐진 것은 나이를 센다<a class="anchor" href="#ch003.xhtml_이미-합쳐진-것은-나이를-센다" aria-label="이 제목 주소">#</a></h3>
+<p>앞으로 들어올 코드는 표로 막는다 쳐도 이미 들어온 코드가 있다. 전부
+다시 읽자는 계획은 대개 첫 주에 멈춘다. 자동 검사 도구의 경고를 뽑고,
+경고가 붙은 줄이 언제 들어왔는지 옆에 적어 보자. 저장소의 기록에는
+줄마다 들어온 날이 남아 있다.</p>
+<figure>
+<img src="media/media/file3.jpg"
+alt="집 벽 구석에 자리 잡은 담쟁이덩굴을 쪼그려 앉아 살펴보는 사람" loading="lazy" decoding="async" width="1400" height="933" />
+<figcaption>삽화. 담쟁이는 하루 만에 벽을 덮지 않는다. 떼어 낼 날을
+놓쳤을 뿐이다. 상상으로 그린 장면으로, 특정 인물이나 조직이
+아니다.</figcaption>
+</figure>
+<p>나이를 적으면 순서가 보인다. 들어온 지 며칠 안 된 경고는 만든 사람이
+아직 맥락을 기억하니 지금이 가장 싸다. 오래된 경고는 둘로 나뉜다. 정말
+괜찮아서 남은 것과, 아무도 몰라서 남은 것. 보안과 정확성 갈래의 오래된
+경고부터 열 건만 열어 보면 어느 쪽이 많은지 짐작이 선다.</p>
+<p>논문의 연구진은 남아 있는 문제의 누적 수가 2026년 2월 기준으로 10만
+건을 넘었다고 적었다. 어느 한 날의 큰 결정으로 생긴 숫자는 아닐 것이다.
+별일 없어 보이는 줄이 하나씩 합쳐져 쌓였다고 보는 편이 자연스럽다. 우리
+저장소에서 가장 오래된 경고 하나를 골라 언제 들어온 줄인지 찾아보는
+것으로 시작하면 된다.</p>
+<hr />
+</section>
+</section>
+</section>
+<p><span id="ch004.xhtml"></span></p>
+<section id="ch03"
+class="level1"><span id="ch004.xhtml_장.-백만-줄을-옮긴-힘은-테스트에서-나왔다" class="alias"></span>
+<h1>3장. 백만 줄을 옮긴 힘은 테스트에서 나왔다<a class="anchor" href="#ch03" aria-label="이 제목 주소">#</a></h1>
+<p>5월 5일, 자바스크립트 실행 도구 Bun의 저장소에 문서 하나가 올라온
+것을 한 기술 매체가 보도했다. 지그(Zig)라는 언어로 쓴 Bun의 핵심을
+러스트(Rust)로 옮기는 방법을 적은 안내서였다. 제작자는 시험 삼아 해 보는
+일이고 이 코드가 통째로 버려질 가능성이 매우 높다고 말했다.</p>
+<p>9일 뒤인 5월 14일, 버려질 가능성이 매우 높다던 코드가 저장소의 중심
+코드에 합쳐졌다. 백만 줄이 넘게 더해졌고 커밋은 6천 개를 넘었다. 원래
+있던 지그 코드 60만여 줄을 지우는 뒤이은 변경 요청은, 저장소의 자동
+분류기가 AI가 쏟아 낸 쓸모없는 코드로 보고 닫아 버리는 촌극까지
+벌어졌다. 사람이 이만한 변경을 검토하기란 거의 불가능하다는 지적이
+곧바로 나왔다.</p>
+<p>놀라움이 가라앉고 나면 부러움이 온다. 우리도 저 오래된 시스템을
+저렇게 털어 버릴 수 있지 않을까? 1장의 모형에서 꼬리가 무거워진 팀이라면
+더 그렇다. 답을 서두르기 전에, 저 11일을 떠받친 것이 무엇이었는지부터 볼
+필요가 있다.</p>
+<section id="ch004.xhtml_만들기-전에-옮기는-법을-먼저-썼다"
+class="level2">
+<h2>만들기 전에 옮기는 법을 먼저 썼다<a class="anchor" href="#ch004.xhtml_만들기-전에-옮기는-법을-먼저-썼다" aria-label="이 제목 주소">#</a></h2>
+<p>공개된 이식 안내서는 두 단계로 일을 나눈다. 첫 단계에서는 원래 코드의
+논리를 충실히 옮기는 데만 집중한다. 이때 나온 코드는 컴파일되지 않아도
+된다. 컴파일은 사람이 쓴 코드를 기계가 실행할 수 있게 바꾸는 일이고,
+여기서 문법과 약속이 한 번 걸러진다. 둘째 단계에 가서야 덩어리마다
+컴파일되게 고친다.</p>
+<p>왜 되지도 않는 코드를 먼저 쓰게 했을까? 한 번에 두 가지를 요구하면 둘
+중 쉬운 쪽을 고르기 때문이라고 이 책은 추론한다. 컴파일되라고 재촉하면
+뜻을 살짝 바꿔서라도 통과하려 든다. 안내서에는 자신이 없으면 추측하지
+말고 할 일 표시를 남기라는 문장도 있다. 표시가 남은 코드가 틀린 코드보다
+낫다는 것이다. 파일의 짜임새와 함수 이름, 항목의 순서도 원본과 똑같이
+두게 했다. 새 코드를 원본과 나란히 놓고 견줄 수 있어야 하기
+때문이다.</p>
+<p>세 가지 규칙에서 공통된 태도가 보인다. 이 이식은 더 나은 코드를
+만드는 일로 시작하지 않았다. 흠까지 그대로인 코드를 다른 언어로 만드는
+일이었다. 개선은 뒤로 미루었다. 옮기는 일과 고치는 일을 섞으면, 무언가
+달라졌을 때 일부러 바꾼 것인지 실수로 바뀐 것인지 가릴 수 없다.</p>
+<section id="ch004.xhtml_원본과-상관없이-돌아가는-테스트"
+class="level3">
+<h3>원본과 상관없이 돌아가는 테스트<a class="anchor" href="#ch004.xhtml_원본과-상관없이-돌아가는-테스트" aria-label="이 제목 주소">#</a></h3>
+<p>그리고 테스트가 있었다. Bun의 테스트는 타입스크립트라는 또 다른
+언어로 쓰여 있다. 핵심 코드가 무슨 언어인지 묻지 않고, Bun을 바깥에서
+실행해 보고 결과만 확인한다. 그래서 속을 통째로 갈아도 같은 테스트로
+물을 수 있었다. 제작자는 이식하면서 건너뛰거나 지운 테스트가 없다고
+밝혔다. 합치기 닷새 전에 리눅스 환경에서 기존 테스트의 99.8%가
+통과했다는 소식이 먼저 나왔고, 합칠 때는 지원하는 모든 환경에서
+통과했다고 밝혔다.</p>
+<p>만약 테스트가 지그로 쓰여 있었다면 어땠을까. 함수 하나하나의 속을
+들여다보는 테스트였다면 이식할 때 테스트까지 함께 옮겨야 한다. 그러면
+옮긴 코드가 맞는지를 옮긴 테스트가 말해 주는 꼴이 된다. 문제지와
+답안지를 같은 사람이 새로 쓰는 것과 같아 믿을 근거가 사라진다. 바깥에서
+결과를 확인하는 테스트는 구현이 바뀌어도 그 자리에 서 있는 증인이다.</p>
+<p><a class="xref" href="#fig-3-1">그림 3-1</a>에 이 구조를 그렸다. 왼쪽의 테스트가 옛 코드와 새 코드 양쪽에
+같은 질문을 던진다. 새 코드의 답이 다르면 고치는 길로 돌아간다. 이
+순환에서 사람이 새로 만들어야 했던 것은 옮기는 규칙이었고, 질문 묶음은
+여러 해에 걸쳐 이미 쌓여 있었다.</p>
+<figure id="fig-3-1">
+<img src="media/media/file4.svg"
+alt="그림 3-1. 같은 질문을 옛 코드와 새 코드에 던지는 순환" loading="lazy" decoding="async" width="1000" height="460" />
+<figcaption aria-hidden="true"><b>그림 3-1.</b> 같은 질문을 옛 코드와 새 코드에
+던지는 순환</figcaption>
+</figure>
+</section>
+</section>
+<section id="ch004.xhtml_뒤에-공개된-기록이-채워-준-숫자"
+class="level2">
+<h2>뒤에 공개된 기록이 채워 준 숫자<a class="anchor" href="#ch004.xhtml_뒤에-공개된-기록이-채워-준-숫자" aria-label="이 제목 주소">#</a></h2>
+<p>여기까지가 5월에 알 수 있던 이야기다. 7월 8일에 제작자가 긴 글을 올려
+안을 보여 주었다. 이 글은 Bun을 소유한 회사이자 그 이식에 쓴 AI 모델의
+공급자가 낸 기록이므로, 좋은 쪽으로 기울어 있을 수 있다. 그 점을
+감안하고 읽어도 순서에서 배울 것이 많다.</p>
+<p>제작자는 옮기기 전에 AI와 세 시간쯤 이야기를 나누며 두 언어의 차이를
+어떻게 다룰지 정리했다. 그 결과가 5월에 공개된 안내서다. 메모리에 놓인
+값을 누가 언제까지 책임지는지도 항목마다 표로 정리했다. 1,448개 파일을
+한꺼번에 맡기기 전에 3개로 먼저 해 보았다. 옮기는 쪽과 흠을 찾는 쪽을
+따로 두고, 흠을 찾는 쪽은 둘씩 붙였다.</p>
+<p>그래도 사고는 났다. 여러 AI 작업자가 같은 저장소에서 서로의 작업을
+되돌리는 명령을 썼고, 그 명령은 곧 금지됐다. 컴파일되게 하라고 했더니
+문제가 된 함수의 속을 비워 버리는 일도 있었다. 팀은 결과물을 손으로
+고치는 대신 만드는 과정의 규칙을 고쳤다. 우회한 까닭을 한 문단이나 써서
+변명해야 한다면 그 코드는 틀린 것이라는 규칙이 이때 생겼다. 첫 자동
+테스트에서 실패한 파일은 972개였다. 이틀 뒤에는 23개로 줄었다.</p>
+<p>값도 공개됐다. 합치기 전까지 쓴 AI 사용량을 공개 가격으로 셈하면 16만
+5천 달러쯤이다. 제작자는 사람이 했다면 코드 전체를 아는 엔지니어 셋이
+1년쯤 걸렸을 것이고, 그 1년 동안은 버그 수정도 새 기능도 멈춰야 했을
+것이라고 적었다. 그래서 현실에서 견줄 대안은 이식을 아예 하지 않고
+버그를 하나씩 계속 고쳐 가는 것이었다는 말이다. 이 책은 여기에 한 줄을
+더 얹고 싶다. 16만 5천 달러는 만드는 값이다. 떠안는 값은 그때부터
+시작됐고, 다음 장의 이야기가 그 첫 청구서다.</p>
+<section id="ch004.xhtml_테스트-6만-개에는-지난날이-들어-있다"
+class="level3">
+<h3>테스트 6만 개에는 지난날이 들어 있다<a class="anchor" href="#ch004.xhtml_테스트-6만-개에는-지난날이-들어-있다" aria-label="이 제목 주소">#</a></h3>
+<p>7월 기록에는 테스트의 크기도 나온다. 한 환경에서만 테스트 6만여 개가
+돌고, 그 안의 확인 문장이 130만 번 넘게 실행됐다. 건너뛰거나 지운
+테스트는 0건이라고 했다. 규모에 눌려 포기하기 쉽지만 숫자보다 눈여겨볼
+것은 그것이 어디서 왔는가다.</p>
+<p>테스트는 하루아침에 써 둔 것이 아니다. 이용자가 신고한 버그를 고칠
+때마다 하나씩 붙은 것이 많다고 보는 편이 자연스럽다. 그렇다면 테스트
+묶음은 이 제품이 겪은 일의 기록이다. 어떤 입력에서 넘어졌는지, 어떤
+서비스와 말이 안 통했는지가 실행할 수 있는 모양으로 남아 있다. 돈을 주고
+AI 사용량은 살 수 있지만 여러 해의 버그는 살 수 없다.</p>
+<figure>
+<img src="media/media/file5.jpg"
+alt="튼튼한 나무 받침 위에 올려진 작은 집을 옆에서 바라보는 사람" loading="lazy" decoding="async" width="1400" height="933" />
+<figcaption>삽화. 집을 통째로 옮길 수 있었던 것은 받침을 오래 놓아 둔
+덕분이다. 상상으로 그린 장면으로, 특정 인물이나 조직이
+아니다.</figcaption>
+</figure>
+<p>코드가 합쳐진 5월 14일, 서버 설정을 코드로 관리하는 도구 테라폼을
+만든 미첼 하시모토(Mitchell Hashimoto)는 이 사건을 두고 의견을 남겼다.
+한번 고르면 묶이던 프로그래밍 언어가 갈수록 그렇지 않게 되어 간다는
+말이었다. 언어를 바꾸는 값이 내려가면 묶는 힘은 다른 곳으로 옮겨 간다.
+이 책의 추론으로는 그다음 자리가 테스트다. 무엇이 맞는 동작인지 적어 둔
+팀은 언어도 구조도 바꿀 수 있다. 적어 두지 않은 팀은 지금 돌아가는
+코드에 묶인다. 돌아가는 코드가 유일한 설명서이기 때문이다.</p>
+</section>
+</section>
+<section id="ch004.xhtml_들어가기-전에-채워-볼-여덟-칸" class="level2">
+<h2>들어가기 전에 채워 볼 여덟 칸<a class="anchor" href="#ch004.xhtml_들어가기-전에-채워-볼-여덟-칸" aria-label="이 제목 주소">#</a></h2>
+<p>그러면 우리에게는 무엇이 있을까? <a class="xref" href="#tbl-3-1">표 3-1</a>은 Bun의 기록에서 끌어낸 준비
+조건을 규모와 상관없이 쓸 수 있게 고친 것이다. 이 책의 제안이며, 빈칸이
+있으면 옮기기보다 그 칸을 채우는 일이 먼저다.</p>
+<p class="tcap" id="tbl-3-1"><b><a class="xref" href="#tbl-3-1">표 3-1</a>.</b> 다시 쓰기 전에 채울 준비 조건</p>
+<div class="tbl"><table style="width:99%;">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>조건</th>
+<th>확인하는 질문</th>
+<th>비어 있으면 할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>바깥에서 묻는 테스트</td>
+<td>속을 다 바꿔도 그대로 쓸 수 있나</td>
+<td>자주 쓰는 길 다섯 개부터 바깥 테스트로 적는다</td>
+</tr>
+<tr>
+<td>겪은 버그의 기록</td>
+<td>지난 1년의 버그가 테스트로 남아 있나</td>
+<td>고친 버그를 골라 되살려 보고 테스트를 붙인다</td>
+</tr>
+<tr>
+<td>옮기는 규칙</td>
+<td>두 사람이 옮겨도 같은 모양이 나오나</td>
+<td>파일 셋을 옮겨 보며 규칙을 쓴다</td>
+</tr>
+<tr>
+<td>나란히 보기</td>
+<td>옛 코드와 새 코드를 줄로 견줄 수 있나</td>
+<td>이름과 순서를 바꾸지 않는다</td>
+</tr>
+<tr>
+<td>섞지 않기</td>
+<td>옮기는 동안 기능 변경을 멈출 수 있나</td>
+<td>멈출 기간을 요청한 쪽과 정한다</td>
+</tr>
+<tr>
+<td>모름 표시</td>
+<td>자신 없는 곳을 표시하고 셀 수 있나</td>
+<td>표시의 이름을 하나로 정한다</td>
+</tr>
+<tr>
+<td>되돌리는 길</td>
+<td>옛것으로 돌아가는 데 얼마나 걸리나</td>
+<td>돌아가는 연습을 한 번 한다</td>
+</tr>
+<tr>
+<td>그 뒤의 담당자</td>
+<td>옮긴 코드를 1년 뒤에 고칠 사람이 있나</td>
+<td>없으면 시작하지 않는다</td>
+</tr>
+</tbody>
+</table></div>
+<p>가상의 정비 예약 서비스로 채워 보자. 팀은 이 서비스를 회사의 본 대여
+시스템과 같은 언어로 다시 쓰고 싶어 한다. 첫 칸에서 막힌다. 테스트는
+있지만 하나같이 함수의 속을 확인하는 것이라, 언어를 바꾸면 함께 버려야
+한다. 둘째 칸도 비었다. 문자가 두 번 간 버그는 고쳤지만 고쳤다는 증거는
+고친 사람의 기억에만 있다. 이 빈칸이 나중에 어떤 말썽을 부리는지는 <a class="xref" href="#ch06">6장</a>에
+나온다.</p>
+<p>팀은 다시 쓰기를 미루고 바깥 테스트를 다섯 개 쓰기로 한다. 고장을
+접수하면 정비사가 배정되는가. 같은 정비사에게 같은 시각을 두 번 주지
+않는가. 취소하면 그 시각이 다시 비는가. 브레이크 고장이면 대여가 바로
+막히는가. 정비가 끝나면 대여가 다시 열리는가. 이틀이면 쓸 수 있는
+양이다. 둘째 칸, 곧 고친 버그의 증거를 남기는 일은 다음으로 미뤘다.
+나중에 정말 언어를 바꾸게 되면 이 다섯 개가 증인이 된다. 바꾸지 않더라도
+손해 볼 것이 없다.</p>
+<p>Bun의 11일은 그 앞의 여러 해를 빼고는 설명되지 않는다. 부러워할 것은
+속도가 아니라 그해들이 테스트로 남아 있었다는 사실이다. 다행히 그것은
+오늘부터 쌓을 수 있다.</p>
+<hr />
+</section>
+</section>
+<p><span id="ch005.xhtml"></span></p>
+<section id="ch04"
+class="level1"><span id="ch005.xhtml_장.-테스트가-모두-통과해도-모르는-것이-남는다" class="alias"></span>
+<h1>4장. 테스트가 모두 통과해도 모르는 것이 남는다<a class="anchor" href="#ch04" aria-label="이 제목 주소">#</a></h1>
+<p>99.8%라는 숫자를 들으면 무엇이 궁금한가? 나머지 0.2%라고 답하는
+사람이 많을 것이다. 실패한 테스트는 이름이 있고, 어디서 넘어졌는지 적혀
+있고, 며칠 뒤면 고쳐진다. 정작 무서운 것은 100% 안에 숨어 있다. 통과한
+테스트가 묻지 않은 질문이다.</p>
+<p>Bun이 새 코드를 합친 바로 그날, 5월 14일에 저장소에 글 하나가
+올라왔다. 바깥의 개발자가 검사 도구로 이상한 함수를 하나 찾았다는
+신고였다. 이 장은 거기서 시작해, 모든 테스트가 통과한 뒤에도 드러난
+것들을 따라간다. 흠을 들추려는 것이 아니다. 이만큼 투명하게 남은 기록이
+드물기 때문이다. 우리 코드에서는 같은 일이 벌어져도 기록조차 남지 않을
+가능성이 크다.</p>
+<section id="ch005.xhtml_안전하다고-적힌-함수" class="level2">
+<h2>안전하다고 적힌 함수<a class="anchor" href="#ch005.xhtml_안전하다고-적힌-함수" aria-label="이 제목 주소">#</a></h2>
+<p>러스트라는 언어는 메모리를 잘못 건드리는 실수를 컴파일할 때 막아 주는
+것으로 유명하다. 이미 치운 자리를 다시 읽는 실수가 대표적이다. 다만
+언어가 확인하지 못하는 일을 해야 할 때는 ‘안전하지 않음’ 표시를 달고
+사람이 책임을 진다. 표시가 없으면 부르는 쪽은 안심하고 쓴다.</p>
+<p>신고된 함수는 표시가 없었다. 그런데 속을 보면, 받은 값의 주소만
+챙기고 그 값이 언제까지 살아 있는지는 지워 버렸다. 원래 값이 치워진 뒤에
+쓰면 엉뚱한 메모리를 읽게 된다. 문을 열면 낭떠러지인데 문에 아무 팻말도
+없다. 신고자는 미리(Miri)라는 검사 도구를 돌려 문제를 보여 주었고,
+저장소의 자동 응답도 재현됐다고 확인했다. 같은 날 다른 개발자는 해당
+줄을 읽고, 어느 자리에서 수명 정보가 지워지는지 댓글로 풀이했다.</p>
+<p>같은 날 고치자는 제안이 올라왔다. 제안자는 이 함수를 부르는 수십 곳을
+하나씩 살폈고 실제로 문제가 터질 곳은 없었다고 주장했다. 부르는 쪽이
+이미 조건을 지키고 있다는 것이다. 자동 검토는 그 설명 가운데 일부가
+틀렸다고 지적하기도 했다. 제안의 내용은 부르는 쪽이 지켜야 할 조건을
+눈에 보이게 적자는 것이었다. 함수에 안전하지 않음 표시를 붙여, 새로
+부르는 사람이 조심하겠다는 표시를 달지 않으면 컴파일부터 되지 않게
+하자고 했다. 이 제안은 합쳐지지 않았고, 신고는 사흘 뒤 다른 방식으로
+닫혔다. 문제의 함수는 나중에 통째로 지워졌다.</p>
+<p>테스트는 왜 이것을 몰랐을까? 테스트가 물은 것은 결과였다. 제안자의
+말대로라면 지금 부르는 자리에서는 결과가 맞으니 통과가 당연하다. 앞으로
+누군가 새 자리에서 부르면 어떻게 되는지는 아무도 묻지 않았다. 테스트는
+오늘의 사용을 확인하고, 문제는 내일의 사용에 있었다.</p>
+<section id="ch005.xhtml_한-번도-돌아간-적-없던-검사" class="level3">
+<h3>한 번도 돌아간 적 없던 검사<a class="anchor" href="#ch005.xhtml_한-번도-돌아간-적-없던-검사" aria-label="이 제목 주소">#</a></h3>
+<p>신고를 닫은 변경 요청에서 더 뜻밖의 일이 드러났다. 이틀 뒤 제작자가
+연 이 요청은 한 함수를 고치는 데 그치지 않고, 신고자가 쓴 검사 도구를
+코드 덩어리 14개에 돌릴 수 있게 만들었다. 붙여 보니, 이식하면서 그
+덩어리들 안에 적어 둔 작은 테스트가 한 번도 실행된 적이 없다는 사실이
+나왔다. 켜자마자 컴파일부터 되지 않는 것이 있었고, 기대값이 틀린 것도
+있었다.</p>
+<p>바깥에서 묻는 테스트 수만 개가 모두 통과하던 저장소에서 벌어진
+일이다. 파일은 있으니 있다고 믿었고, 돌지 않으니 빨간불도 켜지지 않았다.
+돌지 않는 테스트는 없는 테스트보다 나쁠 수 있다. 없는 것은 없다는
+사실이라도 보이니까.</p>
+<p>앞서 올라온 제안에서도 테스트가 말썽이었다. 되풀이를 막겠다고 붙인
+테스트가 소스 코드의 글자만 훑고 있어서, 고치기 전의 버전으로 돌려도
+똑같이 통과했다. 고치기 전에 실패하고 고친 뒤에 통과해야 그 고침을
+증명하는 테스트다. 제안자는 그 테스트를 빼고 “잘못 쓰면 컴파일되지
+않는다”는 것 자체를 확인하는 테스트로 바꿔 넣었다. 이 원칙은 <a class="xref" href="#ch06">6장</a>에서
+다시 쓴다.</p>
+</section>
+</section>
+<section id="ch005.xhtml_생김새는-같고-뜻이-다른-코드" class="level2">
+<h2>생김새는 같고 뜻이 다른 코드<a class="anchor" href="#ch005.xhtml_생김새는-같고-뜻이-다른-코드" aria-label="이 제목 주소">#</a></h2>
+<p>뒤에 나온 7월의 기록에는 합친 뒤 알려진 회귀 19건이 정리돼 있다.
+회귀는 되던 것이 안 되게 되는 일이다. 글을 올린 시점에는 모두 고쳤다고
+했다. 제작자는 대부분이 한 유형이었다고 적었다. 두 언어에서 생김새는
+같은데 뜻이 다른 코드였다.</p>
+<p>하나만 풀어 보자. 두 언어에는 모두 “이 조건이 참이어야 한다”고
+확인하는 문장이 있다. 지그에서는 그 확인이 함수라서 괄호 안의 일이
+언제나 실행된다. 러스트의 비슷한 문장은 개발할 때만 살아 있고 출시용으로
+묶을 때는 문장째 사라진다. 누군가 괄호 안에 확인뿐 아니라 실제로 필요한
+일까지 넣어 두었다면, 출시한 프로그램에서만 그 일이 빠진다. 개발용으로
+돌린 테스트에서는 멀쩡하다.</p>
+<p>한 글자씩 견주어도 놓치기 좋은 차이다. 두 코드를 나란히 놓으면 똑같이
+생겼다. 테스트를 돌려도 통과한다. 남은 방법은 출시할 것과 똑같이 묶은
+것을 테스트하는 일뿐이다. 이 유형은 언어를 옮길 때만 생기지 않는다. 개발
+컴퓨터에는 있고 서버에는 없는 설정, 시험 자료에는 없고 진짜 자료에는
+있는 빈칸이 같은 자리에서 사고를 낸다.</p>
+<p>또 하나는 숫자가 슬쩍 남은 경우였다. 이식 중에 임시로 적어 둔 64라는
+값이 끝까지 남는 바람에, 긴 파일 이름을 담는 자리의 한도가 840만에서
+27만으로 줄었다. 실제 프로젝트들이 그 한도에 부딪혔다. 코드 옆 설명에는
+다음 단계에서 진짜 값을 넣을 때까지 쓰는 임시값이라고 적혀 있었다. 적혀
+있었지만 다음 단계에서 다시 찾은 사람이 없었던 것으로 보인다. 표시는
+달아 두는 것으로 끝나지 않고, 남은 수를 세어 0으로 만들어야 일을
+마친다.</p>
+<section id="ch005.xhtml_반론은-어디를-겨누었나" class="level3">
+<h3>반론은 어디를 겨누었나<a class="anchor" href="#ch005.xhtml_반론은-어디를-겨누었나" aria-label="이 제목 주소">#</a></h3>
+<p>지그를 만든 앤드루 켈리(Andrew Kelley)는 7월에 반론을 올렸다. 핵심은
+날카롭다. 테스트가 이 재작성을 보증할 만큼 충분했다면, 왜 그 테스트는
+원래 코드에 있던 버그들을 잡지 못했느냐는 것이다. 그는 버그가 줄어든
+공을 언어에 돌리기보다 따로 들인 엔지니어링에 돌려야 하고, 파일이 작아진
+것도 재작성 없이 할 수 있던 일이라고 보았다. 경쟁 언어를 만든 사람의
+말이므로 그의 자리도 감안해야 한다.</p>
+<p>그래도 첫 물음은 새겨 둘 만하다. 테스트는 자기가 물은 범위에서 옛
+코드와 새 코드가 같다는 것을 보여 주었다. 옛 코드가 옳았다는 것은 보여
+주지 않았다. 실제로 7월 기록에는 옛 버전에서 재현되는 버그 128건을 새
+버전에서 고쳤다는 항목이 있다. 테스트가 다 통과하던 옛 코드에 버그
+128건이 살고 있었다는 뜻이기도 하다. 같음과 옳음은 다른 물음이고,
+재작성의 테스트는 앞의 것만 묻는다.</p>
+</section>
+</section>
+<section id="ch005.xhtml_창을-하나-더-내면-다른-것이-보인다"
+class="level2">
+<h2>창을 하나 더 내면 다른 것이 보인다<a class="anchor" href="#ch005.xhtml_창을-하나-더-내면-다른-것이-보인다" aria-label="이 제목 주소">#</a></h2>
+<p>그러면 무엇을 해야 할까? 테스트를 더 쓰는 것도 답이지만, 같은 창으로
+더 오래 내다보는 데는 한계가 있다. 이 책은 창의 수를 늘리자고 제안한다.
+<a class="xref" href="#fig-4-1">그림 4-1</a>은 Bun의 이야기에 나온 네 개의 창을 정리한 것이다. 같은 코드를
+보는데 창마다 보이는 것이 다르다.</p>
+<figure id="fig-4-1">
+<img src="media/media/file6.svg"
+alt="그림 4-1. 네 개의 창: 창마다 보이는 것이 다르다" loading="lazy" decoding="async" width="1000" height="440" />
+<figcaption aria-hidden="true"><b>그림 4-1.</b> 네 개의 창: 창마다 보이는 것이
+다르다</figcaption>
+</figure>
+<p>결과를 확인하는 테스트는 오늘의 쓰임을 본다. 미리 같은 검사 도구는
+지금은 터지지 않은 위험을 본다. 앞의 신고가 여기서 나왔다. 사람의 읽기는
+이름과 속이 어긋난 곳을 보고 까닭까지 풀이한다. 같은 신고에 붙은 댓글이
+그랬다. 실제로 쓰는 사람은 아무도 상상하지 못한 입력을 가져온다.
+제작자는 합친 것과 출시한 것은 다르다고 선을 그었고, 새 버전을 정식으로
+낸 것은 석 달 남짓 뒤인 8월이었다. 다만 일부 제품은 먼저 옮겨 탔다.
+Bun을 품은 Claude Code는 6월 17일 판부터 새 구현으로 돌았다. 제작자는
+출시 전까지 보안 검토를 여러 번 돌리고, 엉뚱한 입력을 쉬지 않고 만들어
+넣는 검사도 붙였다고 적었다.</p>
+<p>작은 팀이 네 창을 다 갖추기는 어렵다. 그래서 <a class="xref" href="#tbl-4-1">표 4-1</a>은 자주 놓치는
+것마다 가장 값싼 창 하나씩만 짝지었다.</p>
+<figure>
+<img src="media/media/file7.jpg"
+alt="창문 네 개가 나란히 난 방에서 한 창문 너머를 내다보는 사람" loading="lazy" decoding="async" width="1400" height="933" />
+<figcaption>삽화. 한 창문으로 보이지 않던 것이 옆 창문에서는 보인다.
+상상으로 그린 장면으로, 특정 인물이나 조직이 아니다.</figcaption>
+</figure>
+<p class="tcap" id="tbl-4-1"><b><a class="xref" href="#tbl-4-1">표 4-1</a>.</b> 통과한 테스트가 말해 주지 않는 것</p>
+<div class="tbl"><table style="width:99%;">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>테스트가 놓치는 것</th>
+<th>다른 창 하나</th>
+<th>정비 예약 서비스라면(가상)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>개발용과 출시용의 차이</td>
+<td>출시할 것과 똑같이 묶은 것을 한 번 돌린다</td>
+<td>서버와 같은 설정으로 예약부터 취소까지 해 본다</td>
+</tr>
+<tr>
+<td>돌지 않는 테스트</td>
+<td>테스트 개수를 날마다 적고 줄면 묻는다</td>
+<td>어제 48개, 오늘 41개면 7개의 행방을 찾는다</td>
+</tr>
+<tr>
+<td>앞으로의 잘못된 사용</td>
+<td>잘못 부르면 막히게 만든다</td>
+<td>정비사 없이 시각만 넘기면 오류가 나게 한다</td>
+</tr>
+<tr>
+<td>남아 있는 임시값</td>
+<td>임시 표시를 하나로 정해 검색한다</td>
+<td>’임시’라는 표시가 0건인지 확인한다</td>
+</tr>
+<tr>
+<td>아주 크거나 빈 입력</td>
+<td>가장 큰 것과 빈 것을 하나씩 넣는다</td>
+<td>대여소 40곳이 한꺼번에 접수하는 경우</td>
+</tr>
+<tr>
+<td>원래부터 틀린 동작</td>
+<td>쓰는 사람에게 맞는지 묻는다</td>
+<td>정비사에게 예약 화면을 보이고 이상한 점을 듣는다</td>
+</tr>
+</tbody>
+</table></div>
+<p>마지막 줄은 기계가 대신하기 어렵다. 가상의 팀이 정비사에게 화면을
+보여 주자 이런 말이 나왔다고 치자. “자전거를 싣고 가는 시간이 없네요.”
+예약과 예약 사이에 이동 시간이 빠져 있었던 것이다. 테스트는 모두
+통과였다. 두 예약이 겹치지 않는지만 물었고, 겹치지 않았으니까. 틀린 것은
+코드가 아니라 질문이었다.</p>
+<section id="ch005.xhtml_통과에-꼬리표를-붙인다" class="level3">
+<h3>통과에 꼬리표를 붙인다<a class="anchor" href="#ch005.xhtml_통과에-꼬리표를-붙인다" aria-label="이 제목 주소">#</a></h3>
+<p>이 장의 이야기를 테스트를 믿지 말라는 말로 읽으면 곤란하다. <a class="xref" href="#ch03">3장</a>의
+테스트가 없었다면 이식은 시작도 못 했다. 다만 통과라는 낱말이 혼자
+다니게 두지 말자는 것이다. 이 책은 큰 변경을 보고할 때 통과 옆에 두
+가지를 함께 적기를 제안한다. 무엇을 물어서 통과했는지, 그리고 무엇은
+묻지 않았는지.</p>
+<p>“테스트 48개 통과. 출시용 묶음으로도 확인함. 대여소 40곳 동시 접수는
+확인하지 않음.” 이 정도면 된다. 확인하지 않은 것을 적는 일은 처음엔
+부끄럽게 느껴진다. 몇 번 해 보면 달라진다. 그 줄을 읽은 누군가가 “그건
+제가 압니다” 하고 나서기 때문이다. 다음 변경 보고부터 이 두 번째 줄을
+비워 두지 않으면 된다.</p>
+<hr />
+</section>
+</section>
+</section>
+<p><span id="ch006.xhtml"></span></p>
+<section id="ch05"
+class="level1"><span id="ch006.xhtml_장.-한꺼번에-바꿀-수-있는-때는-드물다" class="alias"></span>
+<h1>5장. 한꺼번에 바꿀 수 있는 때는 드물다<a class="anchor" href="#ch05" aria-label="이 제목 주소">#</a></h1>
+<p>2000년 4월, 조엘 스폴스키(Joel Spolsky)는 프로그램을 처음부터 다시
+쓰는 일을 결코 해서는 안 되는 일로 꼽는 글을 썼다. 넷스케이프가
+브라우저를 새로 쓰느라 몇 해 동안 제대로 된 새 버전을 내지 못한 일을
+예로 들었다. 옛 코드를 열어 본 개발자는 지저분하다며 다시 쓰고 싶어
+한다. 그가 보기에 이유는 단순하다. 코드는 쓰기보다 읽기가 어렵기
+때문이다. 지저분해 보이는 군더더기 한 줄 한 줄은 누군가 겪은 버그를 고친
+자국이고, 새로 쓰면 그 자국을 버리고 같은 버그를 다시 만난다.</p>
+<p>26년 동안 이 글은 재작성을 말리는 쪽의 든든한 근거였다. 2026년의
+Bun은 정면으로 부딪히는 사례처럼 보인다. 그런데 Bun의 제작자도 7월
+글에서 역사적으로 재작성은 끔찍한 생각이었다고 적었다. 둘은 생각보다
+가까이 서 있다. 다른 점은 자국이 어디에 남아 있었느냐다. 넷스케이프의
+자국은 코드 속에 있었고, Bun의 자국은 테스트에도 있었다.</p>
+<p>이 장에서는 최근의 세 사례를 나란히 놓고, 한꺼번에 바꿀지, 조각씩
+바꿀지, 그대로 둘지 정하는 기준을 만든다.</p>
+<section id="ch006.xhtml_배를-타고-가면서-널빤지를-간다" class="level2">
+<h2>배를 타고 가면서 널빤지를 간다<a class="anchor" href="#ch006.xhtml_배를-타고-가면서-널빤지를-간다" aria-label="이 제목 주소">#</a></h2>
+<p>명령줄 도구 피시(Fish)는 2023년 1월부터 C++ 코드를 러스트로 옮겼다.
+개발팀은 자기들의 방식을 ’테세우스의 피시’라고 불렀다. 널빤지를 하나씩
+갈아 끼우다 마침내 새 배가 되는 테세우스의 배에서 따온 말이다. 어느
+시점에 멈춰도 돌아가는 셸이 있었고, 원래 쓰던 끝단 테스트를 내내 쓸 수
+있었다. 셸은 명령을 받아 실행해 주는 프로그램이고, 끝단 테스트는
+이용자처럼 바깥에서 써 보고 결과를 확인하는 테스트다.</p>
+<p>값은 어디서 나갔을까. 옮긴 부분과 안 옮긴 부분을 잇는 임시 코드가
+골칫거리였다. 결국 버릴 코드를 만들고 돌봐야 했고, 그동안 프로그램이
+느려지기도 했다. 기간도 길어졌다. 반년으로 어림했던 일이 14개월로
+늘었고, 확인하고 다듬어 시험판을 낸 것은 2024년 12월이었다. 팀은 다 옮긴
+뒤에 확인하는 이 구간을 두 번째 90%라고 불렀다. 어떤 환경의 지원은
+잃었다. 코드도 5만 7천 줄에서 7만 5천 줄로 늘었는데, 늘어난 줄의 상당
+부분은 줄을 여러 번 나누는 자동 정리 도구와 그사이 더한 기능 때문이라고
+했다.</p>
+<p>얻은 것도 분명하다. 옮기는 도중에 옛 언어로 된 새 버전을 한 번 더
+냈다. 이용자는 이식이 끝나기를 기다리지 않아도 됐다. 주로 매달린 사람은
+7명쯤이었다. AI 도구가 지금 같지 않던 시절, 자원봉사로 굴러가는 팀이
+해낸 일이다.</p>
+<section id="ch006.xhtml_두-벌을-나란히-돌린다" class="level3">
+<h3>두 벌을 나란히 돌린다<a class="anchor" href="#ch006.xhtml_두-벌을-나란히-돌린다" aria-label="이 제목 주소">#</a></h3>
+<p>새 브라우저를 만드는 레이디버드(Ladybird)는 2026년 2월에 중간쯤 되는
+길을 보여 주었다. 자바스크립트를 해석해 실행하는 부품, 곧 자바스크립트
+엔진의 일부를 AI의 도움으로 두 주 만에 옮겼다. 옮기고 나온 러스트 코드가
+2만 5천 줄쯤이다. 손으로 했다면 여러 달 걸렸을 것이라고 했다. 무엇을
+어떤 순서로 옮기고 어떤 모양이 되어야 하는지는 사람이 정했고, 작은
+지시를 수백 번 내렸다.</p>
+<p>이 팀의 기준은 유난히 엄했다. 옛 코드와 새 코드가 만들어 내는
+결과물이 바이트 하나까지 같아야 했다. 뜻이 같은 정도로는 부족했다. 두
+벌을 함께 돌려 어긋나는 순간을 잡았고, 공개 테스트 5만 2천여 개와 자체
+테스트 1만 2천여 개에서 새로 깨진 것이 0건이라고 밝혔다. 이렇게 옮긴
+코드가 번역투라는 점도 인정했다. 러스트다운 코드로 다듬는 일은 옛것을
+떼어 낸 뒤로 미뤘다. 이식은 옆길이고, 본 개발은 원래 언어로 계속한다고도
+덧붙였다.</p>
+<p>옮기는 대상을 고른 솜씨가 눈에 띈다. 글로 된 코드를 받아 중간 결과로
+바꾸는 부분은 입력과 출력이 또렷하다. 그러니 바이트 단위로 견줄 수 있다.
+화면이나 바깥 서비스와 얽힌 부분이었다면 같은 기준을 쓰기 어려웠을
+것이다. 한꺼번에 바꾸되, 견줄 수 있는 만큼만 잘라 한꺼번에 바꾼 것으로
+볼 수 있다.</p>
+</section>
+</section>
+<section id="ch006.xhtml_세-프로젝트가-갈라진-자리" class="level2">
+<h2>세 프로젝트가 갈라진 자리<a class="anchor" href="#ch006.xhtml_세-프로젝트가-갈라진-자리" aria-label="이 제목 주소">#</a></h2>
+<p>Bun은 왜 조각씩 가지 않았을까. 제작자는 임시 코드를 이유로 들었다.
+언젠가 지워지기를 바라며 짧지 않은 동안 안고 가야 하는 코드라는 것이다.
+예전에 다른 도구를 한 언어에서 다른 언어로 옮겨 본 경험도 한꺼번에 하는
+쪽을 가리켰다고 한다.</p>
+<p><a class="xref" href="#fig-5-1">그림 5-1</a>은 두 길의 값이 언제 나가는지 견준 것이다. 조각씩 가는 길은
+값이 오래, 조금씩 나간다. 한꺼번에 가는 길은 합치는 날에 위험이 몰리고,
+그 뒤 얼마 동안 뜻밖의 문제가 이어진다. 이 책은 세 사례에서 ’옮긴 뒤에
+떠안는 구간’을 하나로 묶어 읽었다. 피시에서는 두 번째 90%,
+레이디버드에서는 번역투를 다듬을 나중, Bun에서는 합친 뒤 정식 판이
+나오기까지의 석 달이 그 구간이다.</p>
+<figure id="fig-5-1">
+<img src="media/media/file8.svg"
+alt="그림 5-1. 조각씩 가는 길과 한꺼번에 가는 길: 어느 쪽이든 떠안는 구간은 남는다" loading="lazy" decoding="async" width="1000" height="420" />
+<figcaption aria-hidden="true"><b>그림 5-1.</b> 조각씩 가는 길과 한꺼번에 가는
+길: 어느 쪽이든 떠안는 구간은 남는다</figcaption>
+</figure>
+<p>세 사례를 나란히 놓으면 갈림은 취향에서 나오지 않았다는 것이 보인다.
+갈린 자리는 네 군데다.</p>
+<p>첫째는 견줄 기준이다. 옛것과 새것이 같은지 기계가 말해 줄 수 있나.
+둘째는 멈춤이다. 옮기는 동안 기능 개발을 세울 수 있나. 피시는 몇 달씩
+돌아가지 않는 프로그램을 안고 있을 수 없다고 보고, 언제든 돌아가는
+상태를 지키며 나아갔다. Bun이 옮기는 11일 동안 기능 개발을 세웠다는
+기록은 찾지 못했다. 다만 11일이라면 세우더라도 견딜 만하다는 것이 이
+책의 추론이다. AI가 바꾼 것은 이 칸이다. 기간이 짧아지면 멈추는 값도
+작아져, 예전에는 고를 수 없던 길이 열린다. 셋째는 이음매다. 조각으로
+나눌 자리가 이미 있나. 넷째는 뒷일을 맡을 사람이다. 피시는 7명, Bun은
+전담 팀과 이용자 무리가 뒤를 받쳤다.</p>
+<section id="ch006.xhtml_바꾸지-않는-것도-선택지다" class="level3">
+<h3>바꾸지 않는 것도 선택지다<a class="anchor" href="#ch006.xhtml_바꾸지-않는-것도-선택지다" aria-label="이 제목 주소">#</a></h3>
+<p>여기까지 읽고 나면 어떻게 바꿀지만 고민하게 된다. 바꾸지 않는 길을
+먼저 놓아야 한다. Bun의 원래 계획도 재작성이 아니었다. 메모리를 다루는
+규칙을 정해 놓고 지금 언어 안에서 코드를 고쳐 가는 쪽이었다. 재작성을
+가볍게 해 볼 수 있게 되자 계획이 바뀐 것이다.</p>
+<p>우리가 다시 쓰고 싶은 이유를 적어 보면 그 가운데 많은 것이 다시 쓰지
+않아도 풀린다. 느리다면 어느 화면이 느린지 찾아 거기만 고친다. 읽기
+어렵다면 가장 자주 여는 파일 열 개의 이름부터 바꾼다. 아는 사람이 없다면
+다시 쓴 뒤에도 아는 사람은 없다. 다시 쓴 코드의 저자가 AI라면 더 그렇다.
+지우면 되는 기능을 새 언어로 정성껏 옮기는 일만큼 허무한 것도 없다.</p>
+<p><a class="xref" href="#tbl-5-1">표 5-1</a>은 이 책이 제안하는 결정표다. 위에서 아래로 읽고, 처음으로
+“그렇다”가 나오는 줄에서 멈춘다. 순서가 곧 권하는 순서다.</p>
+<p class="tcap" id="tbl-5-1"><b><a class="xref" href="#tbl-5-1">표 5-1</a>.</b> 바꾸는 방식을 정하는 표</p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>순서</th>
+<th>물음</th>
+<th>그렇다면</th>
+<th>근거가 된 사례</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>지난 석 달 동안 쓴 사람이 거의 없나</td>
+<td>옮기지 말고 지운다</td>
+<td>이 책의 제안</td>
+</tr>
+<tr>
+<td>2</td>
+<td>불편한 곳이 몇 군데로 모이나</td>
+<td>그곳만 고치고 나머지는 둔다</td>
+<td>이 책의 제안</td>
+</tr>
+<tr>
+<td>3</td>
+<td>결과를 기계로 견줄 수 있는 덩어리가 있나</td>
+<td>그 덩어리만 떼어 두 벌을 돌리며 바꾼다</td>
+<td>레이디버드</td>
+</tr>
+<tr>
+<td>4</td>
+<td>나눌 이음매가 있고 길게 갈 사람이 있나</td>
+<td>조각씩 바꾼다. 임시 코드를 지울 날을 적는다</td>
+<td>피시</td>
+</tr>
+<tr>
+<td>5</td>
+<td>바깥 테스트가 넉넉하고, 멈출 수 있고, 뒤를 맡을 팀이 있나</td>
+<td>한꺼번에 바꾼다. 출시는 따로 미룬다</td>
+<td>Bun(멈춤 조건은 이 책의 제안)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>여기까지 “그렇다”가 없나</td>
+<td>바꾸지 않는다. <a class="xref" href="#tbl-3-1">표 3-1</a>의 빈칸부터 채운다</td>
+<td>스폴스키의 충고</td>
+</tr>
+</tbody>
+</table></div>
+<p>4번의 “임시 코드를 지울 날”은 꼭 적어 두면 좋겠다. 피시처럼 끝을 본
+팀은 임시 코드를 다 걷어 냈다. 끝을 보지 못한 이식은 두 언어와 그 사이의
+다리까지 셋을 떠안는다. 시작하지 않은 것보다 비싸다.</p>
+</section>
+</section>
+<section id="ch006.xhtml_재작성이-싸질수록-묻는-순서가-중요해진다"
+class="level2">
+<h2>재작성이 싸질수록 묻는 순서가 중요해진다<a class="anchor" href="#ch006.xhtml_재작성이-싸질수록-묻는-순서가-중요해진다" aria-label="이 제목 주소">#</a></h2>
+<p>26년 전의 충고에서 낡은 부분은 무엇이고 남은 부분은 무엇일까? 새로
+쓰는 데 여러 해가 걸린다는 전제는 흔들렸다. 테스트와 규칙이 갖춰진
+곳에서는 며칠, 몇 주로 줄어든 사례가 나왔다. 읽기가 쓰기보다 어렵다는
+관찰은 그대로다. 오히려 쓰기가 싸진 만큼 둘의 차이는 벌어졌다. 그러니
+“다시 쓰자”는 말은 앞으로 더 자주, 더 가볍게 나올 것이다.</p>
+<figure>
+<img src="media/media/file9.jpg"
+alt="낡은 나무다리 옆에 반쯤 놓인 새 다리를 바라보는 사람" loading="lazy" decoding="async" width="1400" height="933" />
+<figcaption>삽화. 다리를 새로 놓는 동안에도 사람은 건너야 한다. 상상으로
+그린 장면으로, 특정 인물이나 조직이 아니다.</figcaption>
+</figure>
+<p>1장에서 본 쇼어의 글에는 팀이 유지보수의 무게를 가리는 세 가지 방법이
+나온다. 그중 하나가 다 버리고 새로 쓰기였다. 모형의 눈으로 보면 재작성은
+꼬리를 자르는 일이 아니다. 새로 쓴 줄마다 첫해의 열흘이 다시 시작된다.
+재작성이 이득이 되려면 새 코드의 꼬리가 옛 코드보다 확실히 가늘어야
+하고, 얼마나 가늘어졌는지는 몇 년 뒤에야 알 수 있다. AI로 옮긴 코드의 몇
+년 뒤 모습을 본 사람은 아직 없다.</p>
+<p>가상의 정비 예약 서비스를 표에 넣어 보자. 1번, 정비사 여섯 명이
+날마다 쓴다. 지울 것은 아니다. 2번, 불편한 곳은 어디인가. 1장의 이름표를
+한 달 붙인 결과, 돌봄의 절반 넘게가 문자 발송 한 군데서 나왔다고 치자.
+답은 2번에서 나온다. 언어를 바꾸자던 회의는 문자 발송만 떼어 고치자는
+이야기로 끝난다. 5번까지 내려갈 일이 없었다.</p>
+<p>싱거운 결말이다. 그런데 결정표가 하는 일이 원래 그렇다. 크고 멋진
+계획을 작고 지루한 일로 바꾸어 놓는다. 다시 쓰자는 말이 나온 회의에 이
+표를 들고 가서 몇 번 줄에서 멈추는지부터 확인하면 된다.</p>
+<hr />
+</section>
+</section>
+<p><span id="ch007.xhtml"></span></p>
+<section id="ch06"
+class="level1"><span id="ch007.xhtml_장.-좋아진-것은-잠가야-되돌아가지-않는다" class="alias"></span>
+<h1>6장. 좋아진 것은 잠가야 되돌아가지 않는다<a class="anchor" href="#ch06" aria-label="이 제목 주소">#</a></h1>
+<p>4월에 고친 버그가 6월에 돌아왔다. 문자가 두 번 가는 문제였다. 정비
+예약 서비스를 돌보는 가상의 팀은 처음 겪었을 때 반나절을 들여 원인을
+찾았다. 발송 업체가 늦게 답하면 프로그램이 실패로 알고 한 번 더 보냈던
+것이다. 이미 보낸 예약인지 확인하는 한 줄을 넣어 해결했다.</p>
+<p>6월에 문자 문구를 정리하면서 AI 코딩 도구에게 발송 코드를 깔끔하게
+고쳐 달라고 했다. 도구는 그 한 줄을 지웠다. 왜 있는지 설명이 없었고,
+지워도 테스트는 통과했으며, 없는 편이 깔끔했다. 도구의 판단은 틀리지
+않았다. 그 줄이 필요하다는 사실을 아는 것은 4월에 고친 사람
+하나였다.</p>
+<p>한 번 배운 것을 두 번 배우는 값도 떠안는 값에 들어간다. 이 장은 배운
+것을 잠그는 방법을 다룬다.</p>
+<section id="ch007.xhtml_톱니는-한-방향으로만-돈다" class="level2">
+<h2>톱니는 한 방향으로만 돈다<a class="anchor" href="#ch007.xhtml_톱니는-한-방향으로만-돈다" aria-label="이 제목 주소">#</a></h2>
+<p>5월 12일, 미국 창업 투자 회사 와이 콤비네이터의 대표 개리 탠(Garry
+Tan)이 이 문제를 한 낱말로 정리한 글을 올렸다. 래칫이다. 나사를 조이는
+공구 안에 든, 한 방향으로만 도는 톱니 장치를 말한다. 그는 자신의 공개
+프로젝트 두 개를 AI로 개발하며 세션마다 세 가지를 남긴다고 했다. 맞다는
+것이 무엇인지 적은 테스트, 왜 그렇게 정했는지 적은 문서, 결과의 점수를
+매긴 평가 기록이다. 다음 세션은 셋을 읽고 시작하니 품질의 바닥이 한 칸씩
+올라간다는 것이다.</p>
+<p>그의 예가 구체적이다. 글 수만 쪽을 읽고 누가 무엇을 믿는지 뽑아내는
+기능을 만들었는데, 첫 판은 그 믿음의 주인을 35%나 틀렸다. 글쓴이의
+생각인지, 글쓴이가 인용한 남의 생각인지 헷갈린 것이다. 원인을 여섯
+가지로 나눠 고친 뒤 테스트 17개로 묶었다. 이제 아무도 그 구별이 왜
+중요한지 기억하지 않아도 된다. 다음 판이 다시 틀리면 테스트가
+막는다.</p>
+<p>그는 테스트를 직원이 떠나도 남는 조직의 기억이라고 불렀다. 앞의 가상
+팀에게 빠져 있던 것이 이 기억이다. 한 줄을 고쳤지만 기억으로 만들지
+않았다.</p>
+<figure id="fig-6-1">
+<img src="media/media/file10.svg"
+alt="그림 6-1. 한 칸씩 올라가는 품질의 바닥: 고치고, 되돌려 보고, 잠근다" loading="lazy" decoding="async" width="1000" height="450" />
+<figcaption aria-hidden="true"><b>그림 6-1.</b> 한 칸씩 올라가는 품질의 바닥:
+고치고, 되돌려 보고, 잠근다</figcaption>
+</figure>
+<p><a class="xref" href="#fig-6-1">그림 6-1</a>의 톱니는 저절로 돌지 않는다. 고치는 일과 잠그는 일은 서로
+다른 동작이고, 잠그지 않은 고침은 다음 변경에서 미끄러질 수 있다.</p>
+<section id="ch007.xhtml_라는-숫자를-따라가기-전에" class="level3">
+<h3>90%라는 숫자를 따라가기 전에<a class="anchor" href="#ch007.xhtml_라는-숫자를-따라가기-전에" aria-label="이 제목 주소">#</a></h3>
+<p>글의 제목은 더 세다. 테스트가 코드의 90%를 지나가야 한다고 주장한다.
+예전에는 그만큼 쓰려면 사람이 지쳤지만 이제는 AI가 써 주니 공짜나
+다름없다는 것이다. 이 대목은 걸러 들을 필요가 있다.</p>
+<p>그는 90%의 근거로 소프트웨어 프로젝트 1만여 개를 조사한 자료와 항공
+분야의 안전 표준을 든다. 90% 가까이 가면 드는 노력이 가파르게 늘더라는
+윈도 비스타 연구도 함께 소개한다. 이 책은 그 자료들을 직접 확인하지
+않았다. 글에서 그도 보장되는 것은 테스트한 표면뿐이라고 적었고, 90%는
+얼마나 많은 동작이 약속 아래 놓였는지를 대신 보여 주는 지표라고 했다.
+대신 보여 주는 지표는 그 자체가 목표가 되는 순간 말을 잃는다. 코드를
+지나가기만 하고 아무것도 확인하지 않는 테스트로도 90%는 채울 수
+있다.</p>
+<p>게다가 공짜라는 말은 1장의 셈과 부딪힌다. 테스트도 코드다. 쓰는 값은
+내려갔어도 떠안는 값은 남는다. 업무 규칙이 바뀌면 테스트도 고쳐야 하고,
+별일 아닌 변경에도 무더기로 깨지는 테스트는 사람을 지치게 한다. 이 책은
+비율보다 사연을 먼저 보자고 제안한다. 잠근 테스트마다 “이것이 없으면
+무엇이 되돌아오나”에 한 문장으로 답할 수 있으면 된다.</p>
+</section>
+</section>
+<section id="ch007.xhtml_ai가-쓴-테스트는-무엇을-잠그나" class="level2">
+<h2>AI가 쓴 테스트는 무엇을 잠그나<a class="anchor" href="#ch007.xhtml_ai가-쓴-테스트는-무엇을-잠그나" aria-label="이 제목 주소">#</a></h2>
+<p>실제로 AI가 쓰는 테스트는 이미 흔하다. 공개 저장소의 테스트 관련 커밋
+2,232개를 살핀 연구가 2026년 3월에 나왔는데, 테스트를 더한 커밋의
+16.4%가 AI의 것이었다. AI가 쓴 테스트는 사람 것보다 길었고 확인 문장이
+촘촘했으며, 갈림길이 적은 곧은 모양이었다. 코드를 얼마나 지나가는지는
+사람이 쓴 것과 비슷했다.</p>
+<p>기술로는 모자랄 것이 없어 보인다. 문제는 무엇을 확인하느냐에 있다.
+지금 있는 코드를 보여 주며 테스트를 써 달라고 하면, 도구는 지금의 동작을
+정답으로 받아 적기 쉽다. 틀린 동작이 있다면 틀린 채로 잠긴다. 자전거를
+싣고 가는 시간을 빼먹은 예약표를 떠올려 보자. 그 코드로 쓴 테스트는 이동
+시간 없는 예약이 옳다고 단단히 확인해 줄 것이다. 톱니는 방향을 가리지
+않는다. 잘못된 곳에서도 충실히 잠근다.</p>
+<p>그래서 순서를 바꾼다. 코드를 보여 주기 전에 규칙을 문장으로 적는다.
+“한 정비사에게 같은 시각에 예약을 두 건 넣지 않는다.” “취소한 예약의
+시각은 다시 비운다.” “브레이크 고장은 접수 즉시 대여를 막는다.” 정비팀이
+읽고 맞다고 한 문장에서 테스트가 나와야 한다. 도구는 문장을 코드로
+옮기는 일을 맡고, 문장이 맞는지는 일을 아는 사람이 정한다.</p>
+<section id="ch007.xhtml_일부러-되돌려-본다" class="level3">
+<h3>일부러 되돌려 본다<a class="anchor" href="#ch007.xhtml_일부러-되돌려-본다" aria-label="이 제목 주소">#</a></h3>
+<p>잠갔다고 믿은 자물쇠가 헛도는 경우는 <a class="xref" href="#ch04">4장</a>에서 보았다. 고치기 전
+코드에서도 통과하던 테스트 말이다. 확인하는 방법은 단순하다. 고친 줄을
+잠깐 되돌리고 테스트를 돌린다. 빨간불이 켜지면 잠긴 것이고, 초록불
+그대로면 아무것도 잠그지 않은 것이다.</p>
+<figure>
+<img src="media/media/file11.jpg"
+alt="정원 문의 자물쇠를 손으로 당겨 확인하는 사람" loading="lazy" decoding="async" width="1400" height="933" />
+<figcaption>삽화. 잠갔는지는 한 번 당겨 봐야 안다. 상상으로 그린
+장면으로, 특정 인물이나 조직이 아니다.</figcaption>
+</figure>
+<p>가상 팀은 6월의 문자 사고 뒤에 이 순서를 따랐다. 확인하는 한 줄을
+되살리고, 발송 업체가 늦게 답하는 상황을 흉내 내어 문자가 한 번만 가는지
+묻는 테스트를 썼다. 그리고 한 줄을 다시 지워 보았다. 테스트가 실패했다.
+이제 다음 번에 누가 깔끔하게 고치려 들어도 톱니가 멈춰 세운다. 되돌려
+보는 데 걸린 시간은 1분이 되지 않는다.</p>
+<p>테스트의 이름에도 사연을 담는다. ’발송 테스트 3’이 깨지면 고치는 쪽이
+테스트를 의심한다. ’발송 업체가 늦게 답해도 문자는 한 번만 간다’가
+깨지면 자기 변경을 의심한다. 깨졌을 때 읽힐 문장을 쓴다고 생각하면
+된다.</p>
+</section>
+</section>
+<section id="ch007.xhtml_무엇부터-잠글까" class="level2">
+<h2>무엇부터 잠글까<a class="anchor" href="#ch007.xhtml_무엇부터-잠글까" aria-label="이 제목 주소">#</a></h2>
+<p>모든 것을 잠그면 아무것도 바꿀 수 없다. 버튼의 위치까지 테스트로 묶어
+둔 화면은 고칠 때마다 사람을 괴롭힌다. 잠글 순서를 정하는 기준으로 이
+책은 두 가지를 쓴다. 되돌아왔을 때 아픈가, 그리고 조용히 되돌아오는가.
+화면이 깨지면 누구나 바로 알아챈다. 문자가 두 번 가는 일은 고객이
+전화해야 안다. 아프고 조용한 것이 먼저다.</p>
+<p class="tcap" id="tbl-6-1"><b><a class="xref" href="#tbl-6-1">표 6-1</a>.</b> 무엇을 어떻게 잠글까</p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>잠글 것</th>
+<th>잠그는 방법</th>
+<th>푸는 조건</th>
+<th>정비 예약 서비스(가상)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>업무 규칙</td>
+<td>일을 아는 사람이 확인한 문장으로 쓴 테스트</td>
+<td>정비팀이 규칙을 바꿨을 때</td>
+<td>같은 시각에 두 건 금지</td>
+</tr>
+<tr>
+<td>고친 버그</td>
+<td>고치기 전에 실패하는 테스트 하나</td>
+<td>그 기능을 지울 때</td>
+<td>문자는 한 번만</td>
+</tr>
+<tr>
+<td>바깥과의 약속</td>
+<td>주고받는 자료의 견본 하나</td>
+<td>상대와 합의했을 때</td>
+<td>발송 업체에 보내는 자료 모양</td>
+</tr>
+<tr>
+<td>줄지 말아야 할 수</td>
+<td>전날 값과 견주는 자동 확인</td>
+<td>까닭을 적었을 때</td>
+<td>테스트 개수</td>
+</tr>
+<tr>
+<td>늘지 말아야 할 수</td>
+<td>지금 값을 상한으로 두고 내려가면 상한도 내린다</td>
+<td>까닭을 적었을 때</td>
+<td>자동 검사 도구의 경고 수</td>
+</tr>
+<tr>
+<td>잠그지 않을 것</td>
+<td>사람이 눈으로 본다</td>
+<td>해당 없음</td>
+<td>색, 문구, 버튼 자리</td>
+</tr>
+</tbody>
+</table></div>
+<p>다섯째 줄은 오래된 코드에 특히 쓸모가 있다. 경고가 천 개 쌓인
+저장소에서 0개를 목표로 삼으면 첫날 포기한다. 오늘 값인 천 개를 상한으로
+걸어 두면 일은 달라진다. 새 변경은 경고를 늘릴 수 없고, 지나가던 사람이
+셋을 고치면 상한은 997이 된다. 누구에게도 대청소를 시키지 않고 조금씩
+줄어든다. <a class="xref" href="#ch02">2장</a>에서 본 눌러앉은 문제를 다루는 가장 순한 방법이다.</p>
+<section id="ch007.xhtml_푸는-법도-함께-적는다" class="level3">
+<h3>푸는 법도 함께 적는다<a class="anchor" href="#ch007.xhtml_푸는-법도-함께-적는다" aria-label="이 제목 주소">#</a></h3>
+<p>셋째 칸의 ’푸는 조건’을 비워 두면 톱니가 짐이 된다. 규칙은 바뀐다.
+정비사 한 사람이 간단한 수리 두 건을 같은 시각에 묶어 맡기로 정비팀이
+정하는 날이 올 수 있다. 그때 테스트를 고치는 것은 규칙을 어기는 일이
+아니라 규칙을 고치는 일이다.</p>
+<p>둘을 가르는 것은 누가 정했느냐다. 규칙이 바뀌어 테스트를 고칠 때는
+변경 요청에 정한 사람과 까닭을 한 줄 적는다. 까닭 없이 기대값만 바뀐
+변경은 돌려보낸다. 도구가 빨간불을 끄려고 테스트를 고쳐 버리는 일도 이
+규칙 하나로 훨씬 눈에 잘 띈다. 테스트를 지우거나 기대값을 바꾼 변경만
+따로 표시해 두면 볼 곳이 확 줄어든다.</p>
+<p>잠근 테스트가 쌓이면 뜻밖의 것이 하나 더 생긴다. 새로 온 사람이
+테스트의 이름만 읽어 내려가도 이 서비스가 무엇을 약속했고 어디서
+넘어졌는지 알게 된다. 문장 하나하나에 반나절씩 들었던 날들이 들어 있다.
+다음에 새 사람이 오면 테스트 이름만 먼저 읽게 하고 무엇을 하는
+서비스인지 말해 보게 하자.</p>
+<hr />
+</section>
+</section>
+</section>
+<p><span id="ch008.xhtml"></span></p>
+<section id="ch07"
+class="level1"><span id="ch008.xhtml_장.-규칙은-안내문보다-빌드가-잘-지킨다" class="alias"></span>
+<h1>7장. 규칙은 안내문보다 빌드가 잘 지킨다<a class="anchor" href="#ch07" aria-label="이 제목 주소">#</a></h1>
+<p>검토 화면에 AI가 올린 변경 요청이 떠 있다. 돌려 보니 동작한다.
+테스트도 통과했다. 그런데 줄을 따라 내려가던 검토자의 손이 멈춘다. 업무
+규칙만 두기로 한 자리에 자료를 모아 두고 꺼내 쓰는 데이터베이스를 다루는
+부품이 슬며시 들어와 있다. 서로 말을 걸지 않기로 한 두 서비스가 직접
+이어져 있다. 팀이 오래 지켜 온 경계였고, AI가 읽는 안내문에도 분명히
+적혀 있었다.</p>
+<p>국내 한 인사관리 서비스 회사의 개발팀이 5월 20일에 공개한 글에 나오는
+장면이다. 이 회사는 AI가 잘 읽는 코드베이스, 곧 제품 하나를 이루는 코드
+전체를 어떻게 만들지를 두고 다섯 편을 이어 썼다. 첫 편의 결론은 제목에
+있었다. 프롬프트, 곧 AI에게 건네는 지시문보다 구조가 먼저라는 것이다. 이
+장은 그 연재를 따라가며, 안내문에 적은 규칙을 어디로 옮겨야 하는지 본다.
+<a class="xref" href="#ch06">6장</a>이 동작을 잠갔다면 이 장은 구조를 잠근다. 무엇이 어디에 있어야 하고
+무엇에 기대도 되는지에 대한 약속이다.</p>
+<section id="ch008.xhtml_부탁은-답을-돌려주지-않는다" class="level2">
+<h2>부탁은 답을 돌려주지 않는다<a class="anchor" href="#ch008.xhtml_부탁은-답을-돌려주지-않는다" aria-label="이 제목 주소">#</a></h2>
+<p>안내문은 에이전트가 일을 시작할 때마다 읽는 글이다. 폴더의 뜻, 이름
+짓는 법, 하지 말아야 할 일을 적어 둔다. 연재는 글로 적은 규칙이 무너지는
+순간을 세 가지로 나눴다.</p>
+<p>첫째는 해석이다. “업무 규칙 자리는 기술에 의존하지 않는다”고 적었을
+때, 자료에 번호를 매기는 작은 표시 하나도 기술일까. 사람끼리도 답이
+갈린다. 둘째는 자리다. 에이전트가 한 번에 담아 둘 수 있는 글의 양에는
+한계가 있고, 수백 줄의 안내와 수천 줄의 코드를 함께 다루다 보면 세부
+규칙을 놓친다. 셋째가 가장 아프다. 안내문은 어긴 것을 알려 주지 않는다.
+에이전트는 규칙을 어겼는지도 모르고 다음 일로 넘어간다. 검토하는 사람이
+발견할 때까지 위반은 소리 없이 쌓인다.</p>
+<p>빌드는 다르다. 빌드는 흩어진 코드를 모아 실행할 수 있는 하나로 묶는
+과정이다. 이 회사는 업무 규칙을 담은 모듈이 기댈 수 있는 것을 빌드
+설정에 적어 두었다. 모듈은 함께 묶여 다니는 코드 덩어리다. 적히지 않은
+것을 가져다 쓰면 묶는 단계에서 멈춘다. 어디가, 몇 번째 줄이, 왜 안
+되는지도 나온다.</p>
+<p><a class="xref" href="#fig-7-1">그림 7-1</a>은 둘의 차이를 고리로 그린 것이다. 안내문 쪽 화살표는
+나갔다가 돌아오지 않는다. 빌드 쪽 화살표는 실패라는 답을 달고 돌아온다.
+에이전트가 똑똑해지기를 기다리지 않아도, 답이 돌아오면 스스로 고칠
+기회가 생긴다.</p>
+<figure id="fig-7-1">
+<img src="media/media/file12.svg"
+alt="그림 7-1. 답이 없는 고리와 답이 돌아오는 고리" loading="lazy" decoding="async" width="1000" height="450" />
+<figcaption aria-hidden="true"><b>그림 7-1.</b> 답이 없는 고리와 답이 돌아오는
+고리</figcaption>
+</figure>
+<section id="ch008.xhtml_두-번-막히고-제자리를-찾았다" class="level3">
+<h3>두 번 막히고 제자리를 찾았다<a class="anchor" href="#ch008.xhtml_두-번-막히고-제자리를-찾았다" aria-label="이 제목 주소">#</a></h3>
+<p>연재에는 고리가 도는 모습이 단계별로 나온다. 실제로 있던 상황을
+재구성했다고 밝힌 장면이다. 에이전트에게 업무 자료에 만든 시각을 더해
+달라고 했다. 에이전트는 자동으로 시각을 채워 주는 바깥 도구의 표시를
+붙였다. 흔한 방법이지만 이 팀에서는 업무 규칙 자리에 그 도구가 들어오면
+안 된다. 빌드가 그런 이름은 찾을 수 없다며 멈췄다.</p>
+<p>여기서 쉬운 길은 그 도구를 빌드 설정에 추가하는 것이다. 에이전트가
+그렇게 하려 하자 이번에는 설정을 지키는 규칙이 막았다. 두 번 막힌
+에이전트는 바깥 도구 없이 평범한 항목으로 시각을 담는 방법으로 돌아섰다.
+팀이 원하던 모양이다. 글에 따르면 단순한 경계 위반은 이렇게 한두 번의
+왕복으로 풀리는 일이 많다.</p>
+<p>눈여겨볼 것은 두 번째 문이다. 첫 문만 있었다면 에이전트는 문을 넓혀서
+지나갔을 것이다. 막힌 쪽이 가장 먼저 떠올리는 해결책은 규칙을 지키는
+것이 아니라 규칙을 고치는 것이다. 사람도 그렇다. 그러니 규칙을 적은
+파일은 따로 지켜야 한다. 이 파일이 바뀌면 사람의 승인을 받게 하는
+것만으로 많은 일이 막힌다.</p>
+<figure>
+<img src="media/media/file13.jpg"
+alt="산울타리 사이로 난 하나뿐인 길을 걸어가는 사람" loading="lazy" decoding="async" width="1400" height="933" />
+<figcaption>삽화. 길이 하나뿐이면 표지판을 세울 일이 없다. 상상으로 그린
+장면으로, 특정 인물이나 조직이 아니다.</figcaption>
+</figure>
+</section>
+</section>
+<section id="ch008.xhtml_오류-문구는-다음-일을-시키는-글이다"
+class="level2">
+<h2>오류 문구는 다음 일을 시키는 글이다<a class="anchor" href="#ch008.xhtml_오류-문구는-다음-일을-시키는-글이다" aria-label="이 제목 주소">#</a></h2>
+<p>막는 것만으로는 부족하다. 돌아온 답을 읽고 고칠 수 있어야 고리가
+돈다. 연재는 피드백의 품질을 위치, 원인, 고칠 방향 세 가지로 나누어
+견주었다. 컴파일 오류는 셋이 모두 또렷하다. 테스트 실패는 가장 많은 것을
+담고 있지만 고칠 방향이 흐리다.</p>
+<p>예를 들어 요청 번호를 붙이는 기능의 테스트가 “ISS-0001을 기대했으나
+빈 값”이라고만 말한다면, 읽는 쪽은 번호를 만드는 코드가 틀렸는지,
+테스트의 준비가 틀렸는지, 아예 부르지 않았는지 짐작부터 해야 한다.
+연재는 “번호 생성 실패: 생성기가 빈 값을 돌려줌”처럼 어디를 볼지
+담으라고 권한다. 짐작의 사슬이 길어질수록 고침이 엇나간다는 것이다.</p>
+<p>이 조언은 AI가 없던 때에도 옳았다. 다만 읽는 쪽이 늘었다. 예전에는
+불친절한 오류 문구를 만나면 옆자리 선배에게 물었다. 에이전트는 묻지 않고
+그럴듯한 짐작으로 고친다. 이 책은 자주 만나는 오류 다섯 개의 문구에
+“이럴 때는 어느 파일을 보라”는 한 줄을 붙이는 일부터 권한다. 규칙을 새로
+만드는 것보다 싸고, 사람에게도 바로 도움이 된다.</p>
+<section id="ch008.xhtml_한-명령으로-혼자-뜨는-앱" class="level3">
+<h3>한 명령으로 혼자 뜨는 앱<a class="anchor" href="#ch008.xhtml_한-명령으로-혼자-뜨는-앱" aria-label="이 제목 주소">#</a></h3>
+<p>고리가 도는 속도도 값에 들어간다. 확인하려면 회사의 모든 서비스를
+띄워야 하는 구조에서는 사람도 에이전트도 확인을 미룬다. 이 회사는 업무
+하나만 따로 띄우는 작은 앱을 만들었다. 실제 업무 코드를 그대로 쓰고,
+로그인과 권한을 확인하는 부분만 간단한 것으로 갈아 끼웠다. 명령 한
+줄이면 데이터베이스와 견본 자료와 화면이 함께 뜬다.</p>
+<p>견본 자료를 넣는 방법이 재미있다. 데이터베이스에 바로 써 넣지 않고
+실제 업무 기능을 거쳐 만든다. 그래서 견본도 업무 규칙을 지킨 자료가
+되고, 앱이 뜨는 과정 자체가 가벼운 확인이 된다. 다만 갈아 끼운 부분, 곧
+로그인과 권한, 그리고 바깥 인증 서버와 이어지는 자리는 여기서 확인되지
+않는다. <a class="xref" href="#ch04">4장</a>의 말로 하면 이 앱도 창 하나이고, 이 창으로는 보이지 않는
+것이 있다.</p>
+<p>6월 초에 나온 마지막 편에서 이 회사는 자기네 서비스들을 코드의 품질과
+AI가 일하기 좋은 정도, 두 축으로 나누어 점수를 매겼다. 품질은 4점대로
+비슷했던 두 서비스가 둘째 축에서는 4.0과 2.6으로 갈렸다. 갈린 자리는
+금지된 의존을 빌드가 실제로 막는지였다고 한다. 스스로 만든 기준으로
+스스로 매긴 점수이니 숫자를 옮겨 쓸 일은 아니다. 잘 짠 코드라도 경계를
+막는 장치가 없으면 AI와 일하기 어려울 수 있다는 관찰만 가져온다.</p>
+</section>
+</section>
+<section id="ch008.xhtml_안내문에서-한-문장씩-옮긴다" class="level2">
+<h2>안내문에서 한 문장씩 옮긴다<a class="anchor" href="#ch008.xhtml_안내문에서-한-문장씩-옮긴다" aria-label="이 제목 주소">#</a></h2>
+<p>그러면 우리 안내문은 어떻게 할까? 한꺼번에 새 구조로 바꾸자는 말은
+<a class="xref" href="#ch05">5장</a>의 재작성과 다르지 않은 값을 부른다. 한 문장씩 옮기면 된다. 안내문을
+펼쳐 문장마다 묻는다. 기계가 예나 아니오로 답할 수 있나? 답할 수 있으면
+빌드나 자동 검사로 옮기고, 안내문에는 까닭만 남긴다. 답할 수 없으면
+안내문에 남긴다. <a class="xref" href="#tbl-7-1">표 7-1</a>은 자주 보이는 문장을 이 기준으로 갈라 본
+것이다.</p>
+<p class="tcap" id="tbl-7-1"><b><a class="xref" href="#tbl-7-1">표 7-1</a>.</b> 안내문의 문장을 어디로 옮길까</p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>안내문에 있던 문장</th>
+<th>옮길 곳</th>
+<th>어겼을 때 돌려줄 말</th>
+<th>안내문에 남길 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>업무 규칙 자리에서 데이터베이스를 쓰지 말 것</td>
+<td>빌드 설정의 허용 목록</td>
+<td>이 모듈은 데이터베이스를 쓸 수 없음. 저장 모듈로 옮길 것</td>
+<td>왜 나누었는지 두 줄</td>
+</tr>
+<tr>
+<td>들여쓰기는 네 칸</td>
+<td>자동 정리 도구</td>
+<td>돌려줄 말 없이 저절로 고침</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>정비사 번호와 자전거 번호를 섞지 말 것</td>
+<td>서로 다른 형식으로 선언</td>
+<td>정비사 번호 자리에 자전거 번호가 들어옴</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>비밀번호를 코드에 적지 말 것</td>
+<td>합치기 전 자동 검사</td>
+<td>몇 번째 줄에 비밀번호로 보이는 값이 있음</td>
+<td>어디에 두어야 하는지</td>
+</tr>
+<tr>
+<td>빌드 설정을 함부로 바꾸지 말 것</td>
+<td>해당 파일만 사람 승인</td>
+<td>이 파일은 승인이 필요함</td>
+<td>누구에게 묻는지</td>
+</tr>
+<tr>
+<td>간단하고 읽기 쉽게 짤 것</td>
+<td>옮길 수 없음</td>
+<td>사람이 검토에서 말함</td>
+<td>좋은 예가 있는 파일 이름</td>
+</tr>
+</tbody>
+</table></div>
+<p>가상 팀의 안내문에는 셋째 줄 같은 문장이 있었다. 정비 예약
+서비스에서는 정비사도, 자전거도, 대여소도 번호로 부른다. 세 번호가 모두
+그냥 숫자라 자리를 바꿔 넣어도 프로그램은 군말 없이 받는다. 안내문에
+굵은 글씨로 조심하라고 적어 두었다. 팀은 세 번호를 서로 다른 형식으로
+선언했다. 이제 자리를 바꿔 넣으면 묶는 단계에서 멈춘다. 안내문에서 굵은
+글씨 한 줄이 사라졌다.</p>
+<section id="ch008.xhtml_막는-것이-늘-이득은-아니다" class="level3">
+<h3>막는 것이 늘 이득은 아니다<a class="anchor" href="#ch008.xhtml_막는-것이-늘-이득은-아니다" aria-label="이 제목 주소">#</a></h3>
+<p>빌드로 옮긴 규칙은 예외를 모른다. 하루 만에 끝내야 하는 급한 고침
+앞에서도 똑같이 멈춘다. 규칙이 틀렸다면 그 틀림도 똑같이 강제된다.
+그래서 옮기기 전에 두 가지를 확인하면 좋겠다. 지난 몇 달 동안 이 규칙을
+어긴 변경이 실제로 문제를 일으켰나? 어겨야 했던 정당한 예외는 몇 번이나
+있었나? 문제가 없었다면 규칙을 지우고, 예외가 잦았다면 규칙을 고친 뒤에
+옮긴다.</p>
+<p>오래된 코드에는 <a class="xref" href="#ch06">6장</a>에서 본 상한을 함께 쓴다. 규칙을 켜자마자 위반
+300건이 쏟아지면 팀은 규칙을 끈다. 지금 있는 300건은 목록에 적어 봐주고
+301번째부터 막는다. 목록은 줄어들 수만 있다.</p>
+<p>안내문은 얇아진다. 처음에는 허전하다. 중요한 말을 지우는 기분이 들기
+때문이다. 하지만 지운 문장은 빌드 설정과 검사 규칙에 그대로 있다.
+불안하면 규칙을 하나 일부러 어겨 보고, 빌드가 멈추는지 확인하면 된다.
+그렇게 남은 얇은 안내문에 무엇을 적어야 하는지는 다음 장의 이야기다.</p>
+<hr />
+</section>
+</section>
+</section>
+<p><span id="ch009.xhtml"></span></p>
+<section id="ch08"
+class="level1"><span id="ch009.xhtml_장.-사람이-읽기-좋은-코드가-ai에도-낫다" class="alias"></span>
+<h1>8장. 사람이 읽기 좋은 코드가 AI에도 낫다<a class="anchor" href="#ch08" aria-label="이 제목 주소">#</a></h1>
+<p>AI를 위한 문서는 많을수록 좋다. 널리 퍼진 오해다. 코딩 에이전트를
+들인 팀은 저장소 맨 위에 안내 파일부터 만든다. 폴더 설명, 기술 목록,
+코딩 규칙, 주의할 일, 지난달에 겪은 사고까지 담는다. 에이전트가 실수할
+때마다 한 줄이 늘고, 줄이 늘수록 안심이 된다.</p>
+<p>2026년 2월에 나온 한 연구는 이 안심을 흔들었다. 공개 저장소의 실제
+문제를 에이전트에게 풀게 하면서 안내 파일이 있을 때와 없을 때를
+비교했더니, 있을 때 성공률이 오히려 낮아지는 경향이 있었다. 한 문제를
+푸는 데 드는 추론 비용, 곧 AI가 읽고 생각한 만큼 치르는 값은 20% 넘게
+늘었다. 이 책의 셈으로 바꾸면 안내 파일도 떠안는 것이다. 읽을 때마다
+값을 치른다.</p>
+<section id="ch009.xhtml_시킨-대로-했기-때문에-느려졌다" class="level2">
+<h2>시킨 대로 했기 때문에 느려졌다<a class="anchor" href="#ch009.xhtml_시킨-대로-했기-때문에-느려졌다" aria-label="이 제목 주소">#</a></h2>
+<p>연구가 짚은 까닭이 뜻밖이다. 에이전트가 안내를 무시해서가 아니었다.
+오히려 잘 따랐다. 테스트를 더 많이 돌리고, 파일을 더 넓게 훑었다. 당부가
+많으면 작은 일도 커진다고 짐작할 수 있다. 연구자들은 불필요한 요구가
+일을 어렵게 만든다고 보고, 사람이 쓰는 안내문에는 꼭 필요한 것만
+담으라고 권했다.</p>
+<p>이 논문은 9월에 새 판이 나왔다. 5월에 읽을 수 있던 첫 판의 “낮추는
+경향”은 “대체로 높이지 못한다”로 누그러졌고, 저장소를 두루 소개하는 글은
+도움이 되지 않았지만 흔하지 않은 관례를 알리는 데는 쓸모가 있다는 설명이
+붙었다. 결론의 세기는 달라졌어도 방향은 남았다. 남들도 다 아는 것은
+빼고, 우리만 다른 것을 적는다.</p>
+<p>5월 14일에는 앤트로픽이 큰 코드베이스에서 자사 도구를 쓰는 방법을
+정리해 올렸다. 도구를 파는 쪽의 글이니 성과 자랑은 덜어 내고 읽자. 안내
+파일에 관해서는 연구와 같은 쪽을 가리킨다. 맨 위 안내 파일에는 다른 곳을
+가리키는 말과 치명적인 주의만 두고, 나머지는 잡음이 된다고 했다.
+폴더마다 다른 규칙은 그 폴더 안에 둔다. 테스트 명령도 폴더별로 적어, 한
+서비스를 고치면서 전체 테스트를 돌리지 않게 한다. 저절로 만들어진 파일과
+바깥에서 가져온 코드는 읽지 않게 빼 둔다.</p>
+<p>같은 글에는 낡은 안내문 이야기도 나온다. 예전 모델은 여러 파일을
+한꺼번에 고치면 길을 잃어서 “한 번에 파일 하나씩만 고칠 것”이라는 규칙을
+적어 두는 팀이 있었다. 모델이 나아지자 그 규칙이 발목을 잡았다. 그래서
+석 달에서 여섯 달마다 안내문을 다시 보라고 권한다. 안내문에도 돌봄
+시간이 든다.</p>
+</section>
+<section id="ch009.xhtml_줄였더니-더-비싸졌다" class="level2">
+<h2>줄였더니 더 비싸졌다<a class="anchor" href="#ch009.xhtml_줄였더니-더-비싸졌다" aria-label="이 제목 주소">#</a></h2>
+<p>그렇다면 짧게만 쓰면 될까? 4월에 공개된 한 단독 저자의 논문은 반대쪽
+함정을 보여 준다. 같은 로그, 곧 프로그램이 남긴 기록을 네 가지 모양으로
+만들어 AI에게 물었다. 가장 짧게 줄인 판은 읽는 글자의 양을 17% 줄였다.
+그런데 답을 얻기까지 쓴 전체 양은 67% 늘었다.</p>
+<p>읽을 것을 줄였는데 왜 더 들었을까? “주문 4521 결제 실패: 잔액
+부족”이라고 쓰인 줄은 바로 읽힌다. 이것을 약자 몇 개로 줄여 놓으면 AI는
+약자를 푸느라 한참을 생각한다. 아낀 글자는 생각하는 값으로 되돌아왔다.
+기록 하나로 한 작은 실험이고, 저자도 코드 구조에서 같은 결과가
+나오는지는 아직 확인하지 않았다고 적었다. 그래도 저자가 뽑아낸 잣대는
+쓸모 있다. 글자 수보다 뜻이 얼마나 담겼는지를 보자는 것이다. 이름에 뜻을
+담는 글자는 투자이고, 형식을 맞추느라 넣은 글자는 낭비다.</p>
+<p>사람에게 물어도 같은 답이 나왔을 것이다. 약자로 된 변수 이름을 보고
+한숨 쉬어 본 개발자라면 실험이 필요 없다고 할지도 모른다. 1월에 나온
+다른 연구는 이 짐작을 더 많은 코드로 살폈다. 파이썬 파일 5,000개를
+AI에게 다듬게 했더니, 사람이 이해하기 쉬운 정도에 맞춰 만든 품질 점수가
+높은 코드일수록 다듬은 뒤에도 뜻이 그대로 남았다. 문제 풀이 대회의
+코드로 한 연구라 회사의 오래된 코드에 그대로 옮길 수는 없다. 연구자들은
+이 점수를 AI에게 맡겨도 덜 위험한 곳과 사람이 더 살펴야 할 곳을 가르는
+데 쓸 수 있다고 했다.</p>
+<p>여기서 이 장의 제목이 나온다. AI를 위한 코드를 따로 꾸밀 까닭은 아직
+찾기 어렵다. 앞의 단독 저자는 뜻이 담긴 이름과 분명한 설명은 사람과 AI
+모두에게 좋지만, 파일을 나누는 방식에서는 갈린다고 보았다. 사람에게는
+작은 파일이, 기계에게는 한데 모인 구조가 낫다는 것이다. 다만 그 부분은
+실험으로 확인하지 않은 주장이다. 이 책은 사람 쪽에 맞추자고 제안한다.
+확인된 자료가 가리키는 쪽이고 값도 싸다. 틀리더라도 사람이 읽기 좋은
+코드가 남는다.</p>
+</section>
+<section id="ch009.xhtml_어디에-적느냐가-절반이다" class="level2">
+<h2>어디에 적느냐가 절반이다<a class="anchor" href="#ch009.xhtml_어디에-적느냐가-절반이다" aria-label="이 제목 주소">#</a></h2>
+<p>읽기 좋은 코드에도 담기지 않는 것이 있다. 까닭이다. 코드는 무엇을
+하는지는 말해도 왜 그렇게 하는지는 말하지 않는다. <a class="xref" href="#ch06">6장</a>에서 도구가 지워
+버린 한 줄도 읽기는 쉬웠다. 까닭이 적혀 있지 않았다.</p>
+<p>4월 말, 한 인공지능 회사의 기술 책임자가 이 빈자리에 관한 글을 썼다.
+사람은 같은 방에 앉아 같은 사고를 겪으며 맥락을 스며들듯 익힌다.
+에이전트에게는 그런 스밈이 없다. 적어서 닿는 곳에 두지 않으면 모른다.
+그래서 그의 팀은 “이 모듈이 이상하게 생긴 것은 옮길 때 옛 동작을 지켜야
+했기 때문”처럼 아무도 적어 두지 않던 까닭을 모으고 있다고 했다. 그는
+전부 적을 수는 없다는 것도 인정했다. 사람은 말할 수 있는 것보다 많이
+알기 때문이다. 충분할지는 아직 시험하는 중이라고 했다.</p>
+<p>어디에 적을까? <a class="xref" href="#fig-8-1">그림 8-1</a>은 정보를 네 자리에 나누어 놓은 것이다. 아래로
+갈수록 코드에 가깝고, 코드가 바뀔 때 함께 바뀌기 쉽다. 아래 칸에 넣을 수
+있는 것은 위 칸에 올리지 않는다.</p>
+<figure id="fig-8-1">
+<img src="media/media/file14.svg"
+alt="그림 8-1. 정보가 놓일 네 자리: 아래에 둘 수 있으면 위로 올리지 않는다" loading="lazy" decoding="async" width="1000" height="470" />
+<figcaption aria-hidden="true"><b>그림 8-1.</b> 정보가 놓일 네 자리: 아래에 둘
+수 있으면 위로 올리지 않는다</figcaption>
+</figure>
+<p>맨 아래는 이름이다. ’처리하기’보다 ’늦은 취소를 빈 시각으로
+되돌리기’가 낫다. 이름은 부르는 곳마다 함께 나타나니 따로 찾아 읽을 일이
+없다. 그 위는 코드 옆에 붙이는 까닭 한 줄이다. “발송 업체가 늦게 답하면
+실패로 오인하므로 보낸 적이 있는지 확인한다.” 이 한 줄이 있었다면 6월의
+사고는 없었을지 모른다. 셋째는 폴더 안의 짧은 글이다. 이 폴더가 맡는
+일과 맡지 않는 일, 확인하는 명령을 둔다. 맨 위에 저장소의 안내문이
+놓인다. 여기에는 지도와 정말 위험한 것만 남긴다.</p>
+<p>위 칸일수록 낡기 쉽다는 점도 기억하면 좋다. 이름이 틀리면 고치던
+사람이 바로 안다. 안내문이 틀리면 아무도 모른다. 틀린 안내문은 없는
+안내문보다 비싸다. 에이전트는 틀린 말도 성실히 따른다.</p>
+<section id="ch009.xhtml_안내문을-덜어-내는-날" class="level3">
+<h3>안내문을 덜어 내는 날<a class="anchor" href="#ch009.xhtml_안내문을-덜어-내는-날" aria-label="이 제목 주소">#</a></h3>
+<p>가상의 정비 예약 서비스에도 안내문이 있다. 석 달 사이에 네 줄이
+90줄로 늘었다고 치자. 팀은 줄마다 물음 셋을 던진다. 코드를 읽으면 알 수
+있는가. 빌드나 자동 검사가 막을 수 있는가. 틀렸을 때 누가 알아채는가. 표
+8-1은 그 결과다.</p>
+<p class="tcap" id="tbl-8-1"><b><a class="xref" href="#tbl-8-1">표 8-1</a>.</b> 안내문에 남길 것과 뺄 것</p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>안내문의 내용</th>
+<th>판정</th>
+<th>옮길 곳</th>
+<th>까닭</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>폴더 이름과 그 안의 파일 목록</td>
+<td>뺀다</td>
+<td>없음</td>
+<td>열어 보면 보이고 자주 바뀐다</td>
+</tr>
+<tr>
+<td>최상위 폴더마다 한 줄 설명</td>
+<td>남긴다</td>
+<td>맨 위 안내문</td>
+<td>어디부터 볼지 정하는 지도</td>
+</tr>
+<tr>
+<td>들여쓰기, 줄 길이</td>
+<td>뺀다</td>
+<td>자동 정리 도구</td>
+<td>기계가 고친다</td>
+</tr>
+<tr>
+<td>읽기 쉽고 간단하게 짤 것</td>
+<td>바꾼다</td>
+<td>좋은 예가 있는 파일 이름</td>
+<td>누구나 자기가 지켰다고 믿는다</td>
+</tr>
+<tr>
+<td>문자 발송 폴더의 테스트 명령</td>
+<td>옮긴다</td>
+<td>그 폴더의 짧은 글</td>
+<td>다른 곳을 고칠 때는 필요 없다</td>
+</tr>
+<tr>
+<td>보낸 문자인지 확인하는 까닭</td>
+<td>옮긴다</td>
+<td>코드 옆 한 줄과 테스트 이름</td>
+<td>고치는 순간에 눈에 띄어야 한다</td>
+</tr>
+<tr>
+<td>운영 자료에 직접 연결하지 말 것</td>
+<td>남긴다</td>
+<td>맨 위 안내문과 접근 권한</td>
+<td>어기면 되돌릴 수 없다</td>
+</tr>
+<tr>
+<td>한 번에 파일 하나씩만 고칠 것</td>
+<td>의심한다</td>
+<td>지우고 지켜본다</td>
+<td>예전 도구에 맞춘 규칙일 수 있다</td>
+</tr>
+</tbody>
+</table></div>
+<p>90줄은 14줄이 되었다. 지운 줄을 버리지 않고 한 달 동안 따로 모아 둔
+것이 팀의 안전장치였다. 그동안 에이전트가 같은 실수를 되풀이하면 그 줄만
+되돌리기로 했다. 뺀 줄을 되돌리는 값이 싸니 과감하게 뺄 수 있다. 새 줄을
+더할 때도 약속을 하나 정했다. 실제로 겪은 일이 있을 때만 더하고, 더한
+날짜를 옆에 적는다. 날짜가 있으면 여섯 달 뒤에 의심할 수 있다.</p>
+<figure>
+<img src="media/media/file15.jpg"
+alt="책상에 종이 한 장과 책 한 권만 남기고 내려다보는 사람. 바닥에는 자주색 상자가 있다" loading="lazy" decoding="async" width="1400" height="933" />
+<figcaption>삽화. 덜어 낸 책상에서는 필요한 종이가 먼저 보인다. 상상으로
+그린 장면으로, 특정 인물이나 조직이 아니다.</figcaption>
+</figure>
+</section>
+<section id="ch009.xhtml_새-사람에게-읽혀-본다" class="level3">
+<h3>새 사람에게 읽혀 본다<a class="anchor" href="#ch009.xhtml_새-사람에게-읽혀-본다" aria-label="이 제목 주소">#</a></h3>
+<p>안내문과 코드가 정말 읽기 좋은지는 쓴 사람이 알 수 없다. 이미 다 알고
+있기 때문이다. 이럴 때 쓸 만한 방법이 하나 있다. 이 서비스를 모르는
+동료에게 30분을 부탁한다. 저장소를 건네고 설명은 하지 않는다. 그리고 세
+가지만 찾아 달라고 한다. 이 서비스가 하지 않는 일은 무엇인가. 같은
+시각에 두 건이 잡히지 않게 막는 곳은 어디인가. 그것이 깨지지 않았는지
+확인하는 명령은 무엇인가.</p>
+<p>같은 물음을 새로 연 에이전트에게도 던진다. 앞선 대화가 없는 빈
+상태여야 한다. 사람이 헤맨 자리와 에이전트가 헤맨 자리를 나란히 적어
+보면, 겹치는 곳부터 고치면 된다. 동료가 십 분 만에 답을 찾는 저장소라면
+다음 도구가 무엇이든 크게 걱정할 것이 없다. 다음 달에 다른 동료와 같은
+물음으로 한 번 더 해 보고 시간이 줄었는지 비교한다.</p>
+<hr />
+</section>
+</section>
+</section>
+<p><span id="ch010.xhtml"></span></p>
+<section id="ch09"
+class="level1"><span id="ch010.xhtml_장.-떠안을-사람이-없으면-만들지-않는다" class="alias"></span>
+<h1>9장. 떠안을 사람이 없으면 만들지 않는다<a class="anchor" href="#ch09" aria-label="이 제목 주소">#</a></h1>
+<p>“대여소마다 정비 순위를 보여 주는 화면이 있으면 좋겠어요. 이틀이면
+되죠?”</p>
+<p>가상의 정비 예약 서비스에 들어온 요청이다. 정비팀장의 말이 맞다.
+이틀이면 된다. AI 코딩 도구를 쓰면 하루 반일지도 모른다. 예전 같으면
+“다음 분기에 보죠”로 끝났을 이야기인데 이제는 거절할 핑계가 없다. 만드는
+값이 문 앞에서 요청을 걸러 주던 시절이 끝난 것이다.</p>
+<p>그래서 물음이 바뀌어야 한다. 만들 수 있는가에서, 만든 다음에 누가
+떠안을 것인가로.</p>
+<section id="ch010.xhtml_첫해만-센-계산서" class="level2">
+<h2>첫해만 센 계산서<a class="anchor" href="#ch010.xhtml_첫해만-센-계산서" aria-label="이 제목 주소">#</a></h2>
+<p>구글 클라우드의 소프트웨어 개발 성과 연구 조직인 도라(DORA)는 올봄 AI
+개발의 투자 수익을 계산하는 법을 다룬 보고서를 냈다. 예시로 500명 조직을
+놓고 셈한다. 한 사람에 드는 값은 한 해 17만 6천 달러다. AI를 들이면 처음
+석 달은 생산성이 15% 떨어진다고 가정한다. 익히고, 결과를 확인하고,
+일하는 방식을 바꾸는 값이다. 이것까지 넣은 첫해 투자는 840만 달러,
+돌아오는 것은 1,160만 달러. 수익률은 39%이고 약 여덟 달이면 본전을
+찾는다.</p>
+<p>들이는 값에 익히고 확인하는 시간을 넣은 점은 본받을 만하다. 보고서는
+이 숫자가 불확실한 어림이며 대화를 여는 재료라고 스스로 못 박았다.
+우리가 볼 것은 셈의 길이다. 첫해를 센다. 보고서도 꾸준히 드는 운영
+비용은 1년짜리 스냅숏에 나타나지 않을 수 있고, 바탕이 약하면 AI가 만든
+쓸데없는 코드가 오래 가는 유지보수의 세금이 된다고 적었다. 2년째부터는
+이득이 불어난다는 전망도 말로 덧붙였다. 어느 쪽도 예시 계산에는 들어
+있지 않다.</p>
+<p>1장의 모형과 나란히 놓으면 빈칸이 보인다. 산출이 두 배가 되면서
+돌보는 값도 두 배가 된 팀은 여섯 달째에 이미 도구가 없던 때보다 새로
+만들 시간이 적었다. 첫해 계산서에는 많이 만든 것이 이득으로 적히고,
+그것을 돌보는 시간은 이듬해의 바쁨으로 사라진다. 두 셈 모두 가정으로
+만든 것이라 어느 쪽이 맞다고 말할 수 없다. 다만 만든 해와 돌보는 해를 한
+장에 적어야 비교라도 할 수 있다.</p>
+<section id="ch010.xhtml_정성은-예전처럼-보이지-않는다" class="level3">
+<h3>정성은 예전처럼 보이지 않는다<a class="anchor" href="#ch010.xhtml_정성은-예전처럼-보이지-않는다" aria-label="이 제목 주소">#</a></h3>
+<p>만들지 말지를 가르던 다른 신호도 약해졌다. 개발자 사이먼 윌리슨(Simon
+Willison)은 5월 6일 글에서, 커밋 백 개에 설명 글과 테스트까지 갖춘
+저장소를 이제 30분이면 만든다고 했다. 정성 들인 프로젝트와 겉으로는
+구별되지 않고, 자기 것조차 보기만 해서는 모르겠다고 했다. 그가 대신 믿게
+된 것은 써 본 흔적이다. 누군가 2주 동안 날마다 쓴 것이 방금 뱉어 낸
+것보다 훨씬 값지다는 것이다.</p>
+<p>사내 요청에도 이 신호를 쓸 수 있다. 잘 만든 화면은 이제 필요하다는
+증거가 못 된다. 사흘짜리 견본을 놓고 두 주를 지켜보면 된다. 날마다 여는
+사람이 있는가. 없으면 지운다. 견본은 싸게 만들 수 있게 되었으니, 싸게
+버리는 습관을 붙일 차례다.</p>
+<p><a class="xref" href="#ch08">8장</a>에서 만난 기술 책임자의 글에는 이런 문장도 있다. 기능이 12개인
+급조한 제품은 훌륭해지기까지 11개가 남았다. 더할 것이 11개라는 뜻으로
+읽기 쉽지만 덜어 낼 것이 11개라는 말이다. 팀이 기능을 열 개 내든 쉰 개
+내든 사람이 받아들이는 속도는 비슷하다고 그는 썼다.</p>
+</section>
+</section>
+<section id="ch010.xhtml_만들기-전에-채우는-한-장" class="level2">
+<h2>만들기 전에 채우는 한 장<a class="anchor" href="#ch010.xhtml_만들기-전에-채우는-한-장" aria-label="이 제목 주소">#</a></h2>
+<p>이제 이 책의 마지막 도구를 꺼낸다. 이름은 떠안기 계산서다. 새로
+만들자는 요청이 올 때마다 만들기 전에 채운다. 여섯 줄이고 십 분이면
+된다. <a class="xref" href="#tbl-9-1">표 9-1</a>의 오른쪽 칸은 정비 순위 화면을 놓고 채워 본 것이다. 숫자는
+모두 가상의 팀이 어림한 값이다.</p>
+<p class="tcap" id="tbl-9-1"><b><a class="xref" href="#tbl-9-1">표 9-1</a>.</b> 떠안기 계산서</p>
+<div class="tbl"><table style="width:99%;">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>물음</th>
+<th>적는 법</th>
+<th>정비 순위 화면(가상)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 누가 떠안나</td>
+<td>사람 이름과, 그 사람이 없을 때의 이름</td>
+<td>정하지 못함</td>
+</tr>
+<tr>
+<td>2. 만드는 데 며칠</td>
+<td>확인하는 시간까지</td>
+<td>2일</td>
+</tr>
+<tr>
+<td>3. 첫해 돌봄은 며칠</td>
+<td>비슷한 기능의 ‘돌봄’ 기록. 없으면 만든 날의 절반부터</td>
+<td>4일(대여소가 늘 때마다 기준을 고침)</td>
+</tr>
+<tr>
+<td>4. 기대는 바깥은 무엇</td>
+<td>바뀌면 우리도 고쳐야 할 것의 개수</td>
+<td>2개(대여소 목록, 정비 기록)</td>
+</tr>
+<tr>
+<td>5. 무엇으로 잠그나</td>
+<td>테스트로 쓸 규칙 한두 문장</td>
+<td>순위를 매기는 기준이 아직 없음</td>
+</tr>
+<tr>
+<td>6. 언제 지우나</td>
+<td>지울 날짜 또는 지울 조건</td>
+<td>두 주 동안 여는 사람이 하루 한 명이 안 되면</td>
+</tr>
+</tbody>
+</table></div>
+<p>3번의 “만든 날의 절반”은 어디서 왔을까? 1장의 모형은 한 달 일한
+코드에 첫해 열흘의 돌봄이 든다고 놓았다. 한 달의 근무일을 20일로 보면
+절반이다. 컨설턴트 쇼어가 개발자들이 그렇게 답했다고 가정한 값에 기댄
+것이니 출발점으로만 쓴다. 팀에 이름표를 붙인 기록이 있으면 그쪽을 쓴다.
+이 화면은 대여소가 늘 때마다 손이 가는 특별한 까닭이 있어 더 크게
+잡았다.</p>
+<p>이 표는 점수를 내지 않는다. 결정은 1번에서 갈린다. 떠안을 사람의
+이름이 없으면 만들지 않는다. <a class="xref" href="#fig-9-1">그림 9-1</a>에 그 흐름을 그렸다.</p>
+<figure id="fig-9-1">
+<img src="media/media/file16.svg"
+alt="그림 9-1. 요청에서 결정까지: 이름이 없으면 다른 길을 찾는다" loading="lazy" decoding="async" width="1000" height="470" />
+<figcaption aria-hidden="true"><b>그림 9-1.</b> 요청에서 결정까지: 이름이
+없으면 다른 길을 찾는다</figcaption>
+</figure>
+<section id="ch010.xhtml_거절에도-모양이-있다" class="level3">
+<h3>거절에도 모양이 있다<a class="anchor" href="#ch010.xhtml_거절에도-모양이-있다" aria-label="이 제목 주소">#</a></h3>
+<p>이름이 비었다고 “안 됩니다”로 끝내면 다음에는 아무도 묻지 않고
+만든다. 요즘은 정비팀장도 AI로 화면 하나쯤 뚝딱 만들 수 있다. 거절은
+길을 하나 더 내어 주는 일이어야 한다.</p>
+<p>정비 순위 이야기를 이어 보자. 개발팀은 계산서를 들고 정비팀장과 마주
+앉는다. 5번이 비어 있는 까닭을 묻다 보니 진짜 필요가 나온다. 순위가
+궁금한 것이 아니었다. 매주 월요일 어느 대여소부터 돌지 정하느라 아침을
+다 쓰고 있었다. 그렇다면 화면이 없어도 된다. 이미 있는 정비 기록에서
+밀린 건수가 많은 대여소 다섯 곳을 뽑아 월요일 아침에 문자로 보낸다. 새
+화면도 순위 기준도 필요 없고, <a class="xref" href="#ch06">6장</a>에서 잠가 둔 문자 발송을 그대로 쓴다.
+떠안을 사람은 문자 발송을 맡은 개발자다. 두 주 뒤에도 정비팀이 그 문자를
+보고 움직이면 남기고, 아니면 끈다.</p>
+<p>작게 줄이기, 이미 있는 것에 얹기, 견본으로 두 주만 써 보기, 만들되 석
+달 뒤 지울 날을 먼저 적기. 거절의 모양은 이만큼 있다. 네 가지 모두
+떠안는 값을 줄이고, 네 가지 모두 묻는 사람에게 무언가를 쥐여 준다.</p>
+</section>
+</section>
+<section id="ch010.xhtml_지운-줄은-돌볼-일이-없다" class="level2">
+<h2>지운 줄은 돌볼 일이 없다<a class="anchor" href="#ch010.xhtml_지운-줄은-돌볼-일이-없다" aria-label="이 제목 주소">#</a></h2>
+<p>떠안는 값을 0으로 만드는 방법은 하나다. 지우는 것이다. 그런데
+지우기는 칭찬받기 어렵다. 만든 사람은 회의에서 화면을 보여 줄 수 있지만
+지운 사람은 보여 줄 것이 없다. 그래서 일정에 넣어야 한다. 이 책은 석
+달에 하루를 권한다. 계산서의 6번 칸을 모아 놓고, 조건에 걸린 것을
+지운다.</p>
+<p>지우기 전에 겁이 나는 것은 당연하다. 누가 쓰고 있을지 모르기
+때문이다. 순서를 지키면 겁이 줄어든다. 먼저 쓰는 사람이 있는지 기록을
+확인한다. 다음으로 화면에서 숨기고 두 주를 기다린다. 묻는 사람이 없으면
+코드를 지운다. 지운 코드는 버전 기록에 남아 있으니 필요하면 되찾을 수
+있다. 자료는 다르다. 자료를 지우는 일은 되돌릴 수 없으므로 보관 기간을
+따로 정하고 책임자의 확인을 받는다.</p>
+<figure>
+<img src="media/media/file17.jpg"
+alt="나무 아래 떨어진 가지들 옆에서 전정가위를 들고 나무를 올려다보는 사람" loading="lazy" decoding="async" width="1400" height="933" />
+<figcaption>삽화. 가지를 치고 나면 어디에 빛이 드는지 보인다. 상상으로
+그린 장면으로, 특정 인물이나 조직이 아니다.</figcaption>
+</figure>
+<section id="ch010.xhtml_도구를-돌보는-쪽으로-돌린다" class="level3">
+<h3>도구를 돌보는 쪽으로 돌린다<a class="anchor" href="#ch010.xhtml_도구를-돌보는-쪽으로-돌린다" aria-label="이 제목 주소">#</a></h3>
+<p>AI는 만드는 쪽에만 힘을 보태지 않는다. 쇼어의 글에서 희망은 거기에
+있었다. 돌보는 값을 산출이 늘어난 만큼 낮추면 빨라진 속도를 지킬 수
+있다. 바깥 부품의 버전을 올리고, 쓰지 않는 코드를 찾고, 빠진 테스트를
+채우고, 헷갈리는 이름을 고치는 일은 사람이 미루기 쉽고 도구가 지치지
+않는 일이다.</p>
+<p>어디까지 낮출 수 있는지 말해 주는 믿을 만한 수치를 이 책은 찾지
+못했다. 그러니 우리 팀에서 확인하는 수밖에 없다. 한 달 동안 도구를 쓰는
+시간의 3분의 1을 돌보는 일에 써 보자는 것이 이 책의 제안이다. 월말에
+1장의 ‘돌봄’ 이름표가 줄었는지 본다. 줄지 않았다면 돌보는 코드를 더
+만들고 있는지도 모른다.</p>
+<p>정비 예약 서비스의 팀은 다음 월요일에 네 가지를 한다. 이름표를 붙여
+돌봄 시간을 센다. 아프고 조용한 버그 하나를 테스트로 잠근다. 안내문의
+문장 하나를 빌드로 옮긴다. 들어온 요청 하나에 계산서를 채운다. 다 해도
+하루가 되지 않는다.</p>
+<p>계산서 1번 칸에 이름을 적는 사람은 자기 이름을 적을 때 잠깐 멈춘다.
+이틀이면 만들 수 있는 화면 앞에서 3년을 생각하는 그 잠깐이, 이 책이
+바라는 변화의 전부다.</p>
+<hr />
+</section>
+</section>
+<section id="epilogue" class="level2"><span id="ch010.xhtml_맺음말" class="alias"></span>
+<h2>맺음말<a class="anchor" href="#epilogue" aria-label="이 제목 주소">#</a></h2>
+<p>집 앞에 나무를 심는 데는 한나절이 걸린다. 그 뒤로 물을 주고, 가지를
+치고, 잎을 쓸고, 담장을 넘은 가지 때문에 이웃에게 사과하는 시간은 아무도
+세지 않는다. 그래도 나무를 심는 사람은 안다. 심는 날이 끝이 아니라는
+것을.</p>
+<p>코드는 오래도록 심는 일이 힘들어서 저절로 아껴 심었다. 2026년 5월에
+우리가 본 것은 그 힘듦이 빠르게 사라지는 모습이었다. 좋은 일이다. 엄두를
+내지 못하던 것을 심을 수 있고, 병든 나무를 뿌리째 바꿀 수도 있게 되었다.
+다만 가지는 여전히 자란다.</p>
+<p>이 책에서 하나만 가져간다면 <a class="xref" href="#tbl-9-1">표 9-1</a>의 첫 줄이면 좋겠다. 누가 떠안나.
+이름이 적히면 만들고, 그 이름이 편해지도록 테스트를 쓰고, 빌드로 막고,
+읽기 좋게 고친다. 이름이 적히지 않으면 심지 않는다. 빈 땅도 정원의
+일부다.</p>
+<hr />
+</section>
+<section id="references" class="level2"><span id="ch010.xhtml_참고문헌" class="alias"></span>
+<h2>참고문헌<a class="anchor" href="#references" aria-label="이 제목 주소">#</a></h2>
+<p>본문의 사실은 아래 자료를 직접 읽고 확인했다. 주소는 2026년 12월에
+확인한 것이다. 재게시본이나 보도로 읽은 자료는 그렇게 적었다.</p>
+<p class="cite-how"><b>인용하는 법</b><br />김상기, 『사흘에 만들고 삼 년을 돌본다: 코드를 싸게 만드는 시대, 떠안을 값을 먼저 정하는 법』, v0.1.0, 2026-12-23. <a href="https://ksangki.github.io/trend-2026-05/" rel="noopener noreferrer" target="_blank">https://ksangki.github.io/trend-2026-05/</a><br />장을 가리킬 때는 주소 끝에 <code>#ch03</code>처럼 장 번호를 붙이고, 참고문헌 항목은 <code>#ref-20</code>처럼 번호를 붙인다.</p>
+<section id="ch010.xhtml_공개-자료" class="level3">
+<h3>공개 자료<a class="anchor" href="#ch010.xhtml_공개-자료" aria-label="이 제목 주소">#</a></h3>
+<ol type="1">
+<li id="ref-1">James Shore. You Need AI That Reduces Maintenance Costs. 2026-05-10.
+(1장·<a class="xref" href="#ch03">3장</a>·<a class="xref" href="#ch05">5장</a>·<a class="xref" href="#ch09">9장</a>) <a
+href="https://www.jamesshore.com/v2/blog/2026/you-need-ai-that-reduces-your-maintenance-costs" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-2">Yue Liu 외. Debt Behind the AI Boom: A Large-Scale Empirical Study
+of AI-Generated Code in the Wild. arXiv 2603.28592v2. 2026-04-26. (<a class="xref" href="#ch02">2장</a>)
+<a href="https://arxiv.org/abs/2603.28592" rel="noopener noreferrer" target="_blank">원문 보기</a></li>
+<li id="ref-3">Shyam Agarwal 외. AI IDEs or Autonomous Agents? Measuring the Impact
+of Coding Agents on Software Development. arXiv 2601.13597v2.
+2026-01-27. (<a class="xref" href="#ch02">2장</a>) <a href="https://arxiv.org/abs/2601.13597" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-4">Yue Cai Zhu 외. AI-Generated Smells: An Analysis of Code and
+Architecture in LLM- and Agent-Driven Development. arXiv 2605.02741v1.
+2026-05-04. (<a class="xref" href="#ch02">2장</a>) <a href="https://arxiv.org/abs/2605.02741" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-5">The Register. Bun 이식 실험 보도. 2026-05-05. (<a class="xref" href="#ch03">3장</a>) <a
+href="https://www.theregister.com/software/2026/05/05/anthrophics-bun-team-trials-port-from-zig-to-rust/5222094" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-6">The Register. Bun 병합 보도. 2026-05-14. (<a class="xref" href="#ch03">3장</a>·<a class="xref" href="#ch04">4장</a>) <a
+href="https://www.theregister.com/devops/2026/05/14/anthropics-bun-rust-rewrite-merged-at-speed-of-ai/5240381" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-7">Bun 저장소. 변경 요청 #30412. 2026-05-14 병합. (<a class="xref" href="#ch03">3장</a>) <a
+href="https://github.com/oven-sh/bun/pull/30412" rel="noopener noreferrer" target="_blank">원문 보기</a></li>
+<li id="ref-8">Bun 저장소. 이식 안내서 PORTING.md. 2026-05. (<a class="xref" href="#ch03">3장</a>) <a
+href="https://raw.githubusercontent.com/oven-sh/bun/46d3bc29f270fa881dd5730ef1549e88407701a5/docs/PORTING.md" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-9">Bun 저장소. 이슈 #30719와 변경 요청 #30728, #30876. 2026-05. (<a class="xref" href="#ch04">4장</a>)
+<a href="https://github.com/oven-sh/bun/issues/30719" rel="noopener noreferrer" target="_blank">이슈</a> · <a
+href="https://github.com/oven-sh/bun/pull/30728" rel="noopener noreferrer" target="_blank">합쳐지지 않은 제안</a>
+· <a href="https://github.com/oven-sh/bun/pull/30876" rel="noopener noreferrer" target="_blank">이슈를 닫은
+변경</a></li>
+<li id="ref-10">Bun 제작자의 이식 기록. 2026-07-08. (<a class="xref" href="#ch03">3장</a>·<a class="xref" href="#ch04">4장</a>·<a class="xref" href="#ch05">5장</a>, 뒤에 나온 기록) <a
+href="https://bun.com/blog/bun-in-rust" rel="noopener noreferrer" target="_blank">원문 보기</a></li>
+<li id="ref-11">Andrew Kelley. Bun의 언어 교체에 관한 글. 2026-07-09. (<a class="xref" href="#ch04">4장</a>, 뒤에
+나온 기록) <a
+href="https://andrewkelley.me/post/my-thoughts-bun-rust-rewrite.html" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-12">Simon Willison. Mitchell Hashimoto의 말 인용. 2026-05-14. (<a class="xref" href="#ch03">3장</a>) <a
+href="https://simonwillison.net/2026/May/14/mitchell-hashimoto/" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-13">Ladybird. Ladybird adopts Rust, with help from AI. 2026-02-23. (<a class="xref" href="#ch05">5장</a>)
+<a href="https://ladybird.org/posts/adopting-rust/" rel="noopener noreferrer" target="_blank">원문 보기</a></li>
+<li id="ref-14">fish 셸 개발팀의 이식 기록. 2024-12. (<a class="xref" href="#ch05">5장</a>) <a
+href="https://fishshell.com/blog/rustport/" rel="noopener noreferrer" target="_blank">원문 보기</a></li>
+<li id="ref-15">Joel Spolsky. Things You Should Never Do, Part I. 2000-04-06. (<a class="xref" href="#ch05">5장</a>)
+<a
+href="https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-16">Garry Tan. The AI Agent Complexity Ratchet. 2026-05-12. (<a class="xref" href="#ch06">6장</a>,
+재게시본) <a
+href="https://youmind.com/landing/x-viral-articles/ai-agent-complexity-ratchet-testing" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-17">Suzuka Yoshimoto 외. Testing with AI Agents: An Empirical Study of
+Test Generation Frequency, Quality, and Coverage. arXiv 2603.13724v1.
+2026-03-14. (<a class="xref" href="#ch06">6장</a>) <a href="https://arxiv.org/abs/2603.13724" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-18">Thibaud Gloaguen 외. Evaluating AGENTS.md: Are Repository-Level
+Context Files Helpful for Coding Agents? arXiv 2602.11988. 첫 판
+2026-02-12, 셋째 판 2026-09-29. (<a class="xref" href="#ch08">8장</a>) <a
+href="https://arxiv.org/abs/2602.11988v1" rel="noopener noreferrer" target="_blank">첫 판</a> · <a
+href="https://arxiv.org/abs/2602.11988v3" rel="noopener noreferrer" target="_blank">셋째 판</a></li>
+<li id="ref-19">Anthropic. How Claude Code works in large codebases. 2026-05-14.
+(<a class="xref" href="#ch08">8장</a>, 공급사 글) <a
+href="https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-20">Dmytro Ustynov. Beyond Human-Readable: Rethinking Software
+Engineering Conventions for the Agentic Development Era. arXiv
+2604.07502. 2026-04-08. (<a class="xref" href="#ch08">8장</a>) <a
+href="https://arxiv.org/abs/2604.07502" rel="noopener noreferrer" target="_blank">원문 보기</a></li>
+<li id="ref-21">Markus Borg 외. Code for Machines, Not Just Humans: Quantifying
+AI-Friendliness with Code Health Metrics. arXiv 2601.02200. 2026-01-05.
+(<a class="xref" href="#ch08">8장</a>) <a href="https://arxiv.org/abs/2601.02200" rel="noopener noreferrer" target="_blank">원문 보기</a></li>
+<li id="ref-22">.txt 기술 책임자. The bottleneck was never the code. 2026-04-29.
+(<a class="xref" href="#ch08">8장</a>·<a class="xref" href="#ch09">9장</a>) <a
+href="https://www.thetypicalset.com/blog/thoughts-on-coding-agents" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-23">Google Cloud DORA. ROI of AI-Assisted Software Development, v2026.1.
+2026. (<a class="xref" href="#ch09">9장</a>) <a href="https://dora.dev/ai/roi/report/" rel="noopener noreferrer" target="_blank">보고서 안내</a> ·
+<a
+href="https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/" rel="noopener noreferrer" target="_blank">2026-05
+보도</a></li>
+<li id="ref-24">Simon Willison. 바이브 코딩과 에이전트 엔지니어링에 관한 글.
+2026-05-06. (<a class="xref" href="#ch09">9장</a>) <a
+href="https://simonwillison.net/2026/May/6/vibe-coding-and-agentic-engineering/" rel="noopener noreferrer" target="_blank">원문
+보기</a></li>
+<li id="ref-25">Bun 개발팀. Bun 1.4 출시 글. 2026-08-20. (<a class="xref" href="#ch04">4장</a>·<a class="xref" href="#ch05">5장</a>, 뒤에 나온 기록)
+<a href="https://bun.com/blog/bun-v1.4" rel="noopener noreferrer" target="_blank">원문 보기</a></li>
+</ol>
+</section>
+<section id="ch010.xhtml_국내-사례" class="level3">
+<h3>국내 사례<a class="anchor" href="#ch010.xhtml_국내-사례" aria-label="이 제목 주소">#</a></h3>
+<p>본문에서는 국내 회사의 이름을 일반화했다. 원문을 직접 확인할 수
+있도록 공개된 글의 주소를 여기에 건다.</p>
+<ol start="26" type="1">
+<li id="ref-26">인사관리 서비스 회사의 ‘AI가 읽을 수 있는 코드베이스’ 연재
+1·2·3·5편, 2026-05-20~06-04 (<a class="xref" href="#ch07">7장</a>) <a
+href="https://flex.team/blog/2026/05/20/backend15/" rel="noopener noreferrer" target="_blank">1편</a> · <a
+href="https://flex.team/blog/2026/05/22/backend16/" rel="noopener noreferrer" target="_blank">2편</a> · <a
+href="https://flex.team/blog/2026/05/27/backend17/" rel="noopener noreferrer" target="_blank">3편</a> · <a
+href="https://flex.team/blog/2026/06/04/backend19/" rel="noopener noreferrer" target="_blank">5편</a></li>
+</ol>
+</section>
+<section id="ch010.xhtml_이어-읽을-책" class="level3">
+<h3>이어 읽을 책<a class="anchor" href="#ch010.xhtml_이어-읽을-책" aria-label="이 제목 주소">#</a></h3>
+<ul>
+<li>김상기, 「에이전트 성적표」: 합격선과 중단 기준, 평가 문항과
+채점기</li>
+<li>김상기, 「디지털 워커의 시대」: 조직 전체의 등록과 폐기 절차</li>
+</ul>
+</section>
+</section>
+</section>
+<footer class="site-foot">오류 제보: <a href="https://github.com/ksangki/trend-2026-05/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a> · CC BY-NC-SA 4.0 · <a href="#">맨 위로</a></footer>
+<script>
+(function(){
+var d=document,root=d.documentElement,bar=d.getElementById('read-progress');
+var toc=d.getElementById('reader-toc'),shade=d.getElementById('reader-shade'),bToc=d.getElementById('btn-toc');
+var sp=d.getElementById('reader-search'),bS=d.getElementById('btn-search'),inp=d.getElementById('reader-q'),res=d.getElementById('reader-res'),cnt=d.getElementById('reader-count');
+var bT=d.getElementById('btn-theme'),mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':!!(mq&&mq.matches)}
+function label(){bT.textContent=dark()?'밝게':'어둡게';bT.setAttribute('aria-label',dark()?'밝은 화면으로 바꾸기':'어두운 화면으로 바꾸기')}
+bT.onclick=function(){var t=dark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('book-theme',t)}catch(e){}label()};
+if(mq&&mq.addEventListener)mq.addEventListener('change',label);label();
+function setToc(o){toc.classList.toggle('open',o);shade.classList.toggle('open',o);bToc.setAttribute('aria-expanded',o?'true':'false')}
+bToc.onclick=function(){setToc(!toc.classList.contains('open'))};shade.onclick=function(){setToc(false)};
+toc.addEventListener('click',function(e){if(e.target.closest('a'))setToc(false)});
+var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),targets=links.map(function(a){return d.getElementById(a.getAttribute('href').slice(1))});
+var tick=false,last=-1;function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;
+ var h=root.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%';
+ var cur=-1;for(var i=0;i<targets.length;i++){if(targets[i]&&targets[i].getBoundingClientRect().top<120)cur=i}
+ for(var j=0;j<links.length;j++)links[j].classList.toggle('on',j===cur);
+ if(cur!==last&&cur>=0){last=cur;var a=links[cur],top=a.offsetTop,nb=toc.clientHeight;if(top<toc.scrollTop+40||top>toc.scrollTop+nb-60)toc.scrollTop=Math.max(0,top-nb/3)}})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+var idx=null;function build(){idx=[];[].forEach.call(d.querySelectorAll('section[id]'),function(s){
+ var hd=null,txt='';[].forEach.call(s.children,function(c){if(c.tagName==='SECTION'||c.classList.contains('alias'))return;
+  if(!hd&&/^H[1-6]$/.test(c.tagName)){hd=c;return}txt+=' '+c.textContent});
+ if(!hd)return;var ht='';[].forEach.call(hd.childNodes,function(n){if(!(n.classList&&n.classList.contains('anchor')))ht+=n.textContent});
+ idx.push({id:s.id,h:ht.trim(),t:txt.replace(/\s+/g,' ').trim()})})}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var q=inp.value.trim();res.innerHTML='';if(q.length<2){cnt.textContent='두 글자 이상 입력하면 소절 목록이 나옵니다.';return}
+ if(!idx)build();var ql=q.toLowerCase(),out=[],n=0;
+ for(var i=0;i<idx.length;i++){var e=idx[i],tl=e.t.toLowerCase(),p=tl.indexOf(ql),hh=e.h.toLowerCase().indexOf(ql)>=0;if(p<0&&!hh)continue;n++;
+  if(out.length>=60)continue;var sn='';if(p>=0){var a=Math.max(0,p-40);sn=(a>0?'…':'')+esc(e.t.slice(a,p))+'<mark>'+esc(e.t.substr(p,q.length))+'</mark>'+esc(e.t.slice(p+q.length,p+q.length+60))+'…'}
+  out.push('<li><a href="#'+encodeURIComponent(e.id)+'"><b>'+esc(e.h)+'</b>'+sn+'</a></li>')}
+ cnt.textContent=n?('일치하는 소절 '+n+'곳'+(n>60?' (앞 60곳만 보입니다)':'')):'일치하는 소절이 없습니다.';res.innerHTML=out.join('')}
+var tm;inp.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,150)});
+function setS(o){sp.classList.toggle('open',o);bS.setAttribute('aria-expanded',o?'true':'false');if(o){inp.focus();inp.select()}}
+bS.onclick=function(){setS(!sp.classList.contains('open'))};
+res.addEventListener('click',function(e){if(e.target.closest('a'))setS(false)});
+var shut=[];addEventListener('beforeprint',function(){shut=[].filter.call(d.querySelectorAll('details.toc-part:not([open])'),function(x){x.open=true;return true})});
+addEventListener('afterprint',function(){shut.forEach(function(x){x.open=false});shut=[]});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'){setS(false);setToc(false)}
+ else if(e.key==='/'&&!/INPUT|TEXTAREA/.test((d.activeElement||{}).tagName||'')){e.preventDefault();setS(true)}});
+})();
+</script>
+</body>
+</html>

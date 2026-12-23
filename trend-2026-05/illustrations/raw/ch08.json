@@ -1,0 +1,11 @@
+{
+ "prompt": "Hand-painted gouache editorial illustration for a thoughtful business book, landscape 3:2. Simple shapes, visible brush texture, generous empty space, one clear focal idea. Limited palette: moss green, pale sage, warm cream paper, dark forest ink, with a single burgundy-rose accent. Soft May morning light, quiet mood. The figure is an anonymous ordinary Korean person with a simple face, seen from the side or back. No robots. Absolutely no text: no letters, numbers, logos, signs or watermarks; papers and tags are blank.\n\nScene: One solitary man stands in front of a wide clean wooden desk, seen from behind, looking down at one single blank sheet of paper on it. On the floor beside the desk stands one closed burgundy box with its lid on. Large window, plain wall. Nobody else.\n\nGenerate exactly one landscape image (3:2).",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 1216,
+ "height": 832,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 1513948775,
+ "init": null,
+ "engine": "drawthings"
+}
