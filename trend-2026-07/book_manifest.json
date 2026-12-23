@@ -1,0 +1,33 @@
+{
+ "title": "이해가 따라잡을 때까지",
+ "subtitle": "읽지 못한 코드와 결정 앞에서 기다릴 곳을 정하는 법",
+ "author": "김상기",
+ "language": "ko",
+ "version": "0.1.0",
+ "pub_date": "2026-12-23",
+ "identifier": "urn:uuid:eb93b674-1010-4b4c-92e4-d9e4e24e7c54",
+ "genre": "tech-book",
+ "delegation_mode": "production",
+ "license": "CC BY-NC-SA 4.0",
+ "harness_version": "2.5.1",
+ "slug": "trend-2026-07",
+ "theme": {
+  "light_accent": "#2b56a8",
+  "dark_accent": "#f0a873",
+  "figures": {
+   "paper": "#f7f8fb",
+   "card": "#fdfdff",
+   "line": "#d3d9e6",
+   "ink": "#18233a",
+   "muted": "#58627a",
+   "accent": "#2b56a8",
+   "accent_soft": "#dbe5f7",
+   "second": "#a34a17",
+   "second_soft": "#fbe6d3"
+  }
+ },
+ "cover_alt": "여름 저녁 강가의 짓다 만 돌탑과, 등불 곁에 앉아 빈 종이를 펼쳐 보는 사람을 그린 표지",
+ "description": "2026년 7월에 공개된 글과 사고 기록을 바탕으로, 만드는 속도를 이해가 따라가지 못할 때 어디서 기다릴지 정하는 법을 정리한 책",
+ "repo_url": "https://github.com/ksangki/trend-2026-07",
+ "site_url": "https://ksangki.github.io/trend-2026-07/"
+}

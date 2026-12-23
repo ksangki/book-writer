@@ -1,0 +1,11 @@
+{
+ "prompt": "Hand-painted gouache editorial illustration, portrait 2:3 composition. Visible brush texture, simple shapes, limited palette of deep summer blue, dusk violet-grey, warm off-white and one glowing apricot-orange accent. The upper half is completely empty, a plain dark blue summer evening sky. Absolutely no text, no letters, no numbers, no logos. Lower half: a tall unfinished round stone tower on a river bank, its top storey still incomplete with simple wooden scaffolding. In the foreground on the grassy bank, one person sits on the ground seen from behind, a glowing apricot lantern beside them, holding an open blank sheet of paper on their lap and looking at it. The person is clearly visible, about one fifth of the picture height. Only one person.",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 832,
+ "height": 1216,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 332511874,
+ "init": null,
+ "engine": "drawthings"
+}

@@ -1,0 +1,11 @@
+{
+ "prompt": "Hand-painted gouache editorial illustration, portrait 2:3 composition. Visible brush texture, simple shapes, limited palette of deep summer blue, dusk violet-grey, warm off-white and one glowing apricot-orange accent. The upper half is completely empty, a plain dark blue summer evening sky. Absolutely no text, no letters, no numbers, no logos. Lower half: a broad unfinished round stone tower beside a calm river, its top storey still incomplete with simple wooden scaffolding, seen from a distance. At its foot, one tiny solitary person with a glowing apricot lantern bends over a large blank sheet of paper on the ground. Nobody else.",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 832,
+ "height": 1216,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 1101533713,
+ "init": null,
+ "engine": "drawthings"
+}
