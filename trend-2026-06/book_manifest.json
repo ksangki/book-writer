@@ -1,0 +1,28 @@
+{
+ "title": "모델이 바뀌어도 남는 것",
+ "subtitle": "AI 바깥에 지어 두는 지시, 검증, 약속",
+ "author": "김상기",
+ "language": "ko",
+ "version": "0.1.0",
+ "pub_date": "2026-12-23",
+ "identifier": "urn:uuid:d4dac922-19c2-45f1-87eb-a1977bb41e6c",
+ "genre": "tech-book",
+ "delegation_mode": "production",
+ "license": "CC BY-NC-SA 4.0",
+ "harness_version": "2.5.1",
+ "slug": "trend-2026-06",
+ "theme": {
+  "light_accent": "#57409a", "dark_accent": "#c3b0f0",
+  "figures": {
+   "paper": "#f7f5fa", "card": "#fefdff", "line": "#d6cfe2", "ink": "#221c33", "muted": "#645c78",
+   "accent": "#57409a", "accent_soft": "#e2daf3", "second": "#8a6200", "second_soft": "#fbefc4"
+  },
+  "deck": {
+   "bg": "#1a1429", "panel": "#251d39", "line": "#43385f", "accent": "#f0cf5a", "accent_d": "#8a6200",
+   "glow": "#33284f", "muted": "#b3a9c8", "dim": "#857a9e"
+  }
+ },
+ "cover_alt": "비 갠 정원에서 보랏빛 수국 사이에 서 있는 빈 나무 격자 틀과 발치의 노란 꽃을 그린 표지",
+ "description": "2026년 6월에 공개된 기록으로 살핀, 모델이 사라지거나 바뀌어도 팀에 남는 지시와 검증과 약속을 짓는 법",
+ "repo_url": "https://github.com/ksangki/trend-2026-06"
+}

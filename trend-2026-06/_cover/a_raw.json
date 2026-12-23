@@ -1,0 +1,11 @@
+{
+ "prompt": "Two-color linocut woodblock print book cover illustration, portrait 2:3 composition. Bold carved outlines, visible gouge marks, slightly uneven ink, flat shapes, limited palette of hydrangea violet, deep indigo, pale lavender, warm cream paper, with lemon-yellow accents. Absolutely no text, no letters, no numbers, no logos, no signs. No people. The upper half is completely empty: a plain flat pale cream rainy sky with nothing in it. Lower half: a sturdy empty wooden garden trellis frame standing in the middle of a garden after the rain, the frame itself empty with only a few cut lemon-yellow flowers at its foot, and full round violet hydrangea bushes growing on both sides. Small puddles on the ground.",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 832,
+ "height": 1216,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 1991493299,
+ "init": null,
+ "engine": "drawthings"
+}

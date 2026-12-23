@@ -1,0 +1,11 @@
+{
+ "prompt": "Two-color linocut woodblock print book cover illustration, portrait 2:3 composition. Bold carved outlines, visible gouge marks, slightly uneven ink, flat shapes, limited palette of hydrangea violet, deep indigo, pale lavender, warm cream paper, with lemon-yellow accents. Absolutely no text, no letters, no numbers, no logos, no signs. No people. The upper half is completely empty: a plain flat deep violet night sky with nothing in it. Lower half: a small wooden greenhouse frame without glass, warm lemon-yellow light glowing inside it, a wooden workbench with a few clay pots inside, violet hydrangea bushes around it, light rain and wet ground.",
+ "negative_prompt": "text, letters, numbers, words, caption, logo, watermark, signature, deformed hands, extra fingers",
+ "width": 832,
+ "height": 1216,
+ "steps": 4,
+ "guidance_scale": 1.0,
+ "seed": 1683226224,
+ "init": null,
+ "engine": "drawthings"
+}
