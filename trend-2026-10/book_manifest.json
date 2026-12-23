@@ -1,0 +1,40 @@
+{
+ "title": "에이전트가 여럿이 되면",
+ "subtitle": "나눌 때, 넘길 때, 연결할 때 사람이 정할 것",
+ "author": "김상기",
+ "language": "ko",
+ "version": "0.1.0",
+ "pub_date": "2026-12-23",
+ "identifier": "urn:uuid:fa01c712-d233-437a-9400-bdbe84e76774",
+ "genre": "tech-book",
+ "delegation_mode": "production",
+ "license": "CC BY-NC-SA 4.0",
+ "harness_version": "2.5.1",
+ "slug": "trend-2026-10",
+ "theme": {
+  "figures": {
+   "paper": "#faf6f0",
+   "card": "#fffdfa",
+   "line": "#e2d6c6",
+   "ink": "#1b2436",
+   "muted": "#5f6678",
+   "accent": "#23406b",
+   "accent_soft": "#dbe4f1",
+   "second": "#b8501f",
+   "second_soft": "#fae1d0"
+  },
+  "deck": {
+   "bg": "#141d30",
+   "panel": "#1d2942",
+   "line": "#34435f",
+   "accent": "#ee8a4e",
+   "accent_d": "#b8501f",
+   "glow": "#26365a",
+   "muted": "#a9b3c6",
+   "dim": "#76829a"
+  }
+ },
+ "cover_alt": "늦가을 추수가 끝난 논의 여러 갈래 물길 앞에서 작은 나무 수문을 고르는 사람을 그린 표지",
+ "description": "2026년 10월에 알려진 일을 바탕으로, 업무용 AI 에이전트가 여럿이 될 때 나누고 넘기고 연결하는 자리에서 사람이 정할 것을 정리한 책",
+ "repo_url": "https://github.com/ksangki/trend-2026-10"
+}
