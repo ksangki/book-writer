@@ -1,0 +1,56 @@
+{
+  "title": "코드 너머에서 에이전트 성적표까지",
+  "subtitle": "15권으로 이어 읽는 2026년 AI 전환",
+  "author": "김상기",
+  "language": "ko",
+  "version": "1.1.1",
+  "pub_date": "2027-01-01",
+  "identifier": "urn:uuid:0808adcf-1c9c-4ede-8c12-528c8c04b25a",
+  "description": "2026년 4월 말부터 10월 말까지 같은 저자의 이름으로 나온 15권을 쓰인 순서대로 이어 읽는 종합편이다. 책 한 권씩 요약을 늘어놓지 않고, 앞 책이 끝에 남긴 질문과 뒤 책이 첫머리에서 받은 문장을 나란히 놓아 무엇이 이어지고 무엇이 바뀌었는지를 따라간다. 봄에는 코드를 AI가 짜면 사람은 무엇으로 남는지를 묻고, 6~8월에는 안에서 만들고 재는 일을, 9월에는 현장의 에이전트를 거두고 퍼뜨리는 일을, 10월에는 맡긴 뒤 무엇을 책임지고 무엇으로 재는지를 묻는다. 검증, 레일, 신분, 숫자, 끝, 사람의 일이라는 여섯 흐름이 어디서 방향을 틀었는지를 바뀐 순서 그대로 보여 주고, 확인된 것과 아직 재지 못한 것을 가른다. 장마다 끝에는 원래 책으로 건너가는 안내를 둔다.",
+  "cover_image": "cover.png",
+  "cover_alt": "짙은 남색 천 위에 낡은 양장본들이 부채꼴로 이어 서 있고, 맨 앞의 펼친 책에는 체크 표시가 셋 있는 표와 연필이 놓인 그림. 위쪽에 제목 「코드 너머에서 에이전트 성적표까지」, 부제, 저자 김상기",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "license": "CC BY-NC-SA 4.0",
+  "rights": "© 2026 김상기. Licensed under CC BY-NC-SA 4.0",
+  "harness_version": "2.1.2",
+  "edition_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-07",
+      "note": "초판 (저자 검토 전 초안 판본)"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-07",
+      "note": "외부 편집 검토 반영(교정 6건·문장 8곳·승인율 통일), 삽화 4점 추가; 권수를 열다섯 권으로(「들이는 사람들」 연말 공개 예정), 9장 소개로 축약, 그림 16점 재작도; 표지 교체(외부 검토자 시안 채택); 권수·기간을 아라비아 숫자로 통일(15권, 7권, 3주)"
+    },
+    {
+      "version": "1.1.1",
+      "date": "2027-01-01",
+      "note": "문체 교정판. 본문 표현과 문장 흐름을 다듬었습니다."
+    }
+  ],
+  "repo_url": "https://github.com/ksangki/beyond-code-to-scorecard",
+  "web_url": "https://ksangki.github.io/beyond-code-to-scorecard/",
+  "theme": {
+    "figures": {
+      "paper": "#F6F4EF",
+      "card": "#FFFFFF",
+      "line": "#BCC3CE",
+      "ink": "#17233A",
+      "muted": "#5A6478",
+      "accent": "#9C5C08",
+      "accent_soft": "#F6E4C4",
+      "second": "#2F4B73",
+      "second_soft": "#E2E8F1"
+    }
+  },
+  "web_videos": [
+    {
+      "src": "media/opening.mp4",
+      "poster": "media/opening.jpg",
+      "caption": "발표 오프닝 영상 (90초)"
+    }
+  ]
+}
