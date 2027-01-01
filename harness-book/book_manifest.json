@@ -1,0 +1,100 @@
+{
+  "title": "하네스로 일한다",
+  "subtitle": "되풀이되는 지식 업무를 에이전트에게 맡기는 구조를 만들고 고쳐 가는 법",
+  "author": "김상기",
+  "language": "ko",
+  "version": "1.0.1",
+  "pub_date": "2027-01-01",
+  "identifier": "urn:uuid:74ac3899-cd2c-4117-ad8b-6d0edc90d198",
+  "description": "보고서·문서·검토·교육 자료처럼 되풀이되는 지식 업무를 에이전트에게 맡기는 구조, 곧 하네스를 만들고 쓰면서 고쳐 가는 법을 다룬다. 사례는 책을 쓰는 하네스 하나다. 원작자 Toby Lee의 공개 저장소(tobyilee/book-writer, MIT)에서 시작해 저자의 fork까지 33개 버전(원작자 18, 저자 15, 2026-12-12 기준)의 변경 이력과 사유 칸을 따라가며, 역할 나누기, 셀 수 있는 규칙의 검사화, 외부 기준과 새 눈으로 하는 검수, 실패에서 규칙과 도구로 자라는 순서, 외부 모델이 다듬은 문장의 뜻 대조, 모델이 바뀔 때 덜어 내기를 빌더의 몫으로 정리한다. 결과에 이름을 거는 맡기는 사람에게는 브리프·계획 승인·공개 결정과 한 달 한 번의 직접 읽기를, 조직에는 고칠 권한과 외부 전송 기준을 남긴다. 원작자 작업과 저자 작업은 버전 번호로 나눴고, 근거와 이 책의 추론·제안을 문장 단위로 구분했다. 장마다 도구 하나, 11개를 붙였다. 이 책도 같은 하네스로 만들었다.",
+  "cover_image": "cover.png",
+  "cover_alt": "「하네스로 일한다」 표지. 짙은 자줏빛 밤 사무실 위쪽에 크림색 큰 제목과 부제, 저자 김상기가 있다. 아래에는 뒷모습의 한 사람이 벽 보드에 카드들을 실로 이어 붙이고 있고, 여러 갈래의 카드가 단계마다 집게로 묶이며 오른쪽 한 줄로 모인다. 앞쪽 책상에는 스탠드 불빛과 모니터 두 대가 있다.",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "license": "CC BY-NC-SA 4.0",
+  "harness_version": "2.4.7",
+  "rights": "© 2026 김상기. Licensed under CC BY-NC-SA 4.0",
+  "slug": "harness-book",
+  "theme": {
+    "figures": {
+      "paper": "#fbf7f2",
+      "card": "#fffdfa",
+      "line": "#ddd2dc",
+      "ink": "#2a2033",
+      "muted": "#6f6479",
+      "accent": "#d4604a",
+      "accent_soft": "#f7ddd5",
+      "second": "#5b4470",
+      "second_soft": "#ebe3f0"
+    },
+    "note": "figures는 그림(figures/figlib.py) 팔레트. light/dark_accent와 deck은 site-builder가 표지(종이색 바탕·짙은 자주 제목·주홍 죔쇠)를 보고 채웠다.",
+    "light_accent": "#b2482f",
+    "dark_accent": "#ec8f78",
+    "deck": {
+      "bg": "#1d1625",
+      "panel": "#271e31",
+      "line": "#3d3049",
+      "accent": "#e9826a",
+      "accent_d": "#c0583f",
+      "glow": "#2c2238",
+      "figbg": "#fbf7f2"
+    }
+  },
+  "site_url": "https://ksangki.github.io/harness-book/",
+  "site_url_status": "후보, 미공개(2026-12-12). 공개는 저자 요청 시에만",
+  "share_description": "되풀이되는 지식 업무를 에이전트에게 맡기는 구조(하네스)를 만들고 고쳐 가는 법. 책 쓰는 하네스 하나의 33개 버전 변경 이력을 따라가며 빌더·맡기는 사람·조직의 몫을 4부 11장과 도구 11개로 정리했다.",
+  "web_paths": [
+    {
+      "label": "빌더 코스",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "note": "하네스를 처음 그리는 데서 고쳐 가는 습관까지"
+    },
+    {
+      "label": "맡기는 사람 코스",
+      "chapters": [
+        1,
+        2,
+        9,
+        10,
+        11,
+        5,
+        7
+      ],
+      "note": "쥐어야 할 자리부터, 그다음 검수와 외부 모델 대조"
+    }
+  ],
+  "web_videos": [
+    {
+      "id": "opening-video",
+      "src": "media/opening.mp4",
+      "poster": "media/opening.jpg",
+      "caption": "발표 오프닝 영상 · 86초",
+      "label": "발표 오프닝 영상"
+    },
+    {
+      "id": "talk-video",
+      "src": "media/talk.mp4",
+      "poster": "media/talk.jpg",
+      "track": "media/talk.vtt",
+      "caption": "12분 요약 발표 (슬라이드 31장 내레이션, 부 구분 4장) · 내레이션 음성: Microsoft Edge 읽어 주기(ko-KR-Hyunsu)",
+      "label": "12분 요약 발표"
+    }
+  ],
+  "edition_history": [
+    {
+      "version": "1.0.1",
+      "date": "2027-01-01",
+      "note": "문체 교정판. 본문 표현과 문장 흐름을 다듬었습니다."
+    }
+  ]
+}
