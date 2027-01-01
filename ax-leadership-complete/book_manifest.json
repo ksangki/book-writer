@@ -1,0 +1,146 @@
+{
+  "title": "코드 너머 AX 리더십 완성",
+  "subtitle": "에이전트에게 맡기는 나, 팀을 이끄는 팀장, 제도를 정하는 임원",
+  "author": "김상기",
+  "language": "ko",
+  "version": "1.3.1",
+  "pub_date": "2027-01-01",
+  "identifier": "urn:uuid:7d8f34cc-bf1a-498b-8724-8d295faf0eba",
+  "description": "AI 없이는 일이 돌지 않는 조직에서 리더는 무엇을 하는가. 이 책은 그 질문을 일곱 가지로 나눠, 부마다 에이전트에게 일을 맡기는 실무자, 사람과 에이전트가 섞인 팀을 이끄는 팀장, 그 팀들이 굴러갈 제도를 정하는 임원의 자리에서 차례로 다룬다. 맡길 일을 고르는 일, 에이전트의 결과를 확인하는 일, 아낀 시간과 도운 일을 성과로 잇는 일, 기록하고 밝히고 결과로 평가하는 일, 조직 에이전트와 결정을 기록하는 일, 다음 리더를 기르는 일이다. 장마다 다음 주에 쓸 도구를 하나씩 두었고 부록에 자리별 시작 순서와 함께 모았다. 근거가 있는 부분과 이 책의 제안을 문장 단위로 나눠 적었다.",
+  "cover_image": "cover.png",
+  "cover_alt": "짙은 남색과 보라색 저녁 하늘 아래 유리 사무실 건물의 세 층에만 따뜻한 불이 켜져 있다. 맨 아래층에서는 한 사람이 화면 앞 책상에 앉아 있고, 가운데 층에서는 네 사람이 탁자에 모여 있으며, 맨 위층은 긴 탁자와 빈 의자가 놓인 빈 회의실이다. 위쪽에 「코드 너머」, 제목 「AX 리더십 완성」과 부제, 저자 김상기",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "license": "CC BY-NC-SA 4.0",
+  "rights": "© 2026 김상기. Licensed under CC BY-NC-SA 4.0",
+  "harness_version": "2.4.0",
+  "repo_url": "https://github.com/ksangki/beyond-code-ax-leadership",
+  "theme": {
+    "figures": {
+      "paper": "#F4F5F8",
+      "card": "#FFFFFF",
+      "line": "#B8BFCE",
+      "ink": "#141C3C",
+      "muted": "#5C6582",
+      "accent": "#A87814",
+      "accent_soft": "#F5E9CC",
+      "second": "#22315F",
+      "second_soft": "#E2E6F0"
+    },
+    "deck": {
+      "bg": "#0c1433",
+      "panel": "#141e45",
+      "line": "#2a3766",
+      "text": "#f1ede2",
+      "muted": "#a9b1cc",
+      "dim": "#7581a6",
+      "accent": "#e8b84c",
+      "accent_d": "#b98a2c",
+      "cream": "#f4ecd8",
+      "glow": "#18234f",
+      "figbg": "#f4f5f8"
+    }
+  },
+  "edition_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-14",
+      "note": "초판 초안"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-14",
+      "note": "장 사이에 반복되던 연구 설명을 정리하고 흐름을 다듬음"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-11-14",
+      "note": "같은 자리에서 이어지는 장 여섯 쌍을 합쳐 23장으로 다듬고, 결정을 다시 보는 때를 결정마다 정하도록 바꿈. 반복된 설명과 AI 투 문장을 정리"
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-11-14",
+      "note": "부록 A에 도구 29개를 웹에서 채우는 점검표 안내와 도구마다 「웹에서 채우기」 링크를 더함"
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-11-21",
+      "note": "전체 문체를 다시 보고 장 사이에 되풀이되던 연구 설명과 같은 틀의 근거 공백 고지, 한 소절에 몰린 끝맺음, 겹치거나 물음이 이어지던 소절 제목을 정리함. 내용·수치는 그대로"
+    },
+    {
+      "version": "1.3.1",
+      "date": "2027-01-01",
+      "note": "문체 교정판. 본문 표현과 문장 흐름을 다듬었습니다."
+    }
+  ],
+  "web_videos": [
+    {
+      "src": "media/opening.mp4",
+      "poster": "media/opening.jpg",
+      "caption": "100초로 보는 이 책 · 소개 영상 · 내레이션 음성: Microsoft Edge 읽어 주기(ko-KR-Hyunsu)",
+      "label": "소개 영상"
+    },
+    {
+      "src": "media/talk.mp4",
+      "poster": "media/talk.jpg",
+      "track": "media/talk.vtt",
+      "caption": "15분 요약 발표 · 슬라이드 39장 · 자막 있음 · 내레이션 음성: Microsoft Edge 읽어 주기(ko-KR-Hyunsu)",
+      "label": "발표 영상"
+    }
+  ],
+  "web_links": [
+    {
+      "href": "tools/",
+      "text": "도구 29개"
+    },
+    {
+      "href": "reviews/",
+      "text": "AI 서평"
+    }
+  ],
+  "hero_note": "계속 고쳐 가는 책입니다. 지금은 저자가 원고 전문을 검토하기 전의 초안 판본이고, 고친 내용은 <a href=\"#changelog\">변경 이력</a>에 남깁니다.",
+  "share_description": "에이전트에게 맡기는 나, 팀을 이끄는 팀장, 제도를 정하는 임원. AI 없이는 일이 돌지 않는 조직의 리더십을 7부 23장과 도구 29개로 정리한 책. 웹에서 무료로 읽는다.",
+  "web_paths": [
+    {
+      "label": "실무자 코스",
+      "chapters": [
+        3,
+        4,
+        8,
+        9,
+        11,
+        15,
+        21
+      ],
+      "note": "직함 없이 에이전트에게 일을 맡기는 자리"
+    },
+    {
+      "label": "팀장 코스",
+      "chapters": [
+        1,
+        5,
+        6,
+        7,
+        10,
+        12,
+        16,
+        18,
+        22
+      ],
+      "note": "사람과 에이전트가 섞인 팀을 이끄는 자리"
+    },
+    {
+      "label": "임원·HR 코스",
+      "chapters": [
+        2,
+        13,
+        14,
+        17,
+        19,
+        20,
+        23
+      ],
+      "note": "그 팀들이 굴러갈 제도를 정하는 자리"
+    }
+  ]
+}
