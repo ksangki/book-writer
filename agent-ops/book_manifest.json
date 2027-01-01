@@ -1,0 +1,68 @@
+{
+  "title": "에이전트와 함께 일한 뒤에 남는 일",
+  "subtitle": "점검하고, 바꾸고, 내리는 법",
+  "author": "김상기",
+  "language": "ko",
+  "version": "0.1.1",
+  "pub_date": "2027-01-01",
+  "identifier": "urn:uuid:60678407-aa84-45a4-9163-35dc986116ea",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "license": "CC BY-NC-SA 4.0",
+  "harness_version": "2.5.1",
+  "slug": "agent-ops",
+  "theme": {
+    "figures": {
+      "paper": "#f5f8f7",
+      "card": "#fdfefe",
+      "line": "#cfdbd8",
+      "ink": "#17282a",
+      "muted": "#55686a",
+      "accent": "#0f6e6a",
+      "accent_soft": "#d3eae6",
+      "second": "#b4552b",
+      "second_soft": "#f8e4d8"
+    },
+    "deck": {
+      "bg": "#0e1e21",
+      "panel": "#152a2e",
+      "line": "#2b464a",
+      "accent": "#e58e5f",
+      "accent_d": "#b4552b",
+      "glow": "#1c3a3f",
+      "muted": "#a3b7b8",
+      "dim": "#748b8d"
+    }
+  },
+  "cover_alt": "해 질 녘 작업대에 펼친 빈 공책, 작은 태엽 장치, 열쇠, 켜진 주황색 스탠드를 그린 표지",
+  "description": "업무용 AI 에이전트를 연 뒤에 남는 일, 곧 점검하고 바꾸고 내리는 법을 공개 사례로 정리한 책",
+  "repo_url": "https://github.com/ksangki/agent-ops",
+  "web_videos": [
+    {
+      "src": "media/opening.mp4",
+      "poster": "media/opening.jpg",
+      "caption": "발표 오프닝 영상 (75초, 내레이션 없이 화면 글자와 합성 음악)",
+      "label": "발표 오프닝 영상"
+    },
+    {
+      "src": "media/talk.mp4",
+      "poster": "media/talk.jpg",
+      "track": "media/talk.vtt",
+      "caption": "발표 영상 (13분, 슬라이드 35장 요약) · 내레이션 음성: Microsoft Edge 읽어 주기(ko-KR-Hyunsu)",
+      "label": "발표 영상"
+    },
+    {
+      "src": "media/promo.mp4",
+      "poster": "media/promo.jpg",
+      "caption": "홍보 영상 (22초)",
+      "label": "홍보 영상"
+    }
+  ],
+  "edition_history": [
+    {
+      "version": "0.1.1",
+      "date": "2027-01-01",
+      "note": "문체 교정판. 본문 표현과 문장 흐름을 다듬었습니다."
+    }
+  ]
+}
