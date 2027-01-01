@@ -1,0 +1,47 @@
+{
+  "title": "조직 에이전트 2027",
+  "subtitle": "AI가 먼저 말을 거는 해, 조직은 무엇을 맡기고 무엇을 지키는가",
+  "author": "김상기",
+  "language": "ko",
+  "version": "1.1.3",
+  "pub_date": "2027-01-01",
+  "identifier": "urn:uuid:7b779e81-80d8-4b31-908d-59e400b44047",
+  "description": "2026년 가을, 먼저 말을 거는 에이전트가 잇달아 나오고 직원 누구나 에이전트를 만들 수 있게 됐다. 이 책은 2027년에 조직이 마주할 AX 의제를 연감 형식으로 정리한다. 개인 비서를 나눠 주는 것과 조직의 맥락·신원·승인을 가진 조직 에이전트를 두는 것은 무엇이 다른지, 로컬과 클라우드 사이의 처리 위치와 한국의 제도 일정은 그 결정을 어떻게 바꾸는지, 확산은 넓은데 성과는 왜 제자리인지, SaaS는 사라지는지를 의제마다 2026년 10월까지 확인된 사실, 조직이 정할 것, 2027년에 대한 가설 카드로 나눠 다룬다. 가설 카드 33장은 2027년 말 점검표로 모았다.",
+  "cover_image": "cover.png",
+  "cover_alt": "밝은 아이보리 바탕 위쪽에 짙은 청록색으로 '조직 에이전트', 테라코타색 큰 숫자 '2027', 그 아래 부제 'AI가 먼저 말을 거는 해, 조직은 무엇을 맡기고 무엇을 지키는가'가 적혀 있다. 아래에는 여러 층으로 나뉜 업무 공간을 단면으로 그린 건물이 있고, 사람들이 일하는 사무 공간과 서버실, 자료실, 클라우드를 담은 방이 문서가 오가는 컨베이어로 이어진다. 맨 아래에 저자 김상기.",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "license": "CC BY-NC-SA 4.0",
+  "harness_version": "2.1.0",
+  "repo_url": "https://github.com/ksangki/org-agent-2027",
+  "theme": {
+    "light_accent": "#B5482A",
+    "dark_accent": "#E0866A",
+    "deck": {
+      "bg": "#0F2C2D",
+      "panel": "#163B3C",
+      "line": "#2A5354",
+      "accent": "#C4532F",
+      "accent_d": "#9E3F22",
+      "glow": "rgba(196,83,47,0.28)"
+    },
+    "figures": {
+      "paper": "#F1EFE8",
+      "card": "#FFFFFF",
+      "line": "#C9CCC4",
+      "ink": "#12393A",
+      "muted": "#5E6B68",
+      "accent": "#C4532F",
+      "accent_soft": "#E8D3C8",
+      "second": "#2F6E6A",
+      "second_soft": "#D3E4E1"
+    }
+  },
+  "edition_history": [
+    {
+      "version": "1.1.3",
+      "date": "2027-01-01",
+      "note": "문체 교정판. 본문 표현과 문장 흐름을 다듬었습니다."
+    }
+  ]
+}
