@@ -1,0 +1,125 @@
+{
+  "title": "코드 너머의 현장",
+  "subtitle": "코드를 쓰지 않는 팀의 리더가 AI와 일을 나누는 법",
+  "author": "김상기",
+  "language": "ko",
+  "version": "1.0.1",
+  "pub_date": "2027-01-01",
+  "identifier": "urn:uuid:d0d49dd2-e8bb-4789-b1ea-8fedf92ca7b9",
+  "description": "코드를 쓰지 않는 팀, 곧 고객 상담·인사·재무·법무·마케팅·영업·구매·기획 팀의 리더가 AI와 일을 나누는 법을 다룬다. 앞 책 「코드 너머 AX 리더십 완성」이 비어 있다고 밝힌 비개발 현장을 공개된 증언 68건과 직군별 연구로 채우고, 실험 수치를 읽는 법, 정답 없는 문서·숫자 업무의 확인, 고객·지원자처럼 바깥 사람에게 닿는 일, 신입 육성을 4부 10장으로 차례로 다룬다. 장마다 다음 주에 쓸 도구를 하나씩 두고 도구마다 작성 시간과 상한을 적었으며, 10개를 모두 써도 팀장의 한 달 작성 시간은 약 1시간 33분이라는 계산을 붙였다. 처방마다 팀장이 할 수 있는 것과 IT·HR·임원이 정할 것을 나누고, 근거와 이 책의 제안을 문장 단위로 구분해 적었다.",
+  "cover_image": "cover.png",
+  "cover_alt": "짙은 남색 저녁 하늘 아래 어두운 건물 1층에 넓은 창 하나만 따뜻하게 불이 켜져 있다. 창 안에서는 헤드셋을 쓴 상담원, 계산기와 서류를 둔 사람, 노트북 앞의 사람들이 일하고, 한 사람이 창가에 서서 종이 한 장을 들여다본다. 젖은 보도에 불빛이 비친다. 위쪽에 「코드 너머의」, 큰 제목 「현장」, 부제와 저자 김상기",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "license": "CC BY-NC-SA 4.0",
+  "harness_version": "2.4.0",
+  "theme": {
+    "figures": {
+      "paper": "#F4F5F8",
+      "card": "#FFFFFF",
+      "line": "#B8BFCE",
+      "ink": "#141C3C",
+      "muted": "#5C6582",
+      "accent": "#A87814",
+      "accent_soft": "#F5E9CC",
+      "second": "#22315F",
+      "second_soft": "#E2E6F0"
+    },
+    "deck": {
+      "bg": "#0c1433",
+      "panel": "#141e45",
+      "line": "#2a3766",
+      "text": "#f1ede2",
+      "muted": "#a9b1cc",
+      "dim": "#7581a6",
+      "accent": "#e8b84c",
+      "accent_d": "#b98a2c",
+      "cream": "#f4ecd8",
+      "glow": "#18234f",
+      "figbg": "#f4f5f8"
+    }
+  },
+  "edition_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-22",
+      "note": "초판 초안(자율 모드, 저자 검토 전)"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2027-01-01",
+      "note": "문체 교정판. 본문 표현과 문장 흐름을 다듬었습니다."
+    }
+  ],
+  "hero_note": "계속 고쳐 가는 책입니다. 지금은 저자가 원고 전문을 검토하기 전의 초안 판본이고, 고친 내용은 <a href=\"#changelog\">변경 이력</a>에 남깁니다.",
+  "share_description": "코드를 쓰지 않는 팀의 리더를 위한 AI 실무서. 상담·인사·재무·법무·마케팅 현장의 공개 증언 68건과 연구로, 확인 기준과 바깥 사람에게 닿는 일, 신입 육성, 팀 밖으로 가져갈 안건을 4부 10장과 도구 10개로 정리했다.",
+  "web_paths": [
+    {
+      "label": "고객 상담 코스",
+      "chapters": [
+        1,
+        5,
+        6,
+        10
+      ],
+      "note": "고객 상담·콜센터 팀"
+    },
+    {
+      "label": "인사·채용 코스",
+      "chapters": [
+        2,
+        7,
+        8,
+        10
+      ],
+      "note": "인사·채용 팀. 인사 담당자 본인의 검토 증언은 없다"
+    },
+    {
+      "label": "마케팅·영업 코스",
+      "chapters": [
+        2,
+        4,
+        7,
+        10
+      ],
+      "note": "마케팅·영업 팀. 영업은 근거가 얇다"
+    },
+    {
+      "label": "재무·구매 코스",
+      "chapters": [
+        3,
+        8,
+        9,
+        10
+      ],
+      "note": "재무·회계, 구매·운영 팀. 구매 증언은 보고서 한 건뿐"
+    },
+    {
+      "label": "법무·기획 코스",
+      "chapters": [
+        3,
+        4,
+        8,
+        10
+      ],
+      "note": "법무·컴플라이언스, 기획·사무 팀"
+    }
+  ],
+  "web_links": [],
+  "web_paths_title": "직군별로 읽기",
+  "web_videos": [
+    {
+      "src": "media/opening.mp4",
+      "poster": "media/opening.jpg",
+      "caption": "90초로 보는 이 책 · 소개 영상 · 내레이션 음성: Microsoft Edge 읽어 주기(ko-KR-Hyunsu)"
+    },
+    {
+      "src": "media/talk.mp4",
+      "poster": "media/talk.jpg",
+      "track": "media/talk.vtt",
+      "caption": "발표 영상 (13분, 슬라이드 45장 요약) · 내레이션 음성: Microsoft Edge 읽어 주기(ko-KR-Hyunsu)",
+      "label": "발표 영상"
+    }
+  ],
+  "repo_url": "https://github.com/ksangki/ax-nondev-leader"
+}
