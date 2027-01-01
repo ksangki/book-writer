@@ -1,0 +1,68 @@
+{
+  "title": "에이전트가 읽는 문서",
+  "subtitle": "지침 파일·스킬·도구 설명을 쓰고, 검사하고, 고쳐 가는 법",
+  "author": "김상기",
+  "language": "ko",
+  "version": "1.0.1",
+  "pub_date": "2027-01-01",
+  "identifier": "urn:uuid:cdcf99c4-466f-4e5e-91b2-4f380b9f54b3",
+  "description": "CLAUDE.md·AGENTS.md 같은 지침 파일, 스킬과 역할 카드 같은 절차 문서, 도구·API 설명처럼 사람이 쓰고 에이전트가 작업할 때마다 다시 읽고 따르는 문서를 어떻게 쓰고, 검사하고, 고쳐 가는지 다룬다. 문서를 사람에게 하는 설명이 아니라 매번 다시 건네지는 작업 조건으로 보고, 갈래마다 언제 읽히는지에서 무엇을 쓸지를 끌어낸다. 적어 둔 지침이 맥락에 실렸는지부터 확인하는 순서, 연구가 갈린 지침 파일의 길이·문형, 본문보다 먼저 읽히는 설명 한 줄, 도구를 고르게 하는 설명과 고치게 하는 오류 메시지, 금지를 기계와 에이전트가 함께 읽는 목록으로 옮기는 법, 지침 파일 안에 쌓인 변경 이력의 무게, 기록값이 아닌 다시 측정한 값, 여러 도구 사이의 정본, 들어오고 나가는 지시문의 검사, 지침 한 줄의 리뷰와 승인을 4부 11장으로 정리했다. 사례는 원작자 Toby Lee의 공개 저장소(tobyilee/book-writer, MIT)에서 시작한 책 쓰기 하네스 하나이고, 원작자 작업과 저자 작업은 버전 번호로 나눴다. 근거와 이 책의 추론·제안·계산·관찰을 문장 단위로 구분했고, 처방은 빌더·팀 리더·조직의 몫으로 나눴다. 장마다 다음 주에 쓸 도구 하나, 11개를 붙였다. 이 책도 같은 하네스로 만들었다.",
+  "cover_image": "cover.png",
+  "cover_alt": "짙은 청록색 저녁 방에서 한 사람이 뒷모습으로 책상에 앉아, 모니터 앞에 펼쳐 둔 인쇄 문서 몇 장에 펜으로 줄을 긋고 있다. 왼쪽에는 황동 스탠드가 켜져 있고 창밖으로 저녁 도시가 보인다. 위쪽 왼편에 크림색 굵은 글씨로 제목 「에이전트가 읽는 문서」, 부제, 저자 김상기가 적혀 있다.",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "license": "CC BY-NC-SA 4.0",
+  "harness_version": "2.4.8",
+  "rights": "© 2026 김상기. Licensed under CC BY-NC-SA 4.0",
+  "slug": "agent-docs",
+  "theme": {
+    "figures": {
+      "paper": "#f5f8f7",
+      "card": "#fcfefd",
+      "line": "#d2dfdc",
+      "ink": "#18292d",
+      "muted": "#5b6d70",
+      "accent": "#167067",
+      "accent_soft": "#d6ebe7",
+      "second": "#8a5420",
+      "second_soft": "#f3e7d8"
+    },
+    "note": "figures는 그림(figures/figlib.py) 팔레트: 짙은 청록(먹물에 가까운 글자색) 위에 청록 강조, 둘째 색은 호박빛 갈색. 앞 책 「하네스로 일한다」의 자주·주홍과 겹치지 않게 골랐다. light/dark_accent는 같은 청록에서 잡았고, deck은 site-builder가 표지(짙은 청록 저녁 방·크림색 제목·황동 스탠드 불빛)를 보고 채웠다: 바탕은 표지의 짙은 청록, 강조는 스탠드의 황동빛.",
+    "light_accent": "#167067",
+    "dark_accent": "#6cc4b8",
+    "deck": {
+      "bg": "#0c1d1f",
+      "panel": "#13292b",
+      "line": "#27403f",
+      "accent": "#e2ad62",
+      "accent_d": "#b8843a",
+      "glow": "#16302f",
+      "figbg": "#f5f8f7"
+    }
+  },
+  "web_videos": [
+    {
+      "id": "opening-video",
+      "src": "media/opening.mp4",
+      "poster": "media/opening.jpg",
+      "caption": "발표 오프닝 영상 · 88초",
+      "label": "발표 오프닝 영상"
+    },
+    {
+      "id": "talk-video",
+      "src": "media/talk.mp4",
+      "poster": "media/talk.jpg",
+      "track": "media/talk.vtt",
+      "caption": "12분 요약 발표 (슬라이드 31장 내레이션, 부 구분 4장) · 내레이션 음성: Microsoft Edge 읽어 주기(ko-KR-Hyunsu)",
+      "label": "12분 요약 발표"
+    }
+  ],
+  "repo_url": "https://github.com/ksangki/agent-docs",
+  "edition_history": [
+    {
+      "version": "1.0.1",
+      "date": "2027-01-01",
+      "note": "문체 교정판. 본문 표현과 문장 흐름을 다듬었습니다."
+    }
+  ]
+}
