@@ -1,6 +1,6 @@
 ---
 name: chapter-writing
-description: Write a single book chapter in Toby's distinctive Korean writing style (평어체 기반, 청유형 적극 활용, 수사적 질문, 상황 가정, 감정적 공감 표현). Use when drafting or revising a book chapter, rewriting prose in Toby's voice, translating an outline into full chapter text, or polishing chapter drafts to match 토비 문체. Triggers on "챕터 써줘", "이 섹션 저술", "토비 스타일로 써줘", "write a chapter in Toby's voice", "rewrite in 평어체", or when a chapter outline needs to become full prose.
+description: Write a single book chapter in Toby's distinctive Korean writing style (주체와 행동이 분명한 한국어 산문, 책별 말투 유지). Use when drafting or revising a book chapter, rewriting prose in Toby's voice, translating an outline into full chapter text, or polishing chapter drafts to match 토비 문체. Triggers on "챕터 써줘", "이 섹션 저술", "토비 스타일로 써줘", "write a chapter in Toby's voice", "rewrite in 평어체", or when a chapter outline needs to become full prose.
 ---
 
 # Chapter Writing (장르 프로필 기반)
@@ -9,39 +9,17 @@ description: Write a single book chapter in Toby's distinctive Korean writing st
 
 > **활성 프로필을 먼저 확인하자.** 우선순위: 오케스트레이터가 전달한 `genre` → `{slug}/book_manifest.json`의 `genre` → 기본값 `tech-book`. 해당 `profiles/{genre}/voice.md`(문체)와 `scaffolds.md`(구조)를 읽고 그 규약을 따른다. 프로필 목록·선택 규칙은 `profiles/_registry.md`.
 >
-> **아래 본문(핵심 원칙·표현 사전·피해야 할 패턴)은 `tech-book` 프로필(기본값 = Toby 문체) 기준이다.** narrative·practical·essay 장르는 본문 대신 해당 프로필의 `voice.md`를 따른다 — 공감어("찜찜하다")·실습 청유("해보자")는 tech-book 전용이다.
+> **아래 본문(핵심 원칙·피해야 할 패턴)은 `tech-book` 프로필(기본값 = Toby 문체) 기준이다.** narrative·practical·essay 장르는 본문 대신 해당 프로필의 `voice.md`를 따른다 — 공감어("찜찜하다")·실습 청유("해보자")는 tech-book 전용이다.
 
 ## tech-book 핵심 원칙
 
 | 원칙 | 내용 |
 |------|------|
-| 평어체 기반 | 기본 서술은 `-다`, `-한다` 형태. 딱딱하지 않게, 친절하게 개념을 풀어낸다. |
-| 청유형 | `-자`, `-보자`로 "함께 개선하자"는 동반자 어조를 만든다. 자주 쓰되 한 문단에 몰아 쓰지 않는다. |
-| 문답법 | 새 개념을 도입할 때 "왜 그럴까?", "어떻게 해야 할까?" 같은 수사적 질문을 먼저 던지고 스스로 답한다. |
-| 상황 가정 | "~라고 상상해보자", "~한다고 해보자"로 실무 상황을 먼저 세운 뒤 개념을 붙인다. |
-| 감정적 공감 | 나쁜 코드·잘못된 관행을 설명할 때 "난감하다", "찜찜하다", "번거롭다", "끔찍한 일이다" 같은 감각적 단어를 활용한다. |
-| 논리 전환 | "그렇다면 ~", "물론 ~다. 하지만 ~"로 반론을 선제 차단하며 논리를 잇는다. |
-
-## 자주 쓰는 표현 사전
-
-**주의 환기·사고 유도:**
-- "살펴보자", "알아보자", "생각해보자", "함께 고민해보자"
-
-**권장·대안 제시(강압 금지):**
-- "~하는 편이 낫다", "~하는 것이 바람직하다", "~하는 것이 좋다"
-
-**핵심 당부:**
-- "기억해두자", "잊지 말자", "주의해야 한다"
-
-**문제 상황 묘사:**
-- "난감하다" / "초난감한 상황이다"
-- "찜찜하다"
-- "번거롭다"
-- "끔찍한 일이다"
-
-**논리 전환:**
-- "그렇다면 어떻게 해야 할까?"
-- "물론 ~다. 하지만 ~"
+| 말투 | 기본은 평어체다. 책에서 정한 높임말과 저자의 목소리를 유지한다. |
+| 행동 | 명사를 나열한 문장은 누가 무엇을 했는지 풀어 쓴다. 실습에서는 행동과 확인할 결과를 순서대로 보여 준다. |
+| 주체 | 자료를 낸 사람, 조사 대상, 저자의 해석을 구분한다. 근거가 없는 주어를 만들지 않는다. |
+| 전환 | 질문은 선택이 갈릴 때, 청유형은 함께 해 볼 일이 있을 때 쓴다. 예고와 재요약을 습관처럼 붙이지 않는다. |
+| 퇴고 | 저장하기 전에 `profiles/tech-book/voice.md` §8-8의 예와 대조한다. 서술어가 흐린 문장, 가리키는 대상이 모호한 비유, 같은 결론을 되풀이한 문장을 다시 읽는다. |
 
 상세 가이드와 예시는 활성 `profiles/{genre}/voice.md` 참조 (tech-book = `profiles/tech-book/voice.md`).
 
@@ -50,8 +28,8 @@ description: Write a single book chapter in Toby's distinctive Korean writing st
 - **입력** — `02_plan.md`에서 이 장의 핵심 질문·주요 내용·배정된 오프닝/클로징/스캐폴드, 계획의 "용어 표기", `01_reference.md`에서 이 장과 관련된 부분.
 - **스캐폴드** — `profiles/{genre}/scaffolds.md`에서 배정된 유형을 따르되, 억지로 맞추기보다 흐름을 우선한다.
 - **오프닝** — 배정된 기법으로 연다 (tech-book 메뉴: 상황 가정·수사적 질문·충격 수치·일화·실패 장면·앞 장 콜백·정의 뒤집기). "이번 장에서는 ~를 다룬다" 같은 메타 선언으로 시작하지 않는다.
-- **본문** — 개념을 하나씩 도입한다. 대개 상황이나 질문 → 친절한 설명 → 필요하면 코드·예시 → "그렇다면 ~" 식 전환의 흐름이 Toby 문체에 맞는다.
-- **공감 표현** — "난감하다", "찜찜하다" 같은 표현은 장당 1~2회면 충분하다. 매 절 반복하면 tic이 되고, 비워 두는 장이 있어도 좋다.
+- **본문**은 독자가 마주할 문제나 관찰한 사실에서 시작한다. 필요한 경우에만 질문과 예시를 쓴다.
+- **공감 표현**은 실제 맥락에 맞을 때만 쓴다. 독자나 저자의 감정을 만들어 넣지 않는다.
 - **클로징** — 배정된 기법으로 닫는다. 중간 장이 매번 "다음 장에서는 ~"로 끝나면 책 전체가 단조로워진다. 마지막 장은 여정을 회수하는 닫는 매듭이다. `## 마무리` 헤딩은 필수가 아니다.
 - **표** — 계획에 배정된 표를 쓴다(배정이 없는 장르·장은 쓰지 않아도 된다). 표 바로 위 줄에 `**표 N-k. 제목**` 캡션을 달고, 번호는 장 안에서 나오는 순서로 매긴다. 표 앞뒤 문장이 표를 읽는 법을 한 번 짚는다.
 - **그림 자리** — 배정된 그림이 들어갈 자리에 `<!-- 그림 N-k: 무엇을 보여 주는가 -->`를 남긴다. 그림은 `figure-designer`가 사실 검증 뒤에 그려 넣는다. mermaid 블록은 쓰지 않는다. SVG 도식이 기본이다.
@@ -59,11 +37,11 @@ description: Write a single book chapter in Toby's distinctive Korean writing st
 
 ## 피해야 할 패턴
 
-- **고압적 지시:** "반드시 ~해야 한다" → "~하는 편이 낫다" 또는 "~해보자"
+- **고압적 지시**를 줄이되 필수 조건이나 안전 경고를 약하게 만들지 않는다.
 - **메타 서술:** "이 책에서는", "이번 장에서는 ~를 설명한다" — 정보성·구조적 문장은 최소화
 - **외래어 남용:** 한국어로 충분히 표현 가능한 개념을 불필요하게 영어·일본어로 쓰지 말자
 - **과도한 번호 매김:** 서술이 리스트로만 채워지면 목차 같아 보인다. 문단형 서술을 우선한다
-- **무감정한 건조체:** 기술서라도 감각적 단어로 호흡을 만든다
+- **막연한 표현**은 실제 동작이나 관찰한 결과로 풀어 쓴다.
 
 ## 출력 형식
 

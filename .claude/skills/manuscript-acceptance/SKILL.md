@@ -45,6 +45,8 @@ description: Whole-book acceptance gate run by a fresh-context reviewer before E
    grep -nE "미해소" {slug}/factcheck_log.md {slug}/continuity_log.md 2>/dev/null
    ```
 5. (c)의 참고문헌 표본 대조, (d)의 voice·변주, (f)(g)를 판정한다. 말버릇 반복 횟수는 grep으로 센다.
+   - tech-book (d)는 `profiles/tech-book/voice.md` §8-8과 교정 로그를 대조한다. 서로 다른 장에서 되풀이되는 문장과 선별 교정한 대목의 앞뒤를 읽는다. 모호한 주체·비유나 중복 결론이 여러 장에서 독해를 방해하면 장과 문장을 근거로 기록한다. "것이다·셈이다·자리" 검색 건수만으로 차단하지 않는다.
+   - tech-book에서 교정 중 전망이 사실로 바뀌거나 조사의 주체·범위가 달라졌다면 (c)에서 원자료와 대조한다. 새 사실 오류는 문체 판정으로 넘기지 않는다.
 6. `05_acceptance.md`를 쓴다.
 
 ## 평결

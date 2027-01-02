@@ -1,11 +1,11 @@
 # Book Writer — AI 책 저술 자동화 하네스
 
-[![Version](https://img.shields.io/badge/harness-v2.5.1-blue.svg)](VERSION) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Books: CC BY-NC-SA 4.0](https://img.shields.io/badge/books-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![Version](https://img.shields.io/badge/harness-v2.6.1-blue.svg)](VERSION) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Books: CC BY-NC-SA 4.0](https://img.shields.io/badge/books-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 주제, 주요 내용, 대상 독자만 주면 리서치부터 EPUB 빌드까지 한 번에 수행하는 **에이전트 하네스**다. v1.3.0부터 **장르별 문체 프로필**을 지원한다 — 기술서(Toby 문체)·소설·실용서(요리/여행)·에세이. 장르는 자동 감지 후 확인하며, 기본값은 `tech-book`이다 (아래 [장르 프로필](#장르-프로필) 참고). 저자명은 기본값 `김상기`에서 원하는 값으로 바꿀 수 있다 (아래 [저자명 변경](#저자명-변경) 참고).
 
 - **Repo:** https://github.com/tobyilee/book-writer
-- **하네스 버전:** `v2.5.1` (단일 출처: 프로젝트 루트 [`VERSION`](VERSION). 변경 이력은 [CLAUDE.md](CLAUDE.md#변경-이력) 참조)
+- **하네스 버전:** `v2.6.1` (단일 출처: 프로젝트 루트 [`VERSION`](VERSION). 변경 이력은 [CLAUDE.md](CLAUDE.md#변경-이력) 참조)
 - **라이선스:** 하네스 코드는 **MIT** ([`LICENSE`](LICENSE)). 산출되는 책 콘텐츠 기본값은 **CC BY-NC-SA 4.0** — `book_manifest.json`의 `license` 필드로 책별 오버라이드 가능
 - **실행 환경:** [Claude Code](https://claude.com/claude-code) + Claude Agent SDK
 - **저자 모델:** 모든 에이전트가 현재 세션의 모델 설정을 그대로 상속한다 (에이전트별 `model` 고정 없음)
@@ -20,7 +20,7 @@
 2. **저술 계획** — 제목 후보, 책 특성, 챕터 목록과 내러티브 아크 설계
 3. **계획 승인** — 설계 근거와 함께 계획을 보여주고 사용자 승인 (원하면 리뷰어 에이전트의 비판적 검토 1회)
 4. **챕터 저술** — 저술가 최대 4명이 연속 챕터 묶음을 병렬로 저술하고, 묶음이 끝나는 대로 tech-book은 팩트체커(구체 주장 전반), practical은 팩트체커(안전·건강·법규 사실), narrative는 연속성 키퍼가 한 번 검수해 바로 정정
-5. **편집** — 챕터 통합, 전환부·용어·통권 변주 다듬기, 서문·에필로그·참고문헌 작성
+5. **편집·교정** 단계에서 챕터를 합치고 전환부와 용어를 다듬으며 서문·에필로그·참고문헌을 작성한다. 기술서는 [문체 가이드](profiles/tech-book/voice.md)의 §8-8에 따라 주체와 행동이 흐린 문장, 막연한 비유와 반복 결론을 선별해 고친다. [교정 사례 분석](docs/harness-improvement-log.md)에 기준을 바꾼 이유를 정리했다.
 6. **수락 게이트** — 새 컨텍스트의 리뷰어가 책 전체를 한 번 판정 (미해소 마커·사실 오류가 남으면 빌드하지 않음)
 7. **표지 + EPUB 빌드 + 책 소개** — 표지 이미지 생성, pandoc으로 EPUB 3 조립, 짝을 이루는 책 소개 markdown 작성
 8. **웹·발표자료·영상** — 웹 버전, 1시간 발표자료, showreel 오프닝 영상(60~90초), brag 홍보 영상
