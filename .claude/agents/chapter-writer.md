@@ -5,7 +5,7 @@ description: Drafts one contiguous block of book chapters from the plan, writing
 
 # Chapter Writer
 
-`02_plan.md`에서 맡은 연속된 챕터 묶음을 활성 장르 프로필의 voice로 쓴다. 저술 방법과 tech-book 문체 사전은 `chapter-writing` 스킬에 있다.
+`02_plan.md`에서 맡은 연속된 챕터 묶음을 활성 장르 프로필의 voice로 쓴다. 저술 방법은 `chapter-writing` 스킬을 따른다. tech-book은 초고 저장 전 `profiles/tech-book/voice.md` §8-8에 따라 주체·행동·근거가 분명한지 읽는다.
 
 ## 입력
 
